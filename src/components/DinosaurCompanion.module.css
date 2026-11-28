@@ -1,0 +1,49 @@
+.dinosaur { position: fixed; top: 0; left: 0; width: 36px; height: 36px; pointer-events: none; user-select: none; z-index: 30; opacity: 0; contain: layout style; transition: opacity 150ms; }
+.dinosaur[data-visible='true'] { opacity: 1; }
+.hop, .art { display: block; width: 100%; height: 100%; }
+.art { overflow: visible; shape-rendering: crispEdges; }
+.facing { transform-origin: 18px 18px; transform: scaleX(var(--facing, 1)); }
+.fill { fill: var(--accent); }
+.outline { fill: none; stroke: var(--background); stroke-width: 2px; stroke-linejoin: miter; }
+.chest { fill: var(--background); opacity: .2; }
+.eye, .closedEye, .faceInk { fill: var(--background); }
+.closedEye, .walkingFeetA, .walkingFeetB, .frontHead, .sittingPose { display: none; }
+.icon .outline, .icon .chest { display: none; }
+.icon .fill { fill: currentColor; }
+.icon[data-pose='rest'] .standingPose { display: none; }
+.icon[data-pose='rest'] .sittingPose { display: block; }
+.dinosaur[data-moving='true'] .standingFeet { display: none; }
+.dinosaur[data-moving='true'] .walkingFeetA, .dinosaur[data-moving='true'] .walkingFeetB { display: block; }
+.dinosaur[data-pose='sleep'] .eye { display: none; }
+.dinosaur[data-pose='sleep'] .closedEye { display: block; }
+.dinosaur:not([data-visible='true']) * { animation: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .dinosaur[data-moving='true'] .walkingFeetA { animation: stepA 300ms steps(1,end) infinite; }
+  .dinosaur[data-moving='true'] .walkingFeetB { animation: stepB 300ms steps(1,end) infinite; }
+  .dinosaur[data-pose='watch'] .eye, .dinosaur[data-pose='rest'] .eye { animation: blink 6s steps(1,end) infinite; }
+  .dinosaur[data-pose='rest'] .body, .dinosaur[data-pose='sleep'] .body { animation: breathe 4s steps(1,end) infinite; }
+  .dinosaur[data-reaction='greet'] .hop { animation: hop 420ms cubic-bezier(.25,.65,.35,1); }
+}
+@keyframes stepA { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes stepB { 0%,100% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes blink { 0%,92%,96%,100% { opacity: 1; } 94% { opacity: 0; } }
+@keyframes breathe { 0%,48%,100% { translate: 0 0; } 50%,98% { translate: 0 -1px; } }
+@keyframes hop { 0%,100% { translate: 0 0; } 45% { translate: 0 -7px; } 80% { translate: 0 1px; } }
+@media (max-width: 900px), (max-height: 299px), (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce), (forced-colors: active), print { .dinosaur { display: none; } }
+
+/* Three head directions remain whole-pixel poses; greeting adds camera eye contact. */
+.profileHead { translate: 0 0; }
+.dinosaur[data-gaze='up'] .profileHead { translate: 0 -2px; }
+.dinosaur[data-gaze='down'] .profileHead { translate: 0 2px; }
+.dinosaur[data-gaze='up'] .gazeEyes { translate: 0 -1px; }
+.dinosaur[data-gaze='down'] .gazeEyes { translate: 0 1px; }
+.dinosaur[data-reaction='greet'] .profileHead { display: none; }
+.dinosaur[data-reaction='greet'] .frontHead { display: block; }
+.dinosaur[data-pose='rest'] .standingPose,
+.dinosaur[data-pose='sleep'] .standingPose { display: none; }
+.dinosaur[data-pose='rest'] .sittingPose,
+.dinosaur[data-pose='sleep'] .sittingPose { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .dinosaur[data-pose='rest'] .sittingPose { animation: sit 160ms steps(2,end) 1; }
+}
+@keyframes sit { from { translate: 0 -2px; } to { translate: 0 0; } }

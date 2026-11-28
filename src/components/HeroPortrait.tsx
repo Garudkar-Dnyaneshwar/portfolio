@@ -1,0 +1,79 @@
+'use client';
+
+import Image from 'next/image';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { mountPortraitMosaic } from '@/lib/portraitMosaic';
+import styles from './HeroPortrait.module.css';
+
+export function HeroPortrait() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const flightRef = useRef<HTMLCanvasElement>(null);
+  const mosaic = useRef<ReturnType<typeof mountPortraitMosaic>>(undefined);
+  const [image, setImage] = useState<HTMLImageElement | null>(null);
+  const [stage, setStage] = useState<'photo' | 'active' | 'complete' | 'returning'>('photo');
+  const hasMosaic = stage === 'active' || stage === 'complete';
+
+  useEffect(() => () => mosaic.current?.dispose(), []);
+
+  function togglePortrait(event: MouseEvent<HTMLButtonElement>) {
+    const canvas = canvasRef.current;
+    const flight = flightRef.current;
+    if (!image || !canvas || !flight) return;
+    const button = event.currentTarget;
+    const origin = {
+      x: (button.offsetLeft + button.offsetWidth / 2) / canvas.clientWidth,
+      y: (button.offsetTop + button.offsetHeight / 2) / canvas.clientHeight,
+    };
+
+    if (hasMosaic && mosaic.current) {
+      setStage('returning');
+      mosaic.current.returnToPhoto(origin, () => {
+        mosaic.current?.dispose();
+        mosaic.current = undefined;
+        setStage('photo');
+      });
+      return;
+    }
+
+    mosaic.current?.dispose();
+    mosaic.current = mountPortraitMosaic(canvas, flight, image, origin, () => setStage('complete'));
+    if (!mosaic.current) {
+      setImage(null);
+      setStage('photo');
+      return;
+    }
+    setStage('active');
+  }
+
+  return (
+    <div className={styles.portrait} data-portrait-reveal={stage}>
+      <div className={styles.photo}>
+        <Image
+          src="/images/dnyaneshwar-cutout-v3.webp"
+          width={1100}
+          height={1100}
+          preload
+          sizes="(max-width: 320px) calc(100vw - 40px), (max-width: 800px) 280px, (max-width: 1100px) 40vw, 420px"
+          alt="Portrait of Dnyaneshwar Garudkar, wearing glasses and a dark hoodie."
+          onLoad={event => setImage(event.currentTarget)}
+        />
+      </div>
+      <canvas className={styles.mosaic} ref={canvasRef} aria-hidden="true" />
+      <canvas className={styles.flight} ref={flightRef} aria-hidden="true" />
+      {image && (
+        <button
+          type="button"
+          className={styles.portraitControl}
+          aria-label={hasMosaic ? 'Pause portrait reveal and show photo' : 'Play portrait reveal'}
+          onClick={togglePortrait}
+        >
+          <span className={styles.controlGlyph} aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path d={hasMosaic ? 'M7 5h3v14H7zm7 0h3v14h-3z' : 'M8 5v14l11-7z'} />
+            </svg>
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}

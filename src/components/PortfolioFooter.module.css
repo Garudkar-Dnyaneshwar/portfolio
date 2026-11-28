@@ -1,0 +1,202 @@
+.footer {
+  --landscape-height: min(clamp(320px, calc(68svh + 60px), 720px), max(172px, calc(100svh - 134px)));
+  --ride-intro-height: 90px;
+  --ride-travel: clamp(870px, 166svh, 1510px);
+  --ride-wheel-space: clamp(50px, 6vw, 78px);
+  position: relative;
+  background: linear-gradient(var(--chapter-pine, var(--background)), var(--surface) 160px);
+}
+
+.inner {
+  max-width: 1200px;
+  padding-block: clamp(32px, 5vw, 68px) clamp(24px, 4vw, 48px);
+}
+
+.nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.nav li {
+  flex: 1 0 auto;
+  max-width: 100%;
+  border-top: 1px solid var(--line);
+}
+
+.nav a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 52px;
+  padding: 12px clamp(8px, 2vw, 24px) 6px;
+  color: var(--text);
+  font-size: .9375rem;
+  text-align: center;
+}
+
+.nav a::before {
+  content: '';
+  position: absolute;
+  inset-block-start: -4px;
+  inset-inline-start: calc(50% - 3.5px);
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 24px;
+  margin-top: clamp(14px, 3vw, 30px);
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 24px;
+}
+
+.social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--text);
+}
+
+.social svg {
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--accent);
+}
+
+:is(.nav, .social) a:is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+
+:is(.nav, .social) a:focus-visible { outline-offset: 2px; }
+.nav a:is(:hover, :focus-visible)::before { background: var(--accent); }
+.social a:is(:hover, :focus-visible) svg {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.rideIntro {
+  display: flex;
+  align-items: center;
+  min-height: var(--ride-intro-height);
+  max-width: 1200px;
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.rideNote {
+  --ride-wheel-gap: 12px;
+  margin-inline: var(--ride-wheel-space);
+  color: var(--text);
+  font-size: .9375rem;
+  font-weight: 550;
+  line-height: 1.5;
+}
+
+.rideFrame { position: relative; background: var(--surface); }
+
+.landscape {
+  position: relative;
+  height: var(--landscape-height);
+}
+
+.landscape img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 64%;
+}
+
+.landscape::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: linear-gradient(to bottom, var(--surface), transparent 36%);
+  pointer-events: none;
+}
+
+:global(html[data-theme='dark']) .landscape::after {
+  background: linear-gradient(to bottom, var(--surface), color-mix(in srgb, var(--surface) 26%, transparent) 29%, transparent 53%);
+}
+
+@media (width > 780px) {
+  .rideNote {
+    font-size: .875rem;
+    letter-spacing: -.02em;
+    text-align: center;
+  }
+
+  .rideLine {
+    display: block;
+  }
+}
+
+@media (max-width: 780px) {
+  .footer {
+    --landscape-height: min(clamp(320px, calc(62svh + 60px), 540px), max(172px, calc(100svh - 172px)));
+  }
+
+  .rideNote {
+    text-align: center;
+  }
+}
+
+@media (max-height: 540px) and (min-aspect-ratio: 2 / 1) {
+  .landscape img { object-position: 50% 89%; }
+}
+
+@media (max-width: 420px) {
+  .nav a { font-size: .8125rem; }
+}
+
+@supports (animation-timeline: scroll()) and (offset-path: path("M 0 0 L 1 1")) {
+  @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    /* Give the scene native scroll room once the route and image are ready. */
+    :global(html[data-page-motion=ready]:not([data-motion=reduced])) .scenicPass:has([data-journey-closing]) {
+      min-height: calc(var(--ride-intro-height) + var(--landscape-height) + var(--ride-travel));
+    }
+
+    :global(html[data-page-motion=ready]:not([data-motion=reduced])) .rideFrame:has([data-journey-closing]) {
+      position: sticky;
+      top: max(0px, calc(100svh - var(--ride-intro-height) - var(--landscape-height)));
+    }
+
+    :global(html[data-page-motion=ready]:not([data-motion=reduced])) .rideFrame:has([data-journey-closing]) .rideLetter {
+      animation: type-ride-letter steps(1, end) both;
+      animation-timeline: scroll(root block);
+      animation-range: var(--ride-caption-start)
+        calc(var(--ride-caption-start) + var(--ride-caption-span) * var(--ride-letter-progress));
+    }
+  }
+}
+
+@keyframes type-ride-letter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media print, (forced-colors: active) {
+  .landscape {
+    display: none;
+  }
+}

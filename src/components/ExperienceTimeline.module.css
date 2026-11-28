@@ -1,0 +1,45 @@
+/* The runway is present before hydration. Enhancement never changes heights. */
+.timeline::after { content: ''; display: block; height: 64px; }
+.timeline { --career-initial-anchor: -2px; }
+.timeline > li { scroll-margin-top: var(--career-anchor-offset, var(--career-initial-anchor)); }
+@media (max-width: 540px) { .timeline { --career-initial-anchor: 14px; } }
+/* Before hydration, use the same header-relative offset as the enhanced list.
+   A separate 24px desktop default repositions native history returns by 26px. */
+.timeline[data-stacking='true'] { clip-path: inset(0 -24px); }
+.timeline[data-stacking='true']::before { transition: none; }
+.timeline[data-stacking='true'] > li {
+  position: sticky;
+  top: var(--career-stack-top);
+}
+.timeline[data-stacking='true'] > li[data-covered='true'] { opacity: 0; }
+.timeline[data-stacking='true'] > li:first-child :global(.role-year)::before {
+  margin-top: var(--first-dot-inset, 0px);
+}
+.timeline[data-stacking='true'] > li[data-joining='true'] :global(.role-year)::before { opacity: 0; }
+.timeline[data-stacking='true'] > li[data-active='true'] :global(.role-year)::before {
+  transform: scale(var(--stack-dot-scale));
+  box-shadow: 0 0 0 1.5px var(--accent-soft);
+}
+.timeline[data-stacking='true'] > li[data-dot-motion='merge'] :global(.role-year)::before {
+  animation: chapter-heartbeat 720ms ease-in-out both;
+}
+.timeline[data-stacking='true'] > li[data-dot-motion='split'] :global(.role-year)::before {
+  animation: chapter-release 240ms ease-out both;
+}
+@keyframes chapter-heartbeat {
+  0% { transform: scale(var(--stack-dot-from)); }
+  22%, 62% { transform: scale(var(--stack-dot-peak)); }
+  42%, 100% { transform: scale(var(--stack-dot-scale)); }
+}
+@keyframes chapter-release {
+  from { transform: scale(var(--stack-dot-from)); }
+  to { transform: scale(var(--stack-dot-scale)); }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .timeline[data-stacking='true'] { clip-path: none; }
+  .timeline[data-stacking='true'] > li { position: static; }
+  .timeline[data-stacking='true'] > li[data-covered='true'] { opacity: 1; }
+  .timeline[data-stacking='true'] > li :global(.role-year)::before {
+    animation: none; transform: none; opacity: 1; margin-top: 0;
+  }
+}

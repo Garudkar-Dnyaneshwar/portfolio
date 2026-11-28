@@ -1,0 +1,83 @@
+.portrait {
+  position: relative;
+}
+
+.mosaic,
+.flight {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+
+.mosaic {
+  z-index: 2;
+  color: var(--surface-raised);
+}
+
+.flight {
+  z-index: 4;
+  pointer-events: none;
+}
+
+.portraitControl {
+  position: absolute;
+  z-index: 3;
+  inset-block-end: 4px;
+  inset-inline-end: 4px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--background);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.portraitControl:hover {
+  color: var(--accent);
+}
+
+.portraitControl:focus-visible {
+  outline: none;
+  background: var(--accent);
+  color: var(--background);
+}
+
+.controlGlyph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .photo {
+    transition: opacity 460ms ease;
+  }
+
+  .portrait:is([data-portrait-reveal='active'], [data-portrait-reveal='complete']) .photo {
+    opacity: 0;
+  }
+
+  .portrait:not([data-portrait-reveal='photo']) :is(.mosaic, .flight) {
+    visibility: visible;
+  }
+
+  .portrait[data-portrait-reveal='active'] .mosaic {
+    touch-action: none;
+  }
+
+  .portrait[data-portrait-reveal='returning'] .mosaic {
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (forced-colors: active), print {
+  .portraitControl {
+    display: none;
+  }
+}

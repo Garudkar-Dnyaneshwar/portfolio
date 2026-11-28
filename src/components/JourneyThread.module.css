@@ -1,0 +1,170 @@
+.thread { position:absolute; inset:0; width:100%; height:100%; z-index:3; pointer-events:none; overflow:visible; fill:none; stroke-linejoin:round; }
+.base, .guide { stroke:var(--grid-rule); stroke-width:1; }
+.guide { display:none; }
+.endpoint { stroke:var(--line); stroke-width:1; }
+.progress, .tip { display:none; stroke:var(--accent); stroke-linecap:round; }
+.progress { stroke-width:2; opacity:.86; }
+.tip { stroke-width:6; }
+.dots { display:none; fill:var(--accent); stroke:var(--background); stroke-width:1; }
+.headlightCore { display:none; fill:#fff3d9; }
+.thread[data-continues] { --route-tip-end-opacity:0; }
+.closing {
+  display:none;
+  position:absolute;
+  inset-inline:0;
+  width:100%;
+  z-index:3;
+  pointer-events:none;
+  fill:none;
+}
+.closingStart { stop-color:var(--accent); }
+.closingRoad { stop-color:color-mix(in srgb,var(--accent) 30%,#fff2cb); }
+.wheelStroke, .approachStroke, .roadTrail {
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-dasharray:1 1;
+}
+.wheelStroke, .approachStroke { stroke-width:2.75; }
+.wheelHubs { stroke:var(--accent); stroke-width:5; stroke-linecap:round; }
+.roadTrail { stroke-width:2.25; }
+.motorbike {
+  display:none;
+  offset-anchor:0 0;
+  offset-rotate:auto;
+  transform-box:view-box;
+}
+.motorbikePerspective {
+  --bike-scale:1.06;
+  transform-origin:0 0;
+}
+.riderLeft {
+  transform-origin:0 0;
+  transform:scaleY(-1);
+  opacity:0;
+}
+.motorbikePhoto {
+  filter:brightness(1.28) saturate(1.55) drop-shadow(0 .6px .65px rgb(10 17 14 / .72));
+}
+.headlight { opacity:.62; }
+:global(html[data-theme='dark']) .headlight { opacity:1; }
+@media(max-width:780px) {
+  .motorbikePerspective { --bike-scale:.91; }
+}
+@supports(animation-timeline:scroll()) {
+  @media(prefers-reduced-motion:no-preference) {
+    :global(html[data-page-motion=ready]:not([data-motion=reduced])) .base { display:none; }
+    :global(html[data-page-motion=ready]:not([data-motion=reduced])) .guide { display:block; }
+    :global(html[data-page-motion=ready]:not([data-motion=reduced])) .progress {
+      stroke-dasharray:1 1;
+      animation:trace linear both;
+    }
+    :global(html[data-page-motion=ready]:not([data-motion=reduced])) .tip {
+      stroke-dasharray:.00008 2;
+      animation:lead linear both;
+    }
+    :global(html[data-page-motion=ready]:not([data-motion=reduced])) :is(.progress, .tip) {
+      display:block;
+      animation-timeline:scroll(root block);
+      animation-range:0px var(--route-scroll-end, 100%);
+    }
+    @media(forced-colors:none) {
+      :global(html[data-page-motion=ready]:not([data-motion=reduced])) [data-has-dots] .dots {
+        display:block;
+      }
+      .thread[data-has-dots] .tip, .closing[data-has-dots] .wheelHubs { visibility:hidden; }
+      :global(main:has([data-stair-journey])) .thread .dots { opacity:0; }
+      .thread .dots { transition:opacity .14s linear; }
+      .closing[data-has-dots] .headlightCore { display:block; }
+    }
+    @supports(animation-timing-function:linear(0, 1)) {
+      :global(html[data-page-motion=ready]:not([data-motion=reduced])) :is(.progress, .tip) {
+        animation-timing-function:var(--route-timing, linear);
+      }
+    }
+    :global(html[data-page-motion=ready]:not([data-motion=reduced])) .closing {
+      display:block;
+    }
+    :global(html[data-page-motion=ready]:not([data-motion=reduced])) :is(.wheelStroke, .wheelHubs, .approachStroke) {
+      animation-timeline:scroll(root block), scroll(root block);
+    }
+    :global(html[data-page-motion=ready]:not([data-motion=reduced])) .wheelStroke {
+      animation-name:draw-wheels, recede;
+      animation-timing-function:linear;
+      animation-fill-mode:both, forwards;
+    }
+    :global(html[data-page-motion=ready]:not([data-motion=reduced])) .wheelHubs {
+      animation-name:reveal-hubs, recede;
+      animation-timing-function:linear;
+      animation-fill-mode:both, forwards;
+    }
+    :global(html[data-page-motion=ready]:not([data-motion=reduced])) .approachStroke {
+      animation-name:meet-road, recede;
+      animation-timing-function:linear;
+      animation-fill-mode:both, forwards;
+    }
+    :global(html[data-page-motion=ready]:not([data-motion=reduced])) .roadTrail {
+      animation:trace linear both;
+      animation-timeline:scroll(root block);
+      animation-range:var(--ride-start) var(--closing-end);
+    }
+    @supports(offset-path:path("M 0 0 L 1 1")) {
+      :global(html[data-page-motion=ready]:not([data-motion=reduced])) .motorbike {
+        display:block;
+        animation:ride-road linear both;
+      }
+      :global(html[data-page-motion=ready]:not([data-motion=reduced])) .motorbikePerspective {
+        animation:bike-perspective linear both;
+      }
+      :global(html[data-page-motion=ready]:not([data-motion=reduced])) .riderRight {
+        animation:rider-turn-out linear both;
+      }
+      :global(html[data-page-motion=ready]:not([data-motion=reduced])) .riderLeft {
+        animation:rider-turn-in linear both;
+      }
+      :global(html[data-page-motion=ready]:not([data-motion=reduced])) :is(.motorbike, .motorbikePerspective, .riderRight, .riderLeft) {
+        animation-timeline:scroll(root block);
+        animation-range:var(--ride-start) var(--closing-end);
+      }
+    }
+  }
+}
+@keyframes trace { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+@keyframes lead {
+  from { stroke-dashoffset:0; }
+  99.9% { opacity:1; }
+  to { stroke-dashoffset:-.99996; opacity:var(--route-tip-end-opacity,1); }
+}
+@keyframes draw-wheels {
+  from { stroke-dashoffset:1; opacity:.96; }
+  to { stroke-dashoffset:0; opacity:.96; }
+}
+@keyframes reveal-hubs { from { opacity:0; } to { opacity:.96; } }
+@keyframes meet-road {
+  0% { stroke-dashoffset:1; opacity:0; }
+  15% { opacity:.96; }
+  86%, 100% { stroke-dashoffset:0; opacity:.96; }
+}
+@keyframes recede {
+  0%, 22% { opacity:.96; }
+  75%, 100% { opacity:.68; }
+}
+@keyframes ride-road {
+  0% { offset-distance:0%; opacity:0; }
+  4%, 100% { opacity:1; }
+  100% { offset-distance:100%; }
+}
+@keyframes bike-perspective {
+  from { scale:calc(var(--bike-scale) * .52); }
+  32% { scale:calc(var(--bike-scale) * .76); }
+  to { scale:var(--bike-scale); }
+}
+/* Switch sides at the distant turn, in the outcrop's shadow, and at the near turn. */
+@keyframes rider-turn-out {
+  0%, 9%, 28%, 37% { opacity:1; }
+  13%, 24%, 41%, 100% { opacity:0; }
+}
+@keyframes rider-turn-in {
+  0%, 9%, 28%, 37% { opacity:0; }
+  13%, 24%, 41%, 100% { opacity:1; }
+}
+@media(forced-colors:active),print { .thread, .closing { display:none!important; } }

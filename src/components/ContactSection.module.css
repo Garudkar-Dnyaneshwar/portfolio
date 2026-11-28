@@ -1,0 +1,139 @@
+.layout {
+  display: grid;
+  align-items: center;
+  gap: 32px;
+}
+
+.context { min-width: 0; }
+.label { color: var(--accent); font-size: 14px; }
+.context h2 {
+  margin-top: 16px;
+  font-size: var(--type-section);
+  font-weight: 550;
+  line-height: 1.16;
+  letter-spacing: -.025em;
+}
+.description {
+  max-width: 43ch;
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.location {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.location svg { width: 18px; height: 18px; color: var(--accent); flex-shrink: 0; }
+.panel {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid rgb(255 255 255 / .07);
+  border-radius: 20px;
+  background: var(--surface);
+}
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  min-height: 88px;
+  padding: 16px;
+  border: 1px solid rgb(255 255 255 / .04);
+  border-radius: 12px;
+  background: var(--background);
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+.copy { display: grid; gap: 4px; min-width: 0; }
+.title { font-size: 16px; font-weight: 550; line-height: 1.4; }
+.detail { font-size: 14px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
+.link > svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--muted);
+  transition: color 180ms ease, transform 180ms ease;
+}
+.link:focus-visible { outline-offset: 3px; background: var(--accent-soft); border-color: rgb(143 190 142 / .24); }
+.link:focus-visible > svg { color: var(--accent); transform: translateX(2px); }
+.link:active { background: var(--surface-raised); }
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover { background: var(--accent-soft); border-color: rgb(143 190 142 / .24); }
+  .link:hover > svg { color: var(--accent); transform: translateX(2px); }
+}
+
+@media (min-width: 801px) {
+  .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 72px); }
+  .panel { padding: 24px; gap: 12px; }
+  .link { min-height: 94px; padding: 18px 20px; }
+  .location { margin-top: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link, .link > svg { transition: none; }
+  .link:is(:hover, :focus-visible) > svg { transform: none; }
+}
+
+
+/* A clear ruled list keeps all three destinations visible in one frame. */
+.panel { gap: 0; padding: 0; border: 0; border-block: 1px solid var(--grid-rule, var(--soft-line)); border-radius: 0; background: transparent; }
+.link { border: 0; border-radius: 0; background: transparent; }
+.link + .link { border-top: 1px solid var(--grid-rule, var(--soft-line)); }
+@media (min-width: 801px) { .panel { gap: 0; padding: 0; } }
+
+
+/* An open editorial close, using the same margin note and ruled destinations. */
+.context h2 { margin-top: 0; font-size: clamp(36px, 5vw, 64px); }
+@media (min-width: 801px) {
+  .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; }
+  .link { padding-inline: 20px 0; }
+  .panel { border-left: 1px solid var(--grid-rule, var(--soft-line)); }
+}
+
+.label { margin-bottom: 24px; }
+
+/* A closing invitation with the same scale and open edges as the opening. */
+.context h2 { font-size:clamp(42px,6.8vw,96px); line-height:1; letter-spacing:-.06em; font-weight:500; }
+.context h2 span { color:var(--accent); }
+.description { max-width:31ch; margin-top:28px; }
+.layout { align-items:center; }
+.panel { border-left:0; }
+.link { min-height:96px; padding-inline:0; transition:padding .3s ease,background .3s ease; }
+@media(hover:hover) and (pointer:fine) { .link:hover { padding-inline:14px; } }
+@media(min-width:801px) { .layout { grid-template-columns:1.2fr 1fr; gap:72px; } .panel { border-left:0; } }
+@media(prefers-reduced-motion:reduce) { .link { transition:none; } }
+
+/* The final frame echoes the opening, now facing the next conversation. */
+.context { position:relative; isolation:isolate; padding:34px clamp(40px,3.7vw,56px); }
+.closingFrame { inset:8px 20px; z-index:-1; transform:perspective(700px) rotateY(12deg) rotateZ(-4deg); }
+.context h2 { font-size:clamp(42px,5.8vw,82px); }
+.description { font-size:15px; max-width:31ch; }
+@media(max-width:800px) { .context { padding:28px clamp(28px,6.5vw,44px); } .layout { gap:32px; } }
+@media(prefers-reduced-motion:reduce) { .closingFrame { transform:none; } }
+
+/* The final plane resolves to the same calm angle as the opening frame. */
+@supports(animation-timeline:view()) {
+ @media(prefers-reduced-motion:no-preference) {
+  :global(html[data-page-motion=ready]:not([data-motion=reduced])) .layout { view-timeline-name:--invitation; }
+  :global(html[data-page-motion=ready]:not([data-motion=reduced])) .closingFrame { animation:invitation-align linear both; animation-timeline:--invitation; animation-range:cover 0% cover 75%; }
+ }
+}
+@keyframes invitation-align { from { transform:perspective(700px) rotateY(18deg) rotateZ(-6deg); } to { transform:perspective(700px) rotateY(0deg) rotateZ(0deg); } }
+@media(max-width:600px) { .context h2 { font-size:clamp(40px,10.5vw,62px); } }
+@media(max-width:800px) { .closingFrame { inset:8px 12px; transform:perspective(900px) rotateY(6deg) rotateZ(-2deg); } }
+@supports(animation-timeline:view()) {
+ @media(max-width:800px) and (prefers-reduced-motion:no-preference) {
+  :global(html[data-page-motion=ready]:not([data-motion=reduced])) .closingFrame { animation-name:invitation-align-phone; }
+ }
+}
+@keyframes invitation-align-phone { from { transform:perspective(900px) rotateY(6deg) rotateZ(-2deg); } to { transform:perspective(900px) rotateY(0deg) rotateZ(0deg); } }
+@media(prefers-reduced-motion:reduce) { .closingFrame { transform:none; } }

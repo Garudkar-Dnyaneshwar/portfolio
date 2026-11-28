@@ -1,0 +1,64 @@
+.signature {
+  position: relative;
+  min-width: 0;
+  height: clamp(180px, 23vw, 280px);
+  margin-block: 0 24px;
+  contain: layout paint;
+}
+.name {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  color: var(--accent);
+  font-size: clamp(36px, 10vw, 50px);
+  font-weight: 550;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+}
+.name span { display: block; }
+.signature canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  touch-action: pan-y pinch-zoom;
+}
+.signature[data-ready='true'] canvas { opacity: 1; }
+.signature[data-ready='true'] .name { opacity: 0; }
+@media (min-width: 701px) {
+  .name { flex-direction: row; gap: .25em; font-size: clamp(44px, 7.2vw, 88px); }
+}
+@media print {
+  .signature { display: none; }
+}
+
+/* Keep the accepted hero metrics; extra canvas space protects moving edge dots. */
+.heroSignature { position: relative; }
+.heroSignature canvas {
+  position: absolute;
+  inset: -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 24px);
+  opacity: 0;
+  touch-action: pan-y pinch-zoom;
+}
+.heroSignature[data-ready='true'] canvas { opacity: 1; }
+.heroSignature[data-ready='true'] .heroText { opacity: 0; }
+/* At small type sizes, keep a readable silhouette beneath the moving dots. */
+@media (max-width: 800px) {
+  .heroSignature[data-ready='true'] .heroText { opacity: .65; }
+  .heroSignature[data-ready='true'] canvas { opacity: .7; }
+}
+@media (prefers-reduced-motion: reduce), print, (forced-colors: active) {
+  .heroSignature[data-ready='true'] canvas { display: none; }
+  .heroSignature[data-ready='true'] .heroText { opacity: 1; }
+}
+
+@media (forced-colors: active) {
+  .signature[data-ready='true'] canvas { display: none; }
+  .signature[data-ready='true'] .name { opacity: 1; color: CanvasText; }
+}

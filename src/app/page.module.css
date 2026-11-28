@@ -1,0 +1,320 @@
+/* One spatial language: open frames, changing planes, native reading. */
+.page {
+  position: relative;
+  --page-section-gap: clamp(96px, 10vw, 152px);
+  --page-section-inset: calc(var(--page-section-gap) / 2);
+  --page-section-extra: clamp(24px, 3.5vw, 48px);
+  --grid-rule: color-mix(in srgb, var(--muted) 26%, transparent);
+  --type-section: clamp(34px, 4.4vw, 64px);
+  --grid-edge: max(12px, calc((100vw - 1200px) / 2 - 28px));
+}
+:global(html):has(.page) { scroll-snap-type:none; }
+.page :global(.page-width) { max-width:1200px; }
+.page > section { position:relative; isolation:isolate; padding-block:var(--page-section-inset) calc(var(--page-section-inset) + var(--page-section-extra)); scroll-margin-top:calc(0px - var(--page-section-inset)); min-height:0; }
+.page > section::before { content:''; position:absolute; inset:0 calc(50% - 50vw); z-index:-1; pointer-events:none; background:linear-gradient(var(--chapter-from,var(--background)),var(--chapter-tone,var(--background)) 160px); }
+.page > :global(#workshop) { --chapter-tone:var(--chapter-workshop); }
+.page > :global(#career-village)::before { inset:0; }
+.page > :is(:global(#workshop), :global(#contact)) {
+  /* Keep the drawings below the sticky header when visitors follow a chapter link. */
+  scroll-margin-top:min(0px, calc(58px - var(--page-section-inset)));
+}
+.page > :is(:global(#ai-work), :global(#workflow-story), :global(#experience), :global(#approach), :global(#capabilities), :global(#about)) {
+  /* The guide draws above the heading and fits below the header on deep links. */
+  padding-top:max(94px, calc(var(--page-section-inset) + 24px));
+  scroll-margin-top:0;
+}
+.page > :global(#ai-work) { --chapter-tone:var(--chapter-pine); }
+.page > :global(#workflow-story) { --chapter-from:var(--chapter-pine); --chapter-tone:var(--chapter-pine); }
+.page > :global(#experience) { --chapter-from:var(--chapter-workshop); }
+.page > :global(#approach),.page > :global(#capabilities),.page > :global(#experience),.page > :global(#about) { --chapter-tone:var(--chapter-graphite); }
+.page > :global(#capabilities),.page > :global(#about) { --chapter-from:var(--chapter-graphite); }
+.page > :global(#contact)::before { bottom:-304px; background:linear-gradient(var(--chapter-graphite),var(--chapter-pine)); }
+.page::after { content:''; position:absolute; z-index:2; pointer-events:none; inset:0 0 -24px; background:linear-gradient(var(--grid-rule),var(--grid-rule)) left var(--grid-edge) top / 1px 100% no-repeat; }
+.page :global(h2) { font-size:var(--type-section); font-weight:520; line-height:1.04; letter-spacing:-.055em; }
+.page :global(.accent-phrase) { color:var(--accent); }
+.page :global(.folio-note) { position:static; display:block; margin-bottom:24px; font-size:13px; color:var(--muted); }
+.page :global(.folio-note:not(.page-width)) { width:auto; }
+.page :global(.folio-note)::before { content:''; display:inline-block; width:32px; height:1px; background:var(--accent); vertical-align:middle; margin-right:12px; }
+.page :global(.section-intro) { max-width:none; }
+.page :global(.section-intro > p:last-child:not(.folio-note)) { max-width:45ch; margin-top:24px; }
+/* An open camera frame, shared by the portrait and the workbench. */
+.page :global(.angle-frame) { position:absolute; pointer-events:none; color:var(--accent); border:1px solid var(--grid-rule); }
+.page :global(.angle-frame > span) { position:absolute; width:22px; height:22px; border-color:currentColor; border-style:solid; border-width:0; }
+.page :global(.angle-frame > span:nth-child(1)) { left:-1px; top:-1px; border-width:2px 0 0 2px; }
+.page :global(.angle-frame > span:nth-child(2)) { right:-1px; top:-1px; border-width:2px 2px 0 0; }
+.page :global(.angle-frame > span:nth-child(3)) { right:-1px; bottom:-1px; border-width:0 2px 2px 0; }
+.page :global(.angle-frame > span:nth-child(4)) { left:-1px; bottom:-1px; border-width:0 0 2px 2px; }
+/* Opening: one title composition. The frame turns; the links stay still. */
+.page > :global(.hero) { grid-template-columns:1.3fr 1fr; gap:28px 40px; align-items:center; padding-block:32px calc(48px + var(--page-section-extra)); min-height:0; }
+.page :global(.hero-identity) { grid-column:1/-1; display:flex; justify-content:space-between; align-items:center; gap:24px; padding-bottom:24px; border-bottom:1px solid var(--grid-rule); }
+.page :global(.hero h1) { font-size:18px; font-weight:500; line-height:1.4; white-space:normal; letter-spacing:-.025em; }
+.page :global(.hero-role) { margin:0; display:flex; align-items:center; flex-wrap:wrap; gap:6px 20px; font-size:13px; color:var(--accent); }
+.page :global(.hero-tenure) { color:var(--muted); font-size:12px; }
+.page :global(.hero-copy) { position:relative; z-index:2; min-width:0; }
+.page :global(.hero-statement) { font-size:clamp(58px,6.7vw,98px); line-height:.96; letter-spacing:-.075em; font-weight:520; margin:12px 0 0; text-wrap:nowrap; }
+.page :global(.hero-statement > span) { display:block; }
+.page :global(.hero-statement-middle) { margin-top:6px; color:var(--muted); font-size:.72em; letter-spacing:-.065em; }
+.page :global(.hero-statement-angle) { width:max-content; margin-top:0; font-size:1.65em; color:var(--accent); }
+.heroAngleMark { display:inline-block; width:.73em; height:auto; margin-inline-start:.045em; vertical-align:-.025em; pointer-events:none; }
+.heroAngleArrow { transform-box:view-box; transform-origin:12px 108px; }
+@supports (animation-timeline:scroll()) and (animation-range:0px 200px) {
+  @media (prefers-reduced-motion:no-preference) {
+    :global(html[data-page-motion=ready]:not([data-motion=reduced])) .heroAngleArrow { animation:hero-angle-rotate linear both; }
+    :global(html[data-page-motion=ready]:not([data-motion=reduced])) .heroAngleArc {
+      stroke-dasharray:1 1;
+      animation:hero-angle-close linear both;
+    }
+    :global(html[data-page-motion=ready]:not([data-motion=reduced])) :is(.heroAngleArrow,.heroAngleArc) {
+      animation-timeline:scroll(root block);
+      animation-range:0px clamp(120px,min(27svh,47vw),250px);
+    }
+  }
+}
+@keyframes hero-angle-rotate {
+  from { transform:rotate(0deg) scale(1); }
+  50% { transform:rotate(22.5deg) scale(.82); }
+  /* Fit the rotated shaft to the distance from the dot to the guide's end. */
+  to { transform:rotate(45deg) scale(.6912); }
+}
+@keyframes hero-angle-close {
+  from { stroke-dashoffset:0; opacity:.72; }
+  90% { opacity:.72; }
+  to { stroke-dashoffset:1; opacity:0; }
+}
+.page :global(.hero-description) { margin-top:30px; max-width:40ch; font-size:15px; color:var(--muted); }
+.page :global(.hero-actions) { margin-top:22px; }
+.page :global(.hero-location) { font-size:12px; margin-top:20px; }
+.page :global(.hero-portrait) { width:100%; max-width:440px; justify-self:end; margin:0; padding:24px 16px 0; min-width:0; }
+.page :global(.portrait-art) { isolation:isolate; overflow:visible; }
+.page :global(.portrait-frame) { inset:6% 2% 3% -2%; z-index:0; transform:perspective(900px) rotateY(-18deg) rotateZ(7deg); }
+.page :global(.portrait-backdrop) { inset:8% 8% 0 6%; background:var(--accent-soft); border-radius:0; transform:rotate(-7deg); }
+.page :global(.portrait-backdrop)::before,.page :global(.portrait-art)::after { display:none; }
+.page :global(.portrait-art img) { mask-image:linear-gradient(0deg,transparent,#000 9%); }
+.page :global(.hero-perspectives) { display:flex; justify-content:space-between; gap:12px; margin-top:24px; border-top:1px solid var(--grid-rule); }
+.page :global(.hero-perspectives a) { position:relative; display:inline-flex; align-items:center; gap:16px; min-height:48px; font-size:13px; color:var(--muted); }
+.page :global(.hero-perspectives a)::before {
+  content:'';
+  position:absolute;
+  inset-inline-start:0;
+  inset-block-start:-.5px;
+  width:var(--perspective-dot-size);
+  height:var(--perspective-dot-size);
+  transform:translateY(-50%);
+  border-radius:50%;
+  background:var(--accent);
+  opacity:var(--perspective-dot-opacity);
+}
+.page :global(.hero-perspectives a:nth-child(1)) { --perspective-dot-size:5px; --perspective-dot-opacity:.72; }
+.page :global(.hero-perspectives a:nth-child(2)) { --perspective-dot-size:6px; --perspective-dot-opacity:.86; }
+.page :global(.hero-perspectives a:nth-child(3)) { --perspective-dot-size:7px; --perspective-dot-opacity:1; }
+.page :global(.hero-perspectives a span) { color:var(--accent); }
+.page :global(.hero-perspectives a:hover) { color:var(--text); }
+.selectedWork {
+  border-top: 1px solid var(--grid-rule);
+  margin-bottom: clamp(24px, 4vw, 44px);
+  scroll-margin-top: 20px;
+}
+.page .selectedWork h2 {
+  padding-block: 14px 18px;
+  color: var(--accent);
+  font-size: clamp(20px, 2.2vw, 28px);
+  letter-spacing: -.035em;
+  line-height: 1.25;
+}
+.workList {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 0 clamp(20px, 4vw, 52px);
+}
+.featuredWork { grid-row: span 2; }
+.workFeature {
+  display: grid;
+  gap: 16px;
+  padding: clamp(16px, 3vw, 32px);
+  background: var(--surface);
+  border-block: 1px solid var(--grid-rule);
+  border-inline-start: 2px solid var(--accent);
+}
+.workHeading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.workHeading h3 { font-size: clamp(20px, 2.3vw, 32px); font-weight: 550; letter-spacing: -.04em; line-height: 1.18; }
+.workHeading > span { color: var(--accent); }
+.workFeature:is(:hover, :focus-visible) .workHeading h3 { color: var(--accent); }
+.workRecord { border-top: 1px solid var(--grid-rule); padding-top: 14px; }
+.workExample { color: var(--muted); font-size: 13px; }
+.workRequest { margin-top: 5px; font-size: 16px; font-weight: 550; line-height: 1.45; }
+.workDetails {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px 24px;
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.workDetails dt { color: var(--muted); font-size: 13px; }
+.workDetails dd { margin-top: 2px; }
+.workSteps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 20px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.workSteps::before { content: ''; position: absolute; inset: 4px calc(100% / 6) auto; height: 1px; background: var(--grid-rule); }
+.workSteps li { position: relative; min-width: 0; }
+.workSteps li::before {
+  content: '';
+  display: block;
+  width: 9px;
+  height: 9px;
+  margin: 0 auto 7px;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+  background: var(--surface);
+}
+.workSteps [aria-current='step'] { color: var(--accent); font-weight: 550; }
+.workSteps [aria-current='step']::before { border-color: var(--accent); background: var(--accent); }
+.workList > li:not(.featuredWork) { border-top: 1px solid var(--grid-rule); display: grid; align-items: center; }
+.workList > li:last-child { border-bottom: 1px solid var(--grid-rule); }
+.workList > li:not(.featuredWork) > a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  align-items: baseline;
+  min-height: 48px;
+  padding-block: 14px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.workList > li:not(.featuredWork) > a > :first-child { font-weight: 550; }
+.workList > li:not(.featuredWork) > a > :nth-child(2) { grid-row: 2; color: var(--muted); font-size: 14px; }
+.workList > li:not(.featuredWork) > a > :last-child { grid-column: 2; grid-row: 1; color: var(--accent); }
+.workList > li:not(.featuredWork) > a:is(:hover, :focus-visible) > :first-child { color: var(--accent); }
+.selectedWork a:focus-visible { outline-offset: 2px; }
+@media (max-width: 700px) {
+  .workList { grid-template-columns: minmax(0, 1fr); }
+  .featuredWork { grid-row: auto; margin-bottom: 14px; }
+}
+
+.page :global(.career-summary) { border-block:1px solid var(--grid-rule); padding-block:4px; margin-block-end:var(--page-section-extra); }
+.page :global(.career-summary ol) { gap:0; }
+.page :global(.career-summary a) { padding-block:20px; }
+.page :global(.career-summary li + li) { border-left:1px solid var(--grid-rule); padding-left:28px; }
+.page :global(.career-summary li:not(:last-child)) { padding-right:28px; }
+/* The career record follows the skills and examples. */
+.page :global(.career-intro) { margin-top:0; max-width:100%; }
+.page :global(.career-intro h2) { max-width:18ch; font-size:clamp(42px,6vw,84px); }
+.page :global(.experience-layout) { margin-top:48px; }
+.page :global(.employer) { padding-top:24px; border-top:1px solid var(--grid-rule); }
+.page :global(.management-remit ul) { padding-left:16px; border-left:1px solid var(--grid-rule); }
+/* The engineering viewpoint and its toolkit are one continuous chapter. */
+.page :global(.approach) { grid-template-columns:.9fr 1.1fr; gap:60px; align-items:center; }
+.page :global(.perspective-intro) { padding-top:0; }
+.page :global(.perspective-intro h2) { font-size:clamp(44px,6vw,84px); }
+.page :global(.perspective-intro h2 span) { color:var(--accent); }
+.page :global(.perspective-intro > p:not(.folio-note)) { max-width:34ch; font-size:15px; }
+.approachLinks { display:flex; flex-wrap:wrap; gap:0 24px; }
+.page :global(.engineering-perspective) { position:relative; border-left:1px solid var(--grid-rule); padding-left:28px; }
+.page > :global(#capabilities) :global(h2) { font-size:28px; letter-spacing:-.04em; }
+.page :global(.engineering-focus) { margin-top:28px; }
+.page :global(.focus-support) { gap:0; border-top:1px solid var(--grid-rule); }
+.page :global(.focus-support > div) { padding-block:18px; }
+.page :global(.focus-support > div + div) { border-top:1px solid var(--grid-rule); }
+/* Return to the foundations, then leave through the same open frame. */
+.page > :global(#about) { display:grid; grid-template-columns:.7fr 1.3fr; gap:48px; align-items:start; border-top:1px solid var(--grid-rule); }
+.page > :global(#about) :global(h2) { font-size:clamp(34px,4vw,54px); }
+.page :global(.background-path) { margin-top:0; grid-template-columns:1fr; }
+.page :global(.background-step) { padding:16px 0 24px 24px; }
+.page :global(.background-step)::after { height:100%; width:1px; left:3px; top:28px; }
+.page :global(.background-step)::before { top:24px; }
+/* Concrete tools follow the viewpoint without repeating its three diagrams. */
+.page :global(.engineering-focus) { display:block; }
+.page :global(.focus-support) { margin-top:0; }
+@media(min-width:801px) {
+  .page > :global(#about) { display:block; }
+  .page :global(.about-copy h2) { max-width:15ch; }
+  .page :global(.background-path) { margin-top:36px; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; }
+  .page :global(.background-step) { padding:26px 0 0; }
+  .page :global(.background-step)::before { top:0; }
+  .page :global(.background-step)::after { height:1px; width:calc(100% + 28px); left:3px; top:3px; }
+  .page :global(.background-period) { font-size:13px; }
+  .page :global(.background-record h3) { font-size:19px; }
+  .page :global(.background-institution) { max-width:30ch; }
+}
+@media(max-width:800px) {
+  .page > :global(.hero) { grid-template-columns:1fr; padding-top:20px; gap:24px; }
+  .page :global(.hero-identity) { display:block; padding-bottom:20px; }
+  .page :global(.hero-role) { margin-top:10px; }
+  .page :global(.hero-statement) { font-size:clamp(45px,9.5vw,76px); }
+  .page :global(.hero-statement-angle) { font-size:1.65em; }
+  .page :global(.hero-description) { max-width:36ch; margin-top:22px; }
+  .page :global(.hero-portrait) { width:min(84%,360px); padding:16px 12px 0; }
+  .page :global(.career-summary ol) { grid-template-columns:1fr; }
+  .page :global(.career-summary li + li) { border-left:0; border-top:1px solid var(--grid-rule); padding-left:0; }
+  .page :global(.career-summary li:not(:last-child)) { padding-right:0; }
+  .page :global(.career-summary a) { padding-block:12px; }
+  .page :global(.approach) { grid-template-columns:1fr; gap:32px; }
+  .page :global(.engineering-perspective) { border-left:0; border-top:1px solid var(--grid-rule); padding:20px 0 0; }
+  .page > :global(#about) { grid-template-columns:1fr; gap:28px; }
+  .page :global(.background-path) { padding-inline-start:12px; }
+  .page :global(.background-step)::after { left:-1px; top:27.5px; }
+  .page :global(.hero-perspectives) { margin-top:16px; }
+}
+@media(max-width:359px) {
+  .page :global(.hero-statement) { font-size:40px; }
+  .page :global(.hero h1) { font-size:16px; }
+  .page :global(.hero-role) { gap:6px 12px; font-size:12px; }
+  .page :global(.hero-tenure) { font-size:11px; }
+  .page :global(.hero-portrait) { width:86%; }
+}
+/* View timelines animate only contained decorative art; unsupported browsers
+   retain the composed static pose and existing one-time entrances. */
+@supports(animation-timeline:view()) {
+ @media(prefers-reduced-motion:no-preference) {
+  :global(html[data-page-motion=ready]:not([data-motion=reduced])) .page > :global(.hero) { view-timeline-name:--opening; }
+  :global(html[data-page-motion=ready]:not([data-motion=reduced])) .page :global(.portrait-frame) { animation:frame-turn linear both; animation-timeline:--opening; animation-range:exit 0% exit 85%; }
+ }
+}
+@keyframes frame-turn { from { transform:perspective(900px) rotateY(-18deg) rotateZ(7deg); } to { transform:perspective(900px) rotateY(12deg) rotateZ(-7deg); } }
+@media(prefers-reduced-motion:reduce) { .page :global(.portrait-frame),.page :global(.portrait-backdrop) { transform:none; } }
+@media(forced-colors:active),print { .page::after,.page > section::before,.page :global(.angle-frame),.page :global(.portrait-backdrop) { display:none; } }
+@media print { .page > section { min-height:0; } }
+
+.page :global(.career-intro h2) { font-size:clamp(38px,5vw,68px); }
+.page :global(.perspective-intro h2) { font-size:clamp(42px,5vw,68px); }
+/* The compact phone milestone strip is a real three-destination navigation. */
+@media(max-width:800px) {
+ .page :global(.career-summary ol) { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+ .page :global(.career-summary li + li) { border-top:0; border-left:1px solid var(--grid-rule); padding-left:14px; }
+ .page :global(.career-summary li:not(:last-child)) { padding-right:12px; }
+ .page :global(.career-summary a) { display:flex; flex-direction:column; align-items:start; justify-content:start; gap:7px; min-height:112px; padding-block:16px; font-size:12px; }
+ .page :global(.career-summary a > span:first-child) { font-size:20px; letter-spacing:-.04em; color:var(--accent); }
+ .page :global(.career-summary a > span:nth-child(2)) { line-height:1.5; }
+ .page :global(.career-summary a > span:last-child) { display:none; }
+ .page :global(.hero-portrait) { width:min(78%,340px); }
+}
+@media(min-width:801px) {
+ .page :global(.background-step:first-child) { margin-top:56px; }
+ .page :global(.background-step:nth-child(2)) { margin-top:28px; }
+ .page :global(.background-step)::after { top:-25px; height:29px; clip-path:polygon(0 calc(100% - 1px),100% 0,100% 1px,0 100%); }
+ .page :global(.background-step:last-child)::after {
+  display:block;
+  top:-23px;
+  width:calc(100% - 3px);
+  height:27px;
+  mask-image:linear-gradient(to right,#000 24%,transparent);
+ }
+}
+@media(max-width:800px) {
+ .page :global(.hero-perspectives) { gap:8px; }
+ .page :global(.hero-perspectives a) { gap:8px; font-size:12px; }
+}
+/* A single measured route replaces the disconnected spine/joints after hydration. */
+.page[data-journey-ready=true]::after { display:none; }
