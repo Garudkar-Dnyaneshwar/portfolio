@@ -1,3 +1,4 @@
+import { LineArrow } from '@/components/LineArrow';
 import { portfolioPath } from '@/lib/portfolio-path';
 import type { Metadata } from 'next';
 import { Header } from '@/components/Header';
@@ -14,8 +15,8 @@ export default function InternalToolsCase() {
     <>
       <Header caseStudy />
       <main id="main" tabIndex={-1} className={`page-width ${styles.page}`}>
-        <a className={styles.returnLink} href={portfolioPath('/#workflow-story')}>
-          <span aria-hidden="true">←</span> Back to internal tools
+        <a className={styles.returnLink} href={portfolioPath('/')}>
+          <span aria-hidden="true">←</span> Back to portfolio
         </a>
         <article aria-labelledby="case-title">
           <header className={styles.intro}>
@@ -24,9 +25,9 @@ export default function InternalToolsCase() {
               <h1 id="case-title">One place for <span>requirements.</span></h1>
             </div>
             <div className={styles.context}>
-              <p>Imagine two teams trying to follow one request after a meeting. This fictional example shows what I’d put in the shared record and why.</p>
+              <p>A fictional example of a request shared by sales and development.</p>
               <a className={styles.jumpLink} href="#sample-request">
-                See a sample request <span aria-hidden="true">↓</span>
+                See a sample request <span aria-hidden="true"><LineArrow direction="down" /></span>
               </a>
             </div>
           </header>
@@ -77,7 +78,7 @@ export default function InternalToolsCase() {
       </main>
       <footer className="site-footer page-width">
         <span>{profile.name}</span>
-        <a href={portfolioPath('/#ai-work')}>Explore applied AI <span aria-hidden="true">&nbsp;↗</span></a>
+        <a href={portfolioPath('/#capabilities')}>Explore skills &amp; tools <span aria-hidden="true"><LineArrow /></span></a>
       </footer>
     </>
   );

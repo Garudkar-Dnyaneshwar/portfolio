@@ -60,6 +60,12 @@ Owner requested creative photo integration. Built-in image_gen edited the existi
 
 Mobile-first copy refinement, November12: homepage introduction now uses only the existing second sentence, “My focus is making technical choices clear enough for people to build, review and deliver with confidence.” Removed repeated role/employer opening because role and employer remain in the same hero. No new claim, career fact or management scope introduced. Resume summary/PDF unchanged; portrait asset unchanged.
 
+## Riso Drum portrait treatment — November 28, 2026
+
+Danny requested a cyan and magenta risograph treatment for the default hero portrait, referencing ASCII Magic’s Riso Drum preview. Built-in ImageGen edited `public/images/dnyaneshwar-cutout-v3.webp` with two ink colors, violet overlaps, fine halftone grain and slight registration offsets. The prompt asked to preserve the sitter’s likeness, profile, glasses, hoodie, square crop and transparent silhouette. The selected runtime image is `public/images/dnyaneshwar-riso-drum.webp`, a 1100 × 1100 WebP with alpha and stripped metadata. The portrait reveal samples this same image.
+
+The local homepage showed the artwork by default and returned to it after Play and Pause in Chrome at 1440 × 900, 393 × 852 and 320 × 700. The default also loaded without JavaScript and with reduced motion. Local screenshots are in `.local/qa/riso-drum.LPz5Jv/`.
+
 ## Stack teaching example — November12,2026
 
 The owner requested a more creative explanation of technical focus. “Release plan”/Notes/POST /notes are generic illustrative artifacts authored solely for this explanation. They are not personal-product names, employer work, real portfolio projects, an implemented endpoint, persistence proof or an AI provider integration. SVG Save note and Keep/Edit elements are illustration, not live controls; real controls are the layer radios and Pause/Resume. MySQL and MongoDB are alternatives, not a claim that both belong in one employer stack. The visible Illustrative workflow caption and SVG descriptions retain this boundary. Actual technologies/descriptions/tools remain from profile.ts; no career facts, outcomes or scope changed. Homepage subtitle now says one task seen from interface to data.
@@ -227,3 +233,13 @@ The former internal-tools case page presents a fictional workflow at its existin
 ## Frontend modernization and hands-on engineering — 21 November 2026
 
 The owner confirmed work with AngularJS 1.6, Angular 5, 6, 8 and later versions, React migrations, and new React features inside existing AngularJS and Angular applications with the original routing retained. The owner independently built a Konva-based image editor end to end and worked with Node.js, Express.js, MySQL, and MongoDB. Python experience is described as proofs of concept. The Notebook uses a hypothetical reports screen to teach the migration pattern. The Approach copy reflects a preference for writing core logic that can be understood, tested and maintained.
+
+## Experience summaries from the earlier portfolio — 28 November 2026
+
+The owner requested one short work summary per Experience card and confirmed the current employer, titles and dates as the timeline to keep. The previous portfolio’s Experience section provides the e-commerce work for 2018, the point-of-sale, inventory and QR work across April 2019–September 2021, and the digital catalog, admin dashboard, client requirements and design collaboration across the two senior roles. The senior summaries refer to that shared period because the earlier site presented the work together. Project Lead describes the move into project leadership. The Engineering Manager line draws on confirmed current responsibilities and internal tools work.
+
+Local Chrome checks at 320, 393 and 1440 px confirmed that each year link settles on its corresponding card with the full summary in view. Typecheck passed. Captures are in `.local/qa/career-copy.LCvUKx/`.
+
+## Portfolio copy trims — revision 219
+
+The Engineering Manager chapter now uses one example from the owner-confirmed requirements tracking work. It preserves the management responsibilities in the adjoining list. The case study and Workshop board retain the fictional-example labels. Résumé Profile copy is shorter across the web and generated PDF, with the same role, tenure, responsibilities, selected work, and education. The homepage skills groups retain named tools and providers already represented in the profile. The earlier Internal Tools illustration is identified as historical in the Notebook.

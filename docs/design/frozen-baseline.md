@@ -1034,3 +1034,75 @@ The sentence following AI-assisted engineering uses centered italic type in the 
 ### Experience cards
 
 All six roles have their own surface with padded content and a transparent gap of 16 px on desktop and 12 px on phones. Localhost Chrome checks at both viewport sizes verified the six year destinations, the reverse jump from 2018 to 2023, the sticky handoff between roles, and the natural list in reduced motion. Typecheck passed.
+
+## Site-wide Riso palette — revision 208
+
+The Riso Drum portrait inspired the default palette. Two offset ink colors appear on display type, the portrait backdrop, section textures and footer trim. The dark palette uses violet ink and the light palette uses warm paper. The Notebook and web resume carry the same ink accents alongside their existing reading layouts. Returning visitors keep their pinned choice, and the palette picker can still rotate colors on new visits.
+
+Actual localhost Chrome checks covered 1440 × 900 desktop and 393 and 320 px phone widths, both themes, palette choice and persistence, new-visit rotation, Notebook and article pages, Resume, the internal-tools page, non-script rendering, print and contrast preferences. The five checked text and action color pairs each measured at least 5.78:1 in both standard themes. Local screenshots are in `.local/qa/site-riso.5oa92g/`. Typecheck passed. The freeze verifier still reports the existing `package.json` difference.
+
+## Palette-aware print effect — revision 209
+
+The selected palette provides both inks for the halftone, headline offsets and trim. The portrait uses a palette-specific CSS color treatment, shared by its photo, mosaic and flight layers, so visitors can change colors during the reveal and continue where they were.
+
+Localhost Chrome verified all ten palettes in light and dark mode, the picker at 393 px, changing palettes during the mosaic and returning to the photo, saved selection after reload, and the forced-color and higher-contrast fallbacks. Typecheck passed. Screenshots are in `.local/qa/palette-ink.hiMlnd/`.
+
+## Mobile type and print finish — revision 210
+
+Phone screens use a larger name and introduction, 14 px navigation labels and a shared 32–42 px scale for major section headings. Reduced hero spacing brings the portrait about 78 px higher at 393 px. Contact spacing is tighter, and the web résumé and Notebook give more width to reading text. Workshop changes are limited to phone headings, text and controls in CSS. The print texture stays active across all ten palettes. Mobile display type uses a finer ink offset for clearer letterforms.
+
+Local Chromium layout checks covered 320, 375, 393, 430 and 768 px widths across the homepage sections, Notebook, an article, Résumé and internal-tools case study, with selected desktop checks at 1440 px. Touch checks verified all ten palettes in both modes, six career jumps, four workshop rooms and the résumé destination. Playwright WebKit 26.5 with iPhone 13 emulation verified three palettes, light mode persistence, workshop room and CDAC selection, and navigation to the résumé. Typecheck passed. The freeze verifier still reports the existing `package.json` difference. Screenshots are in `.local/qa/mobile-polish.jbx2ZI/`.
+
+## Footer divider removal — revision 212
+
+Removed the thick print divider below the dotted signature. Actual localhost Chromium checks in desktop dark Cobalt and mobile light Riso confirmed no top border or shadow on the footer wrapper and a 1 px rule through the six navigation links.
+
+## Normal appearance — revision 213
+
+Normal is the first choice in the palette picker and the default for visitors without a saved choice. It uses the original Sage colors, original portrait and plain type in both light and dark mode. Saved print palettes remain selected across reloads. Rotation continues to cycle through the ten print palettes.
+
+Local Chromium checked fresh visits, palette changes, light and dark mode, persistence, portrait reveal playback and switching to Normal during playback at 1512 × 863 and 320 × 640. All ten print palettes were checked on desktop. The original portrait and Normal appearance also rendered with JavaScript disabled. Typecheck passed. The desktop capture is in `.local/qa/normal-palette.e3GAul/`.
+
+## Footer ride divider removal — revision 214
+
+Removed the thin line above the “Outside work” caption. Local Chrome checks at 1512 × 863 and 393 × 844 verified the divider was absent and the footer navigation rule remained visible.
+
+## Courtyard entry and phone controls — revision 215
+
+Explore my world opens the Workshop, which now follows the hero. The courtyard opens in the room selector. The scroll tour starts on request and can be paused and resumed. On phones, the room selector and Back lead navigation. Camera controls expand on request, and the selected exhibit has its own details panel.
+
+Local Chrome checked the hero link, guided stops, room and exhibit selection, camera zoom and room return at 1512 × 863, 393 × 844 and 320 × 640. Browser Back restored the selected request board stage after opening the internal-tools case study. Reduced-motion checks covered the career anchor at 699, 700, 999 and 1000 px. With WebGL disabled, the CDAC exhibit showed the matching dark or light still. WebKit with iPhone 13 emulation verified the hero link, CDAC exhibit and room return with live 3D. Typecheck passed. Screenshots are in `.local/qa/courtyard-entry-215/`.
+
+## Drafting reveals — revision 216
+
+The hero statement and six section headings enter with a pair of cursors, a growing selection frame and a horizontal text wipe. Each reveal runs once as its heading enters view. The frame follows the portfolio accent and disappears at the end. Same-group keyboard focus or a first click completes the reveal immediately. Reduced motion, forced colors, print and JavaScript-disabled views keep the text visible.
+
+Actual Chrome checked the seven heading states, frame and cursor alignment, Workshop entry, Notebook navigation and browser Back. Captures at 1512 × 863 and 393 × 844 use dark mode. The 320 × 640 capture uses light mode. WebKit with iPhone 13 emulation checked the heading animation and Workshop touch selection. Typecheck passed. Screenshots are in `.local/qa/drafting-reveals-216/`.
+
+## Viewport assembly — revision 217
+
+Selections frame individual content elements on their first viewport entry. The portrait, introductory copy, Workshop, skills groups, career entries, education and contact actions reveal in short staggered steps. Frames clear when their content leaves the viewport. Visited content stays visible on return. The sequence responds to page scrolling and allows immediate focus and activation.
+
+Actual Chrome at 1512 × 863, 393 × 844 and 320 × 640 verified element reveals, viewport bounds, reverse scrolling and the live Workshop. Keyboard focus immediately revealed its controls, and Notebook navigation returned through browser Back. Reduced motion, forced colors and JavaScript-disabled reading stayed available. Typecheck passed. Screenshots are in `.local/qa/viewport-assembly-217/`.
+
+## Portfolio cross-check — revision 218
+
+The homepage reveals elements once as they enter the viewport. The reveal area now adapts to the space below the sticky header and updates when the window resizes. Chrome reproduced a hidden portrait at 320 × 155 before the correction. The same portrait and the Contact heading now settle at that size, and the Approach heading reveals after resizing to 768 × 300.
+
+Local Chrome checked all 42 marked elements at 1512 × 863, 393 × 844 and 320 × 640. WebKit with iPhone 13 emulation exercised the same sequence at 390 × 844. All four Workshop rooms and ten objects, the scroll tour, the three request stages, browser Back, all 15 local page routes and the résumé PDF were checked. The key layouts fit across 14 widths. Reduced motion, forced colors and JavaScript-disabled reading remain available.
+
+The development command accepts a custom host and port. The README includes the flags for the standard 127.0.0.1:3175 preview. The lockfile matched the previous revision, and typecheck and the 232-file freeze check passed. Checks used the existing localhost preview. Screenshots and coverage notes are in `.local/qa/portfolio-e2e-218/`.
+
+## Portfolio copy trims — revision 219
+
+The homepage now gives Internal Tools and Notebook direct links from Approach. The Skills section retains four named capability groups and 19 accompanying marks, down from 84 images, and drops the general AI reflection. The separate three-role strip is gone. The Experience section retains all six career jumps and uses the current role paragraph for one concrete example of shared requirements tracking.
+
+The Workshop overview and selected room descriptions are shorter. Room and object names, the tour, camera controls and fictional-example disclosures remain available. Contact and the footer drop repeated explanations and identity text. The Internal Tools example, selected Notebook copy, and both résumé formats are shorter. The artwork article identifies the Internal Tools illustration as historical. All six roles and dates, both education records, and résumé selected work remain available.
+
+Actual localhost checks passed in Chrome at 1512 × 863, 393 × 844 and 320 × 640, and in iPhone 13 WebKit emulation. The 40 current viewport reveals, six career jumps, all 15 routes and fragment targets, Workshop navigation, case-study return and PDF download passed. The PDF remained one page with two contact links. Typecheck and the 232-file freeze check passed. Evidence is in `.local/qa/copy-trims-219/`.
+
+## Mobile reading scroll — revision 220
+
+Ordinary vertical swipes on touch-first screens move the portfolio 40% of the finger distance and stop on release. The shared layout applies the pace to the homepage, Notebook, case study and résumé. Native touch handling covers links, controls, nested scrollers, zoomed pages, selection, and dedicated gesture surfaces such as the Workshop. Reduced motion and JavaScript-disabled reading use browser scrolling.
+
+At 393 × 844 in local Chrome mobile emulation, a 300 px swipe settled at 347–349 px with browser momentum before the change and at 120 px after it. A 200 px swipe traveled 80 px at 320 × 640 and 844 × 390. Reverse swipes, native page pinch, the Workshop pinch, the palette scroller and browser Back passed. Desktop wheel input still traveled 84 px for a 300 px event. iPhone WebKit emulation passed a supplemental DOM-event check and a Notebook tap. Native iPhone swipe feel remains unverified on physical hardware. Typecheck and the 233-file freeze check passed. Measurements are in `.local/qa/mobile-reading-220/`.

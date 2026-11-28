@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { workshopLearning, workshopLearningLanding } from '@/content/workshopLearning';
-import { journeyDots } from '@/lib/journeyDots';
+import { journeyDotRadius } from '@/lib/journeyDots';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -617,18 +617,15 @@ export function createAtelierScene(host: HTMLElement, onSelect: (floor: number, 
   const stairPath = new THREE.Group(); stairPath.userData.artifact = true; foundation.add(stairPath);
   const stairDotGeometry = new THREE.SphereGeometry(1, 12, 8);
   resources.push(stairDotGeometry);
-  const stairDots = journeyDots.map(({ radius }) => {
-    const material = new THREE.MeshBasicMaterial({ toneMapped: false, transparent: true, depthWrite: false });
-    const dot = new THREE.Mesh(stairDotGeometry, material);
-    dot.scale.setScalar(radius * .016);
-    dot.visible = false;
-    stairPath.add(dot);
-    resources.push(material);
-    return dot;
-  });
+  const stairDotMaterial = new THREE.MeshBasicMaterial({ toneMapped: false, transparent: true, depthWrite: false });
+  resources.push(stairDotMaterial);
+  const stairDot = new THREE.Mesh(stairDotGeometry, stairDotMaterial);
+  stairDot.scale.setScalar(journeyDotRadius * .016);
+  stairDot.visible = false;
+  stairPath.add(stairDot);
   const refreshStairDotColor = () => {
     const accent = getComputedStyle(host).getPropertyValue('--accent').trim();
-    stairDots.forEach(({ material }) => material.color.set(accent || '#9edbd2'));
+    stairDotMaterial.color.set(accent || '#9edbd2');
   };
   refreshStairDotColor();
   for (let step = 0; step < stairStepCount; step++) {
@@ -1264,13 +1261,11 @@ export function createAtelierScene(host: HTMLElement, onSelect: (floor: number, 
     const dotVisibility = THREE.MathUtils.smoothstep(stairProgress, .70, .79)
       * (1 - THREE.MathUtils.smoothstep(stairProgress, 1.38, 1.57));
     host.toggleAttribute('data-stair-journey', dotVisibility > .12);
-    stairDots.forEach((dot, index) => {
-      const step = THREE.MathUtils.clamp(revealedSteps - (2 - index) * 1.05 - .65, 0, stairStepCount - 1);
-      // Follow the tread edges, leaving the centered riser lettering readable.
-      dot.position.set(.43 - index * .14, .275 + step * .195, 2.76 - step * .28);
-      dot.material.opacity = dotVisibility * journeyDots[index].opacity;
-      dot.visible = dotVisibility > 0;
-    });
+    const step = THREE.MathUtils.clamp(revealedSteps - .65, 0, stairStepCount - 1);
+    // Follow the tread edges, leaving the centered riser lettering readable.
+    stairDot.position.set(.15, .275 + step * .195, 2.76 - step * .28);
+    stairDotMaterial.opacity = dotVisibility;
+    stairDot.visible = dotVisibility > 0;
     stairLights.forEach((material, index) => {
       // One shared timeline reveals each label with its tread, bottom to top.
       const progress = inspectingStairs

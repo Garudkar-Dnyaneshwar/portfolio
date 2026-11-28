@@ -48,21 +48,16 @@
   background: var(--surface);
 }
 
-.details {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px 24px;
-  margin-top: clamp(14px, 3vw, 30px);
-  color: var(--muted);
-  font-size: .875rem;
-}
-
 .social {
   display: flex;
   flex-wrap: wrap;
   column-gap: 24px;
+  margin-top: clamp(14px, 3vw, 30px);
+  font-size: .875rem;
+}
+
+@media (min-width: 801px) {
+  .social { justify-content: flex-end; }
 }
 
 .social a {
@@ -100,7 +95,6 @@
   min-height: var(--ride-intro-height);
   max-width: 1200px;
   padding-block: 14px;
-  border-top: 1px solid var(--line);
 }
 
 .rideNote {
@@ -166,7 +160,7 @@
 }
 
 @media (max-width: 420px) {
-  .nav a { font-size: .8125rem; }
+  .nav a { font-size: .875rem; }
 }
 
 @supports (animation-timeline: scroll()) and (offset-path: path("M 0 0 L 1 1")) {
@@ -178,7 +172,8 @@
 
     :global(html[data-page-motion=ready]:not([data-motion=reduced])) .rideFrame:has([data-journey-closing]) {
       position: sticky;
-      top: max(0px, calc(100svh - var(--ride-intro-height) - var(--landscape-height)));
+      /* Keep the crop stable while the frame follows the space available below the browser bars. */
+      top: max(0px, calc(100dvh - var(--ride-intro-height) - var(--landscape-height)));
     }
 
     :global(html[data-page-motion=ready]:not([data-motion=reduced])) .rideFrame:has([data-journey-closing]) .rideLetter {

@@ -18,16 +18,14 @@
   /* Keep the drawings below the sticky header when visitors follow a chapter link. */
   scroll-margin-top:min(0px, calc(58px - var(--page-section-inset)));
 }
-.page > :is(:global(#ai-work), :global(#workflow-story), :global(#experience), :global(#approach), :global(#capabilities), :global(#about)) {
+.page > :is(:global(#experience), :global(#approach), :global(#capabilities), :global(#about)) {
   /* The guide draws above the heading and fits below the header on deep links. */
   padding-top:max(94px, calc(var(--page-section-inset) + 24px));
   scroll-margin-top:0;
 }
-.page > :global(#ai-work) { --chapter-tone:var(--chapter-pine); }
-.page > :global(#workflow-story) { --chapter-from:var(--chapter-pine); --chapter-tone:var(--chapter-pine); }
-.page > :global(#experience) { --chapter-from:var(--chapter-workshop); }
+.page > :global(#approach) { --chapter-from:var(--chapter-workshop); }
 .page > :global(#approach),.page > :global(#capabilities),.page > :global(#experience),.page > :global(#about) { --chapter-tone:var(--chapter-graphite); }
-.page > :global(#capabilities),.page > :global(#about) { --chapter-from:var(--chapter-graphite); }
+.page > :global(#capabilities),.page > :global(#experience),.page > :global(#about) { --chapter-from:var(--chapter-graphite); }
 .page > :global(#contact)::before { bottom:-304px; background:linear-gradient(var(--chapter-graphite),var(--chapter-pine)); }
 .page::after { content:''; position:absolute; z-index:2; pointer-events:none; inset:0 0 -24px; background:linear-gradient(var(--grid-rule),var(--grid-rule)) left var(--grid-edge) top / 1px 100% no-repeat; }
 .page :global(h2) { font-size:var(--type-section); font-weight:520; line-height:1.04; letter-spacing:-.055em; }
@@ -109,105 +107,6 @@
 .page :global(.hero-perspectives a:nth-child(3)) { --perspective-dot-size:7px; --perspective-dot-opacity:1; }
 .page :global(.hero-perspectives a span) { color:var(--accent); }
 .page :global(.hero-perspectives a:hover) { color:var(--text); }
-.selectedWork {
-  border-top: 1px solid var(--grid-rule);
-  margin-bottom: clamp(24px, 4vw, 44px);
-  scroll-margin-top: 20px;
-}
-.page .selectedWork h2 {
-  padding-block: 14px 18px;
-  color: var(--accent);
-  font-size: clamp(20px, 2.2vw, 28px);
-  letter-spacing: -.035em;
-  line-height: 1.25;
-}
-.workList {
-  display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  gap: 0 clamp(20px, 4vw, 52px);
-}
-.featuredWork { grid-row: span 2; }
-.workFeature {
-  display: grid;
-  gap: 16px;
-  padding: clamp(16px, 3vw, 32px);
-  background: var(--surface);
-  border-block: 1px solid var(--grid-rule);
-  border-inline-start: 2px solid var(--accent);
-}
-.workHeading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-}
-.workHeading h3 { font-size: clamp(20px, 2.3vw, 32px); font-weight: 550; letter-spacing: -.04em; line-height: 1.18; }
-.workHeading > span { color: var(--accent); }
-.workFeature:is(:hover, :focus-visible) .workHeading h3 { color: var(--accent); }
-.workRecord { border-top: 1px solid var(--grid-rule); padding-top: 14px; }
-.workExample { color: var(--muted); font-size: 13px; }
-.workRequest { margin-top: 5px; font-size: 16px; font-weight: 550; line-height: 1.45; }
-.workDetails {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 12px 24px;
-  margin-top: 14px;
-  font-size: 14px;
-  line-height: 1.45;
-}
-.workDetails dt { color: var(--muted); font-size: 13px; }
-.workDetails dd { margin-top: 2px; }
-.workSteps {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: 20px;
-  text-align: center;
-  font-size: 13px;
-  line-height: 1.35;
-  color: var(--muted);
-}
-.workSteps::before { content: ''; position: absolute; inset: 4px calc(100% / 6) auto; height: 1px; background: var(--grid-rule); }
-.workSteps li { position: relative; min-width: 0; }
-.workSteps li::before {
-  content: '';
-  display: block;
-  width: 9px;
-  height: 9px;
-  margin: 0 auto 7px;
-  border: 1px solid var(--muted);
-  border-radius: 50%;
-  background: var(--surface);
-}
-.workSteps [aria-current='step'] { color: var(--accent); font-weight: 550; }
-.workSteps [aria-current='step']::before { border-color: var(--accent); background: var(--accent); }
-.workList > li:not(.featuredWork) { border-top: 1px solid var(--grid-rule); display: grid; align-items: center; }
-.workList > li:last-child { border-bottom: 1px solid var(--grid-rule); }
-.workList > li:not(.featuredWork) > a {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 4px 16px;
-  align-items: baseline;
-  min-height: 48px;
-  padding-block: 14px;
-  font-size: 15px;
-  line-height: 1.55;
-}
-.workList > li:not(.featuredWork) > a > :first-child { font-weight: 550; }
-.workList > li:not(.featuredWork) > a > :nth-child(2) { grid-row: 2; color: var(--muted); font-size: 14px; }
-.workList > li:not(.featuredWork) > a > :last-child { grid-column: 2; grid-row: 1; color: var(--accent); }
-.workList > li:not(.featuredWork) > a:is(:hover, :focus-visible) > :first-child { color: var(--accent); }
-.selectedWork a:focus-visible { outline-offset: 2px; }
-@media (max-width: 700px) {
-  .workList { grid-template-columns: minmax(0, 1fr); }
-  .featuredWork { grid-row: auto; margin-bottom: 14px; }
-}
-
-.page :global(.career-summary) { border-block:1px solid var(--grid-rule); padding-block:4px; margin-block-end:var(--page-section-extra); }
-.page :global(.career-summary ol) { gap:0; }
-.page :global(.career-summary a) { padding-block:20px; }
-.page :global(.career-summary li + li) { border-left:1px solid var(--grid-rule); padding-left:28px; }
-.page :global(.career-summary li:not(:last-child)) { padding-right:28px; }
 /* The career record follows the skills and examples. */
 .page :global(.career-intro) { margin-top:0; max-width:100%; }
 .page :global(.career-intro h2) { max-width:18ch; font-size:clamp(42px,6vw,84px); }
@@ -215,13 +114,11 @@
 .page :global(.employer) { padding-top:24px; border-top:1px solid var(--grid-rule); }
 .page :global(.management-remit ul) { padding-left:16px; border-left:1px solid var(--grid-rule); }
 /* The engineering viewpoint and its toolkit are one continuous chapter. */
-.page :global(.approach) { grid-template-columns:.9fr 1.1fr; gap:60px; align-items:center; }
 .page :global(.perspective-intro) { padding-top:0; }
 .page :global(.perspective-intro h2) { font-size:clamp(44px,6vw,84px); }
 .page :global(.perspective-intro h2 span) { color:var(--accent); }
-.page :global(.perspective-intro > p:not(.folio-note)) { max-width:34ch; font-size:15px; }
+.page :global(.perspective-intro > p:not(.folio-note)) { max-width:64ch; font-size:16px; }
 .approachLinks { display:flex; flex-wrap:wrap; gap:0 24px; }
-.page :global(.engineering-perspective) { position:relative; border-left:1px solid var(--grid-rule); padding-left:28px; }
 .page > :global(#capabilities) :global(h2) { font-size:28px; letter-spacing:-.04em; }
 .page :global(.engineering-focus) { margin-top:28px; }
 .page :global(.focus-support) { gap:0; border-top:1px solid var(--grid-rule); }
@@ -249,35 +146,44 @@
   .page :global(.background-institution) { max-width:30ch; }
 }
 @media(max-width:800px) {
-  .page > :global(.hero) { grid-template-columns:1fr; padding-top:20px; gap:24px; }
-  .page :global(.hero-identity) { display:block; padding-bottom:20px; }
-  .page :global(.hero-role) { margin-top:10px; }
-  .page :global(.hero-statement) { font-size:clamp(45px,9.5vw,76px); }
-  .page :global(.hero-statement-angle) { font-size:1.65em; }
-  .page :global(.hero-description) { max-width:36ch; margin-top:22px; }
-  .page :global(.hero-portrait) { width:min(84%,360px); padding:16px 12px 0; }
-  .page :global(.career-summary ol) { grid-template-columns:1fr; }
-  .page :global(.career-summary li + li) { border-left:0; border-top:1px solid var(--grid-rule); padding-left:0; }
-  .page :global(.career-summary li:not(:last-child)) { padding-right:0; }
-  .page :global(.career-summary a) { padding-block:12px; }
-  .page :global(.approach) { grid-template-columns:1fr; gap:32px; }
-  .page :global(.engineering-perspective) { border-left:0; border-top:1px solid var(--grid-rule); padding:20px 0 0; }
+  .page {
+    --type-phone-section: clamp(2rem, 9.2vw, 2.625rem);
+    --page-section-extra: 18px;
+  }
+  .page > :global(.hero) { grid-template-columns:1fr; padding-top:16px; gap:16px; }
+  .page :global(.hero-identity) { display:block; padding-bottom:14px; }
+  .page :global(.hero-identity), .page :global(.hero-copy) { text-align:center; }
+  .page :global(.hero h1) { font-size:clamp(1.25rem,5.5vw,1.5rem); line-height:1.25; }
+  .page :global(.hero-role) { margin-top:6px; font-size:.875rem; gap:3px 12px; }
+  .page :global(.hero-tenure) { font-size:.8125rem; }
+  .page :global(.hero-role), .page :global(.hero-actions) { justify-content:center; }
+  .page :global(.hero-statement) { margin-top:4px; font-size:clamp(2.5rem,11.25vw,4.75rem); }
+  .page :global(.hero-statement-angle) { margin-inline:auto; }
+  .page :global(.hero-description) { max-width:36ch; margin:16px auto 0; font-size:1rem; line-height:1.55; }
+  .page :global(.hero-actions) { margin-top:16px; gap:8px; }
+  .page :global(.hero-action-experience) { gap:8px; }
+  .page :global(.hero-action-arrow) { width:24px; }
+  .page :global(.hero-location) { margin-top:12px; font-size:.875rem; }
+  .page :global(.hero-portrait) { max-width:560px; justify-self:center; padding:8px 8px 0; }
+  .page :global(.portrait-frame) { inset:4% 2%; transform:rotate(3deg); }
+  .page :global(.portrait-backdrop) { inset:8% 7% 2%; transform:rotate(-5deg); }
   .page > :global(#about) { grid-template-columns:1fr; gap:28px; }
+  .page > :global(#about) :global(h2) { font-size:var(--type-phone-section); }
   .page :global(.background-path) { padding-inline-start:12px; }
   .page :global(.background-step)::after { left:-1px; top:27.5px; }
-  .page :global(.hero-perspectives) { margin-top:16px; }
+  .page :global(.folio-note) { margin-bottom:18px; font-size:.875rem; }
+  .page :global(.section-intro > p:last-child:not(.folio-note)) { margin-top:16px; }
+  .page :global(.experience-layout) { margin-top:32px; }
+  .page :global(.hero-perspectives) { margin-top:14px; gap:8px; }
+  .page :global(.hero-perspectives a) { gap:8px; font-size:.875rem; }
 }
 @media(max-width:359px) {
-  .page :global(.hero-statement) { font-size:40px; }
-  .page :global(.hero h1) { font-size:16px; }
-  .page :global(.hero-role) { gap:6px 12px; font-size:12px; }
-  .page :global(.hero-tenure) { font-size:11px; }
-  .page :global(.hero-portrait) { width:86%; }
+  .page > :global(#workshop) { scroll-margin-top:-12px; }
 }
 /* View timelines animate only contained decorative art; unsupported browsers
    retain the composed static pose and existing one-time entrances. */
 @supports(animation-timeline:view()) {
- @media(prefers-reduced-motion:no-preference) {
+ @media(min-width:801px) and (prefers-reduced-motion:no-preference) {
   :global(html[data-page-motion=ready]:not([data-motion=reduced])) .page > :global(.hero) { view-timeline-name:--opening; }
   :global(html[data-page-motion=ready]:not([data-motion=reduced])) .page :global(.portrait-frame) { animation:frame-turn linear both; animation-timeline:--opening; animation-range:exit 0% exit 85%; }
  }
@@ -289,16 +195,9 @@
 
 .page :global(.career-intro h2) { font-size:clamp(38px,5vw,68px); }
 .page :global(.perspective-intro h2) { font-size:clamp(42px,5vw,68px); }
-/* The compact phone milestone strip is a real three-destination navigation. */
 @media(max-width:800px) {
- .page :global(.career-summary ol) { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
- .page :global(.career-summary li + li) { border-top:0; border-left:1px solid var(--grid-rule); padding-left:14px; }
- .page :global(.career-summary li:not(:last-child)) { padding-right:12px; }
- .page :global(.career-summary a) { display:flex; flex-direction:column; align-items:start; justify-content:start; gap:7px; min-height:112px; padding-block:16px; font-size:12px; }
- .page :global(.career-summary a > span:first-child) { font-size:20px; letter-spacing:-.04em; color:var(--accent); }
- .page :global(.career-summary a > span:nth-child(2)) { line-height:1.5; }
- .page :global(.career-summary a > span:last-child) { display:none; }
- .page :global(.hero-portrait) { width:min(78%,340px); }
+ .page :global(.career-intro h2), .page :global(.perspective-intro h2) { font-size:var(--type-phone-section); line-height:1.08; }
+ .page > :global(#capabilities) :global(h2) { font-size:clamp(1.875rem,8.4vw,2.375rem); }
 }
 @media(min-width:801px) {
  .page :global(.background-step:first-child) { margin-top:56px; }
@@ -311,10 +210,6 @@
   height:27px;
   mask-image:linear-gradient(to right,#000 24%,transparent);
  }
-}
-@media(max-width:800px) {
- .page :global(.hero-perspectives) { gap:8px; }
- .page :global(.hero-perspectives a) { gap:8px; font-size:12px; }
 }
 /* A single measured route replaces the disconnected spine/joints after hydration. */
 .page[data-journey-ready=true]::after { display:none; }

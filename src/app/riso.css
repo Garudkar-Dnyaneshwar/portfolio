@@ -1,0 +1,140 @@
+/* Two offset ink plates and a static halftone screen use the selected palette. */
+@media screen and (forced-colors: none) {
+  :root {
+    --print-primary-edge: color-mix(in srgb, var(--accent) var(--print-primary-coverage, 58%), transparent);
+    --print-secondary-edge: color-mix(in srgb, var(--copper-ink) var(--print-secondary-coverage, 65%), transparent);
+    --print-primary-dot: color-mix(in srgb, var(--accent) var(--print-primary-dot-coverage, 23%), transparent);
+    --print-secondary-dot: color-mix(in srgb, var(--copper-ink) var(--print-secondary-dot-coverage, 28%), transparent);
+    --print-screen: radial-gradient(circle at 2px 2px, var(--print-secondary-dot) .65px, transparent 1.12px) 0 0 / 6px 6px,
+      radial-gradient(circle at 2px 2px, var(--print-primary-dot) .58px, transparent 1.06px) 2px 1px / 6px 6px;
+    --print-offset: -1px .6px var(--print-secondary-edge), 1px -.6px var(--print-primary-edge);
+  }
+
+  html[data-theme='light'] {
+    --print-primary-coverage: 50%;
+    --print-secondary-coverage: 58%;
+    --print-primary-dot-coverage: 19%;
+    --print-secondary-dot-coverage: 23%;
+  }
+
+  html[data-palette='riso'] {
+    --background: #100d18;
+    --surface: #191424;
+    --surface-raised: #241c32;
+    --text: #fff3fc;
+    --muted: #c5b6cf;
+    --riso-cyan: #65d8e9;
+    --riso-magenta: #f58bc3;
+    --accent: var(--riso-magenta);
+    --accent-hover: #ffb6dc;
+    --accent-soft: rgb(245 139 195 / .12);
+    --copper-ink: var(--riso-cyan);
+    --line: #81708c;
+    --soft-line: #443653;
+    --chapter-workshop: #191a2b;
+    --chapter-graphite: #191323;
+    --chapter-pine: #181727;
+    --workshop-glow: rgb(101 216 233 / .13);
+    --work-light: rgb(245 139 195 / .10);
+    --resume-ink: #2d2039;
+    --resume-muted: #605167;
+    --resume-accent: #89235f;
+    --resume-paper: #fff7f1;
+  }
+
+  html[data-palette='riso'][data-theme='light'] {
+    --background: #fff8f1;
+    --surface: #faf0ed;
+    --surface-raised: #f0e1e9;
+    --text: #2d2039;
+    --muted: #605167;
+    --riso-cyan: #08677d;
+    --riso-magenta: #95266a;
+    --accent-hover: #712053;
+    --accent-soft: rgb(149 38 106 / .09);
+    --line: #8c7492;
+    --soft-line: #d8c7d5;
+    --chapter-workshop: #edf1f4;
+    --chapter-graphite: #f8ecea;
+    --chapter-pine: #f3eaf2;
+    --workshop-glow: rgb(8 103 125 / .12);
+    --work-light: rgb(149 38 106 / .065);
+  }
+
+  /* Recolor the portrait's original ink while keeping its grain and silhouette. */
+  html[data-palette='sage'] { --portrait-ink-filter: hue-rotate(183deg) saturate(.78); }
+  html[data-palette='cobalt'] { --portrait-ink-filter: hue-rotate(266deg) saturate(.83); }
+  html[data-palette='copper'] { --portrait-ink-filter: hue-rotate(68deg) saturate(.83); }
+  html[data-palette='lilac'] { --portrait-ink-filter: hue-rotate(313deg) saturate(.72); }
+  html[data-palette='blush'] { --portrait-ink-filter: hue-rotate(13deg) saturate(.75); }
+  html[data-palette='seafoam'] { --portrait-ink-filter: hue-rotate(210deg) saturate(.76); }
+  html[data-palette='butter'] { --portrait-ink-filter: hue-rotate(96deg) saturate(.68); }
+  html[data-palette='glacier'] { --portrait-ink-filter: hue-rotate(242deg) saturate(.72); }
+  html[data-palette='electric-lime'] { --portrait-ink-filter: hue-rotate(128deg) saturate(.84); }
+
+  :where(html:not([data-palette='normal'])) :is(main h1, main h2) { text-shadow: var(--print-offset); }
+  :where(html:not([data-palette='normal'])) .wordmark { text-shadow: -.65px .35px var(--print-secondary-edge), .65px -.35px var(--print-primary-edge); }
+  :where(html:not([data-palette='normal'])) :is(.hero h1, .resume-document h2) { text-shadow: none; }
+
+  :where(html:not([data-palette='normal'])) .hero-statement > span:first-child {
+    text-shadow: -.018em .014em var(--print-secondary-edge), .017em -.009em var(--print-primary-edge);
+  }
+
+  :where(html:not([data-palette='normal'])) .hero-statement-angle {
+    text-shadow: -.022em .011em var(--print-secondary-edge);
+  }
+
+  :where(html:not([data-palette='normal'])) .hero-action-experience {
+    box-shadow: -2px 2px var(--print-secondary-edge);
+  }
+
+  :where(html:not([data-palette='normal'])) .wordmark::after,
+  :where(html:not([data-palette='normal'])) .folio-note::before {
+    box-shadow: -3px 2px 0 -.4px var(--print-secondary-edge);
+  }
+
+  :where(html:not([data-palette='normal'])) .hero .portrait-art .portrait-backdrop {
+    background: var(--print-screen), linear-gradient(132deg, var(--accent-soft), var(--surface-raised));
+    box-shadow: 5px -3px 0 var(--workshop-glow);
+  }
+
+  /* Taper the screen into the paper, with a clear reading area for each chapter. */
+  :where(html:not([data-palette='normal'])) main:has(> .hero) > section:not(.hero)::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    inline-size: min(53%, 600px);
+    block-size: min(100%, 330px);
+    z-index: -1;
+    pointer-events: none;
+    background: var(--print-screen);
+    mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 8%, rgb(0 0 0 / .7) 38%, transparent 100%);
+  }
+
+  @media (max-width: 800px) {
+    :root { --print-offset: -.65px .4px var(--print-secondary-edge), .65px -.4px var(--print-primary-edge); }
+
+    :where(html:not([data-palette='normal'])) .hero-statement > span:first-child {
+      text-shadow: -.014em .01em var(--print-secondary-edge), .014em -.008em var(--print-primary-edge);
+    }
+
+    :where(html:not([data-palette='normal'])) .hero-statement-angle { text-shadow: -.016em .009em var(--print-secondary-edge); }
+
+    :where(html:not([data-palette='normal'])) main:has(> .hero) > section:not(.hero)::after {
+      inline-size: 36%;
+      block-size: min(100%, 180px);
+      opacity: .65;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    :root {
+      --print-offset: none;
+      --print-primary-edge: transparent;
+      --print-secondary-edge: transparent;
+      --print-screen: none;
+    }
+    :where(html:not([data-palette='normal'])) :is(.hero-statement > span:first-child, .hero-statement-angle) { text-shadow: none; }
+  }
+}

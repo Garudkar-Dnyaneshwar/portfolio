@@ -140,7 +140,6 @@ export function Header({ resume = false, caseStudy = false }: { resume?: boolean
         <nav aria-label="Main navigation" ref={navigation}>
           <span className="nav-indicator-track" aria-hidden="true"><span className="nav-indicator" /></span>
           <a data-nav-id="approach" href={`${prefix}#approach`} aria-current={active === 'approach' ? 'location' : undefined}>Approach</a>
-          <a data-nav-id="work" href={`${prefix}#ai-work`} aria-current={active === 'work' ? 'location' : undefined}>Work</a>
           <a data-nav-id="experience" href={`${prefix}#experience`} aria-current={active === 'experience' ? 'location' : undefined}>Experience</a>
           <a data-nav-id="about" href={`${prefix}#about`} aria-current={active === 'about' ? 'location' : undefined}>About</a>
           <a data-nav-id="contact" href={`${prefix}#contact`} aria-current={active === 'contact' ? 'location' : undefined}>Contact</a>

@@ -2,8 +2,7 @@ import { drawPortraitFlight, portraitArrival, portraitEntrance, portraitReturn }
 
 // The portrait uses a 128 × 128 grid so a completed field of dots can carry the photo.
 const gridSize = 128;
-const canvasSize = 1024;
-const splitDuration = 300;
+const splitDuration = 160;
 
 type Point = { x: number; y: number };
 type Color = [number, number, number];
@@ -70,6 +69,8 @@ export function mountPortraitMosaic(
     return { x, y, size, readyAt, painted: false, color: [red / area, green / area, blue / area] };
   }
 
+  const pixelRatio = Math.min(window.devicePixelRatio, 2);
+  const canvasSize = Math.max(gridSize, Math.min(1024, Math.round(canvas.clientWidth * pixelRatio)));
   canvas.width = canvas.height = ink.width = ink.height = flight.width = flight.height = canvasSize;
   settled.scale(canvasSize / gridSize, canvasSize / gridSize);
 
@@ -88,6 +89,8 @@ export function mountPortraitMosaic(
   let launching = true;
   let departure: { start: number; origin: Point; onReturn: () => void } | undefined;
   const maximumSplits = (cells.length - 1) / 3;
+  const pointers = new Map<number, Point>();
+  const strokes: { start?: Point; end: Point }[] = [];
   canvas.dataset.splits = '0';
 
   function dotColor(color: Color) {
@@ -139,6 +142,19 @@ export function mountPortraitMosaic(
       }
     }
 
+    transitions = moving;
+    if (root.painted && strokes.length) {
+      const { left, top, width, height } = canvas.getBoundingClientRect();
+      if (width && height) {
+        const toGrid = (position: Point): Point => ({
+          x: (position.x - left) * gridSize / width,
+          y: (position.y - top) * gridSize / height,
+        });
+        for (const { start, end } of strokes) trace(start && toGrid(start), toGrid(end), now);
+      }
+      strokes.length = 0;
+    }
+
     context.clearRect(0, 0, canvasSize, canvasSize);
     context.drawImage(ink, 0, 0);
     context.save();
@@ -168,7 +184,6 @@ export function mountPortraitMosaic(
       else drawPortraitFlight(overlay, canvasSize, origin, now - started, flightColor);
     }
 
-    transitions = moving;
     canvas.dataset.splits = String(splits);
     if (moving.length) requestPaint();
     else if (splits === maximumSplits) onComplete();
@@ -190,66 +205,54 @@ export function mountPortraitMosaic(
     }
 
     splits += 1;
-    requestPaint();
-  }
-
-  function contains(dot: Dot, point: Point) {
-    const radius = dot.size / 2;
-    const dx = point.x - dot.x - radius;
-    const dy = point.y - dot.y - radius;
-    return dx * dx + dy * dy <= radius * radius;
   }
 
   function trace(start: Point | undefined, end: Point, now: number) {
     if (splits === maximumSplits) return;
 
-    // Subdivide fast strokes so they reach the small circles between browser events.
-    const dx = start ? end.x - start.x : 0;
-    const dy = start ? end.y - start.y : 0;
-    const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy)));
-    let previous = start;
-    for (let step = 1; step <= steps; step += 1) {
-      const point = { x: end.x - dx * (1 - step / steps), y: end.y - dy * (1 - step / steps) };
-      if (point.x >= 0 && point.x < gridSize && point.y >= 0 && point.y < gridSize) {
-        const dot = cells[Math.floor(point.y) * gridSize + Math.floor(point.x)];
-        if (dot.size > 1 && dot.painted && contains(dot, point)
-          && (!previous || !contains(dot, previous))) {
-          split(dot, now);
-        }
+    // Follow the whole stroke and use each dot's square so touches in the gaps count.
+    const x = start?.x ?? end.x;
+    const y = start?.y ?? end.y;
+    const dx = end.x - x;
+    const dy = end.y - y;
+    const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) * 2));
+    for (let step = 0; step <= steps; step += 1) {
+      const column = Math.floor(x + dx * step / steps);
+      const row = Math.floor(y + dy * step / steps);
+      if (column >= 0 && column < gridSize && row >= 0 && row < gridSize) {
+        const dot = cells[row * gridSize + column];
+        if (dot.size > 1 && dot.painted) split(dot, now);
       }
-      previous = point;
     }
   }
 
-  const pointers = new Map<number, { point: Point; overCanvas: boolean }>();
-
   function track(event: PointerEvent) {
-    if (departure) return;
-    const previous = pointers.get(event.pointerId);
-    if (event.pointerType === 'touch' && !previous && event.type !== 'pointerdown') return;
-    const point = { x: event.clientX, y: event.clientY };
-    const overCanvas = event.target === canvas;
-    pointers.set(event.pointerId, { point, overCanvas });
-    if (event.type !== 'pointermove' || (!overCanvas && !previous?.overCanvas)) return;
+    if (departure || splits === maximumSplits) return;
+    const down = event.type === 'pointerdown';
+    let previous = down ? undefined : pointers.get(event.pointerId);
+    if (!down && event.pointerType !== 'mouse' && !previous) return;
+    if (down && event.pointerType !== 'mouse') canvas.setPointerCapture(event.pointerId);
 
-    const { left, top, width, height } = canvas.getBoundingClientRect();
-    if (!width || !height) return;
-    const toGrid = (position: Point): Point => ({
-      x: (position.x - left) * gridSize / width,
-      y: (position.y - top) * gridSize / height,
-    });
-    trace(previous && toGrid(previous.point), toGrid(point), performance.now());
+    // Keep the sampled path, but measure the canvas and process drawing once per frame.
+    const samples = down ? [] : event.getCoalescedEvents?.();
+    for (const sample of samples?.length ? samples : [event]) {
+      const end = { x: sample.clientX, y: sample.clientY };
+      strokes.push({ start: previous, end });
+      previous = end;
+    }
+    if (previous) pointers.set(event.pointerId, previous);
+    requestPaint();
   }
 
   function release(event: PointerEvent) {
-    if (event.type === 'pointercancel' || event.pointerType === 'touch') pointers.delete(event.pointerId);
+    pointers.delete(event.pointerId);
   }
 
-  const owner = canvas.ownerDocument;
   canvas.addEventListener('pointerdown', track);
-  owner.addEventListener('pointermove', track);
-  owner.addEventListener('pointerup', release);
-  owner.addEventListener('pointercancel', release);
+  canvas.addEventListener('pointermove', track);
+  canvas.addEventListener('pointerleave', release);
+  canvas.addEventListener('pointerup', release);
+  canvas.addEventListener('lostpointercapture', release);
   requestPaint();
 
   return {
@@ -266,9 +269,10 @@ export function mountPortraitMosaic(
     dispose() {
       cancelAnimationFrame(frame);
       canvas.removeEventListener('pointerdown', track);
-      owner.removeEventListener('pointermove', track);
-      owner.removeEventListener('pointerup', release);
-      owner.removeEventListener('pointercancel', release);
+      canvas.removeEventListener('pointermove', track);
+      canvas.removeEventListener('pointerleave', release);
+      canvas.removeEventListener('pointerup', release);
+      canvas.removeEventListener('lostpointercapture', release);
     },
   };
 }

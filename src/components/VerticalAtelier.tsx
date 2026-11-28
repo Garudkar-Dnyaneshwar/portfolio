@@ -1,5 +1,6 @@
 'use client';
 
+import { LineArrow } from '@/components/LineArrow';
 import { portfolioPath } from '@/lib/portfolio-path';
 import { type CSSProperties, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { profile } from '@/content/profile';
@@ -19,8 +20,8 @@ const cameraControls: { action: CameraAction; label: string; path: string }[] = 
 
 const chapters: { label: string; nav: string; number: string; title: string; period: string; description: string; object: string; link: string; action: string; years: string[] }[] = [
   { label: '2013–2018 · Education', nav: 'Education', number: '01', title: 'Mechanical Engineering → Advanced Computing', period: 'Ground floor · 2013–2018', description: 'Mechanical Engineering was my starting point. Advanced Computing at SunBeam was my route into software.', object: 'Mechanical Engineering & Advanced Computing', link: '#about', action: 'Education details', years: [] },
-  { label: '2018–2021 · First software roles', nav: 'First roles', number: '02', title: 'Software Engineer → Associate Product Developer', period: 'Relfor Labs · September 2018–September 2021', description: 'My software career began at Relfor Labs. I moved into product development in April 2019.', object: 'My first software role & move into product development', link: '#role-2018', action: 'Role details', years: ['2018', '2019'] },
-  { label: '2021–2023 · Senior roles', nav: 'Senior roles', number: '03', title: 'Senior Software Engineer → Senior Product Developer', period: 'Relfor Labs · September 2021–February 2023', description: 'Two senior roles in the same workplace. Explore the screens for the roles and my software foundation.', object: 'Senior engineering & product development', link: '#role-2021', action: 'Role details', years: ['2021', '2022'] },
+  { label: '2018–2021 · First software roles', nav: 'First roles', number: '02', title: 'Software Engineer → Associate Product Developer', period: 'Relfor Labs · September 2018–September 2021', description: '', object: 'My first software role & move into product development', link: '#role-2018', action: 'Role details', years: ['2018', '2019'] },
+  { label: '2021–2023 · Senior roles', nav: 'Senior roles', number: '03', title: 'Senior Software Engineer → Senior Product Developer', period: 'Relfor Labs · September 2021–February 2023', description: '', object: 'Senior engineering & product development', link: '#role-2021', action: 'Role details', years: ['2021', '2022'] },
   { label: '2023–present · Lead & manager', nav: 'Lead & manager', number: '04', title: 'Project Lead → Engineering Manager', period: 'Relfor Labs · February 2023–present', description: 'Bringing development, design and support together with sales and clients. Explore a sample workflow and the kinds of AI work I do.', object: 'Sample workflow & applied AI', link: '#role-2023', action: 'Role details', years: ['2023', '2026'] },
 ];
 
@@ -34,8 +35,8 @@ const futureGoals = [
 ];
 
 const objects = [
-  { room: 0, label: 'Mechanical Engineering', title: '2013–2017 · Mechanical Engineering', text: 'Bachelor of Engineering, Mechanical Engineering. My technical education started here, before I moved into software.', detail: 'Shivnagar Vidya Prasarak Mandal’s College of Engineering · June 2013–June 2017.' },
-  { room: 0, label: 'Advanced Computing', title: '2018 · Advanced Computing', text: 'I completed the postgraduate course at SunBeam from February to August 2018.', detail: 'PG-DAC · SunBeam · February–August 2018. Explore the staircase for the course foundations.' },
+  { room: 0, label: 'Mechanical Engineering', title: '2013–2017 · Mechanical Engineering', text: 'Bachelor of Engineering.', detail: 'Shivnagar Vidya Prasarak Mandal’s College of Engineering · June 2013–June 2017.' },
+  { room: 0, label: 'Advanced Computing', title: '2018 · Advanced Computing', text: 'Postgraduate Diploma (PG-DAC) at SunBeam, February–August 2018.', detail: 'Explore the staircase for the course foundations.' },
   { room: 1, label: 'Software Engineer', title: '2018 · Software Engineer', text: 'My first software role: Software Engineer at Relfor Labs. I joined in September 2018, following Advanced Computing at SunBeam.', detail: 'September 2018–March 2019 · Pune, India.' },
   { room: 1, label: 'Associate Product Developer', title: '2019 · Associate Product Developer', text: 'In April 2019, I moved from Software Engineer to Associate Product Developer at Relfor Labs.', detail: 'April 2019–September 2021 · The next chapter in the same company.' },
   { room: 2, label: 'Senior Product Developer', title: '2022 · Senior Product Developer', text: 'Senior Product Developer at Relfor Labs from January 2022 to February 2023. My product perspective connects the user interface, application logic and data.', detail: 'The reveal shows my current software foundation, not a dated project stack.' },
@@ -53,9 +54,9 @@ const tablePages = [
 ];
 
 const boardSteps = [
-  { label: 'Before', destination: '#workflow-handoffs', action: 'See manual handoffs', text: 'The request starts in a meeting, and its deadline ends up in a spreadsheet.' },
-  { label: 'Shared plan', destination: '#workflow-shared-plan', action: 'See the shared workflow', text: 'Both teams can now find the request, deadline and status in one record.' },
-  { label: 'Visible progress', destination: '#workflow-visible-progress', action: 'See how progress is shared', text: 'Both teams can see when the example request moves from planned to complete.' },
+  { label: 'Before', destination: portfolioPath('/work/internal-tools#case-gap'), action: 'See manual handoffs', text: 'The request starts in a meeting, and its deadline ends up in a spreadsheet.' },
+  { label: 'Shared plan', destination: portfolioPath('/work/internal-tools#case-build'), action: 'See the shared workflow', text: 'Both teams can now find the request, deadline and status in one record.' },
+  { label: 'Visible progress', destination: portfolioPath('/work/internal-tools#sample-request'), action: 'See how progress is shared', text: 'Both teams can see when the example request moves from planned to complete.' },
 ];
 
 const educationRooms = {
@@ -71,7 +72,7 @@ const journeyStops: JourneyStop[] = [
   ...chapters.slice(1).map((chapter, index) => ({ label: chapter.nav, room: index + 1 })),
 ];
 
-const workflowLink = { destination: '#workflow-story', action: 'See the workflow' };
+const workflowLink = { destination: portfolioPath('/work/internal-tools'), action: 'See the workflow' };
 const tourStops: (TourStop & { title: string; note: string; workflow?: true })[] = [
   { room: -1, title: 'The courtyard', note: 'Scroll to explore the rooms.' },
   { room: 0, area: 'college', exhibit: 0, title: 'College room', note: 'A hostel room and a drafting desk.' },
@@ -133,8 +134,9 @@ export function VerticalAtelier() {
   const tourStage = useRef<HTMLDivElement>(null);
   const tourOffset = useRef(0);
   const tourEngaged = useRef(false);
-  const followingRef = useRef(true);
-  const [following, setFollowing] = useState(true);
+  const followingRef = useRef(false);
+  const [tourMode, setTourMode] = useState<'manual' | 'guided' | 'paused'>('manual');
+  const following = tourMode === 'guided';
   const [tourAllowed, setTourAllowed] = useState(false);
   const [tourIndex, setTourIndex] = useState(0);
   const openingFragment = useRef('');
@@ -179,6 +181,7 @@ export function VerticalAtelier() {
   const [status, setStatus] = useState<'loading' | 'ready' | 'fallback'>('loading');
   const [rendererAttempt, setRendererAttempt] = useState(0);
   const [retryingRenderer, setRetryingRenderer] = useState(false);
+  const [cameraExpanded, setCameraExpanded] = useState(false);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const pauseTour = useCallback(() => {
     if (!followingRef.current) return;
@@ -192,12 +195,12 @@ export function VerticalAtelier() {
     followingRef.current = false;
     tourEngaged.current = false;
     engine.current?.endTour();
-    setFollowing(false);
+    setTourMode('paused');
   }, []);
   const resumeTour = useCallback(() => {
     followingRef.current = true;
     setView({ rotation: -.12, tilt: 0, zoom: 1 });
-    setFollowing(true);
+    setTourMode('guided');
   }, []);
   const applyReturn = useCallback((saved: WorldReturn) => {
     pauseTour();
@@ -434,7 +437,9 @@ export function VerticalAtelier() {
   useEffect(() => {
     if (!pendingJourneyFocus.current) return;
     pendingJourneyFocus.current = false;
-    nextJourneyControl.current?.focus({ preventScroll: true });
+    const next = nextJourneyControl.current;
+    const target = next?.getClientRects().length ? next : buttons.current[selected + 1];
+    target?.focus({ preventScroll: true });
   }, [selected]);
   function returnToParent() {
     if (inspected >= 0) {
@@ -576,11 +581,11 @@ export function VerticalAtelier() {
   const tourStop = tourStops[tourIndex];
   const futureView = inspected === futureObject || (guided && tourStop.checkpoint);
   const storyKey = futureView ? 'future' : viewKey({ room: selected, object: inspected, educationArea });
-  const storyTitle = futureView ? futureTitle : inspected >= 0 ? objects[inspected].title : educationRoom?.title ?? chapter?.title ?? 'Built one chapter at a time.';
+  const storyTitle = futureView ? futureTitle : inspected >= 0 ? objects[inspected].title : educationRoom?.title ?? chapter?.title ?? 'Workshop overview';
   const storyKicker = futureView ? 'Future goals' : inspected === 7
     ? (tablePage === 1 ? 'Applied AI' : 'Team coordination')
-    : chapter?.period ?? 'Relfor Labs · since September 2018';
-  const storyIntro = futureView ? objects[futureObject].text : inspected >= 0 ? objects[inspected].text : educationRoom?.description ?? chapter?.description ?? 'Engineering foundations below. My software career above. Choose a room to explore the work inside.';
+    : chapter?.period;
+  const storyIntro = futureView ? objects[futureObject].text : inspected >= 0 ? objects[inspected].text : educationRoom?.description ?? chapter?.description ?? 'Education downstairs. Software roles upstairs. Choose a room to explore.';
   const showTourWorkflow = guided && tourStop.workflow;
   const showRoomWorkflow = !guided && selected === 3 && inspected < 0;
   const still = inspected === 6 ? `board-${boardStep}` : inspected === 7 && tablePage === 1 ? 'table-ai'
@@ -588,8 +593,8 @@ export function VerticalAtelier() {
   const stillLabel = inspected >= 0 ? objects[inspected].label : educationRoom?.title ?? chapter?.nav ?? 'the whole courtyard';
   const caseLink = inspected === 6 ? boardSteps[boardStep] : inspected === 7
     ? (tablePage === 0
-      ? { destination: '#workflow-shared-plan', action: 'See how teams coordinate' }
-      : { destination: '#ai-tool-workflows', action: 'See tools & workflows' })
+      ? { destination: portfolioPath('/work/internal-tools#case-build'), action: 'See how teams coordinate' }
+      : { destination: '#capabilities', action: 'See skills and tools' })
     : null;
   const storyLink = caseLink?.destination ?? (futureView ? '#contact' : inspected >= 2 && inspected <= 5
     ? `#role-${['2018', '2019', '2022', '2021'][inspected - 2]}` : chapter?.link ?? '#experience');
@@ -605,17 +610,16 @@ export function VerticalAtelier() {
       returnToParent();
     }}>
       <header className={styles.intro} data-appear-group>
-        <p className={`${styles.eyebrow} folio-note`} data-appear="fade">Explore the journey</p>
-        <h2 id="workshop-title" ref={workshopTitle} data-appear="heading">Step into my world.</h2>
-        <p className={styles.summary} data-appear="copy">{tourEnabled ? 'Scroll through the rooms, from where I started to what I want to build next.' : 'Explore the rooms, from where I started to what I want to build next.'}</p>
+        <h2 id="workshop-title" ref={workshopTitle} data-appear="heading" data-draft>Step into my world.</h2>
+        <p className={styles.summary} data-appear="copy" data-draft>From the drafting desk to software engineering.</p>
       </header>
       <div ref={worldEntry} className={styles.world}>
-        <div className={styles.chapters} role="group" aria-label="Explore the rooms in my world">
+        <div className={styles.chapters} role="group" aria-label="Explore the rooms in my world" data-appear="fade" data-draft>
           {['Overview', ...chapters.map(c => c.nav)].map((label, i) => <button key={label} ref={el => { buttons.current[i] = el; }} type="button" aria-pressed={selected === i - 1} aria-controls="atelier-story" onMouseEnter={() => engine.current?.preview(i - 1)} onMouseLeave={() => engine.current?.preview(-1)} onFocus={() => engine.current?.preview(i - 1)} onBlur={() => engine.current?.preview(-1)} onClick={() => choose(i - 1, true)} onKeyDown={event => {
             if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
             event.preventDefault(); const count = chapters.length + 1; const next = event.key === 'Home' ? 0 : event.key === 'End' ? count - 1 : (i + (event.key === 'ArrowRight' ? 1 : count - 1)) % count;
             choose(next - 1); buttons.current[next]?.focus({ preventScroll: true });
-          }}><span className={styles.chapterNumber} aria-hidden="true">{i === 0 ? '↖' : `0${i}`}</span><span>{label}</span></button>)}
+          }}><span className={styles.chapterNumber} aria-hidden="true">{i === 0 ? <LineArrow direction="up-left" /> : `0${i}`}</span><span>{label}</span></button>)}
         </div>
         <div className={styles.explorer} data-state={inspected >= 0 ? 'object' : selected >= 0 ? 'room' : 'overview'} data-tour={tourEnabled} data-guided={guided}
           style={{ '--tour-legs': tourStops.length - 1 } as CSSProperties}
@@ -636,12 +640,12 @@ export function VerticalAtelier() {
             {previousStop && <button type="button" aria-label={`Previous: ${previousStop.label}`} onClick={() => goToStop(previousStop)}><span aria-hidden="true">←</span>{previousStop.label}</button>}
             {nextStop
               ? <button type="button" className={styles.journeyNext} ref={el => { nextJourneyControl.current = el; }} aria-label={`Next: ${nextStop.label}`} onClick={() => goToStop(nextStop)}>{nextStop.label}<span aria-hidden="true">→</span></button>
-              : <a className={styles.journeyNext} ref={el => { nextJourneyControl.current = el; }} href="#experience">Experience <span aria-hidden="true">↗</span></a>}
+              : <a className={styles.journeyNext} ref={el => { nextJourneyControl.current = el; }} href="#experience">Experience <span aria-hidden="true"><LineArrow /></span></a>}
           </nav>
         </div>
         <div ref={tourTrack} className={styles.tourTrack}>
-        <div ref={tourStage} className={styles.sceneWrap} data-focused={selected !== -1} data-inspected={inspected >= 0} data-appear="fade">
-          <div ref={host} className={styles.scene} data-mode={status} aria-label={status === 'fallback' ? `Still view of ${stillLabel}. Use the room and object controls to explore.` : 'Interactive two-level courtyard representing my education and career. Mechanical foundations on the ground floor; the 2018 Advanced Computing staircase leads to three connected career rooms at Relfor Labs upstairs. Select a room using the controls above.'} role="img">
+        <div ref={tourStage} className={styles.sceneWrap} data-focused={selected !== -1} data-inspected={inspected >= 0} data-camera-expanded={cameraExpanded} data-appear="fade">
+          <div ref={host} className={styles.scene} data-mode={status} data-appear="fade" data-draft aria-label={status === 'fallback' ? `Still view of ${stillLabel}. Use the room and object controls to explore.` : 'Interactive two-level courtyard representing my education and career. Mechanical foundations on the ground floor; the 2018 Advanced Computing staircase leads to three connected career rooms at Relfor Labs upstairs. Select a room using the controls above.'} role="img">
             {status === 'fallback' && <div className={styles.stillViews}>
               {/* Captured from this exact courtyard, not a substitute 3D renderer. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -658,10 +662,14 @@ export function VerticalAtelier() {
             {chapters.map((c, i) => <button key={c.label} ref={el => { markers.current[i] = el; }} type="button" aria-label={`Explore ${c.label.toLowerCase()} room`} aria-pressed={selected === i} onMouseEnter={() => engine.current?.preview(i)} onMouseLeave={() => engine.current?.preview(-1)} onFocus={() => engine.current?.preview(i)} onBlur={() => engine.current?.preview(-1)} onClick={() => { choose(i); buttons.current[i + 1]?.focus({ preventScroll: true }); }}><span>{c.number}</span><strong>{c.label}</strong></button>)}
           </div>
           <div className={styles.objectMarkers} data-discover={cueRoom === selected && selected >= 0} hidden={status !== 'ready' || inspected >= 0 || futureView}>
-            {objects.map((object, i) => <button key={object.label} ref={el => { objectMarkers.current[i] = el; }} hidden={educationRoom ? i !== educationRoom.object : object.room !== selected && !(selected === -1 && (i === staircaseObject || i === futureObject))} data-outlook={i === futureObject || undefined} type="button" aria-label={`Look closer: ${object.label}`} onMouseEnter={() => engine.current?.preview(selected, i)} onMouseLeave={() => engine.current?.preview(-1)} onFocus={() => engine.current?.preview(selected, i)} onBlur={() => engine.current?.preview(-1)} onClick={() => inspect(i)}><span aria-hidden="true">{i === futureObject ? '↗' : '+'}</span><strong>{object.label}</strong></button>)}
+            {objects.map((object, i) => <button key={object.label} ref={el => { objectMarkers.current[i] = el; }} hidden={educationRoom ? i !== educationRoom.object : object.room !== selected && !(selected === -1 && (i === staircaseObject || i === futureObject))} data-outlook={i === futureObject || undefined} type="button" aria-label={`Look closer: ${object.label}`} onMouseEnter={() => engine.current?.preview(selected, i)} onMouseLeave={() => engine.current?.preview(-1)} onFocus={() => engine.current?.preview(selected, i)} onBlur={() => engine.current?.preview(-1)} onClick={() => inspect(i)}><span aria-hidden="true">{i === futureObject ? <LineArrow /> : '+'}</span><strong>{object.label}</strong></button>)}
           </div>
           {selected !== -1 && <button ref={sceneBack} className={styles.reset} type="button" onClick={returnToParent}>{inspected >= 0 ? '← Back to room' : '← Overview'}</button>}
-          <div className={styles.cameraControls} role="group" aria-label={status === 'fallback' ? 'Scene availability' : 'Scene camera controls'} hidden={status === 'loading'}>
+          {status === 'ready' && <button className={styles.cameraToggle} type="button" aria-expanded={cameraExpanded} aria-controls="workshop-camera-controls" onClick={() => { pauseTour(); setCameraExpanded(open => !open); }}>
+            Camera controls
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+          </button>}
+          <div id="workshop-camera-controls" className={styles.cameraControls} role="group" aria-label={status === 'fallback' ? 'Scene availability' : 'Scene camera controls'} hidden={status === 'loading'}>
             {status === 'fallback' ? <><span className={styles.availability}>3D unavailable · Still views</span><button className={styles.retry} type="button" disabled={retryingRenderer} aria-busy={retryingRenderer} onClick={() => { if (retryingRenderer) return; setRetryingRenderer(true); setRendererAttempt(attempt => attempt + 1); }}>{retryingRenderer ? 'Trying 3D…' : 'Try 3D again'}</button></> : cameraControls.map(({ action, label, path }) => {
               const disabled = (action === 'left' && view.rotation <= -.65) || (action === 'right' && view.rotation >= .35) || (action === 'up' && view.tilt >= .24) || (action === 'down' && view.tilt <= -.16) || (action === 'in' && view.zoom >= 2) || (action === 'out' && view.zoom <= .8);
               return <button key={action} type="button" aria-label={label} title={label} disabled={disabled} onClick={() => { pauseTour(); engine.current?.adjustView(action); }}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={path} /></svg></button>;
@@ -674,34 +682,34 @@ export function VerticalAtelier() {
                   : previewObject >= 0 ? <span>Look closer: {objects[previewObject].label}</span>
                     : <><span className={styles.dragHint}>Drag to turn</span><span className={styles.touchHint}>Drag to turn · Pinch to zoom</span></>
               ) : <span>{status === 'loading' ? 'Opening my world' : 'Explore with the controls'}</span>}
-              {chapter && !tourEnabled && <span className={styles.scrollHint}>Scroll up to the introduction for Overview.</span>}
             </div>
             <span>{status === 'ready' ? `${Math.round(view.zoom * 100)}%` : status === 'loading' ? '' : 'Still view'}</span>
           </div>
           {tourEnabled && <div className={styles.tourBar} aria-label="Workshop scroll tour">
             <div className={styles.tourNote}>
-              <p>{guided ? tourStop.title : 'Free exploration'}</p>
-              <span>{guided ? tourStop.note : 'Choose a room, or resume the scroll tour.'}</span>
+              <p>{guided ? tourStop.title : 'Guided tour'}</p>
+              <span>{guided ? tourStop.note : 'Scroll to follow the rooms in order.'}</span>
               <progress max={tourStops.length} value={tourIndex + 1} aria-label="Scroll tour progress" hidden={!guided} />
             </div>
             <div className={styles.tourActions} data-tour-controls data-workflow={showTourWorkflow}>
-              <button type="button" onClick={guided ? pauseTour : resumeTour}>{guided ? 'Pause tour' : 'Resume tour'}</button>
+              <button type="button" onClick={guided ? pauseTour : resumeTour}>{guided ? 'Pause tour' : tourMode === 'paused' ? 'Resume tour' : 'Start scroll tour'}</button>
               {guided && tourStop.checkpoint
-                ? <a href="#atelier-story" onClick={() => inspect(futureObject, false)}>Future goals <span aria-hidden="true">↓</span></a>
+                ? <a href="#atelier-story" onClick={() => inspect(futureObject, false)}>Future goals <span aria-hidden="true"><LineArrow direction="down" /></span></a>
                 : guided && tourStop.stairs
-                ? <a href="#atelier-story" onClick={() => inspect(staircaseObject, false)}>Read stair labels <span aria-hidden="true">↓</span></a>
+                ? <a href="#atelier-story" onClick={() => inspect(staircaseObject, false)}>Read stair labels <span aria-hidden="true"><LineArrow direction="down" /></span></a>
                 : showTourWorkflow
-                ? <a className={styles.tourWork} href={workflowLink.destination} data-exhibit-case="true" data-tour-work>{workflowLink.action}<span aria-hidden="true">↗</span></a>
-                : <a className={styles.tourDetails} href="#atelier-story" onClick={pauseTour}>Room details</a>}
+                ? <a className={styles.tourWork} href={workflowLink.destination} data-exhibit-case="true" data-tour-work>{workflowLink.action}<span aria-hidden="true"><LineArrow /></span></a>
+                : guided && <a className={styles.tourDetails} href="#atelier-story" onClick={pauseTour}>Room details</a>}
             </div>
           </div>}
         </div>
         </div>
         <p className="sr-only" role="status" aria-live={guided ? 'off' : 'polite'} aria-atomic="true">{futureView ? futureTitle : inspected >= 0 ? `${objects[inspected].label}. ${objects[inspected].title}` : educationRoom ? educationRoom.title : chapter ? `${chapter.label}. ${chapter.period}.` : 'Overview of my world. Choose a room to explore.'}</p>
-        <div id="atelier-story" tabIndex={-1} className={styles.story} data-inspected={inspected >= 0} data-future={futureView || undefined} data-appear="fade">
-          <div key={storyKey} className={styles.storyHeading}><p>{storyKicker}</p><h3>{storyTitle}</h3></div>
-          <div className={styles.storyBody}><p key={storyKey}>{storyIntro}</p>
-            {!chapter && <button type="button" className={styles.futureEntry} onClick={() => inspect(futureObject)}><span><small>Future goals</small><strong>{futureTitle}</strong></span><span aria-hidden="true">↗</span></button>}
+        <div id="atelier-story" tabIndex={-1} className={styles.story} data-inspected={inspected >= 0} data-future={futureView || undefined} data-appear="fade" data-draft>
+          <div key={storyKey} className={styles.storyHeading}>{storyKicker && <p>{storyKicker}</p>}<h3>{storyTitle}</h3></div>
+          <div className={styles.storyBody}>
+            {storyIntro && <p key={storyKey}>{storyIntro}</p>}
+            {!chapter && <button type="button" className={styles.futureEntry} onClick={() => inspect(futureObject)}><span><small>Future goals</small><strong>{futureTitle}</strong></span><span aria-hidden="true"><LineArrow /></span></button>}
             {futureView && <ul className={styles.futureGoals} aria-label="Future goals">{futureGoals.map(({ title, detail }) => <li key={title}><strong>{title}</strong><p>{detail}</p></li>)}</ul>}
             {!chapter && <dl className={styles.floorGuide}><div><dt>2013–2017</dt><dd>Mechanical Engineering</dd></div><div><dt>2018</dt><dd>Advanced Computing · SunBeam</dd></div><div><dt>2018–present</dt><dd>Six roles at Relfor Labs</dd></div></dl>}
             {inspected < 0 && selected === 0 && <ul className={styles.roles}>{[...profile.education].reverse().map(item => <li key={item.subject}><span>{item.period}</span><strong>{item.subject}</strong></li>)}</ul>}
@@ -722,11 +730,11 @@ export function VerticalAtelier() {
             </div>}
             {!futureView && <div className={styles.objectChoices} role="group" aria-label="Explore objects in this room">{visibleObjects.map((object) => <button type="button" key={object.label} aria-pressed={inspected === object.index} data-preview={previewObject === object.index && inspected < 0} onMouseEnter={() => engine.current?.preview(selected, object.index)} onMouseLeave={() => engine.current?.preview(-1)} onFocus={() => engine.current?.preview(selected, object.index)} onBlur={() => engine.current?.preview(-1)} onClick={() => inspect(object.index)}><span aria-hidden="true">{inspected === object.index ? '●' : '+'}</span>{object.label}</button>)}</div>}
             <div className={styles.storyActions}>
-            {(!futureView || inspected >= 0) && <button className={styles.nextChapter} type="button" onClick={exploreObject}>
-              <span>{exploreLabel}</span><span aria-hidden="true">{selected >= 0 && !nextObject ? '↖' : '→'}</span>
+            {(!futureView || inspected >= 0) && <button className={styles.nextChapter} data-course-next={inspected === staircaseObject || undefined} type="button" onClick={exploreObject}>
+              <span>{exploreLabel}</span><span aria-hidden="true">{selected >= 0 && !nextObject ? <LineArrow direction="up-left" /> : '→'}</span>
             </button>}
-            <a href={storyLink} data-exhibit-case={Boolean(caseLink) || futureView} data-tour-controls={futureView || undefined}>{storyAction} <span aria-hidden="true">↗</span></a>
-            {showRoomWorkflow && !futureView && <a href={workflowLink.destination} data-exhibit-case="true">{workflowLink.action} <span aria-hidden="true">↗</span></a>}
+            <a href={storyLink} data-exhibit-case={Boolean(caseLink) || futureView} data-tour-controls={futureView || undefined}>{storyAction} <span aria-hidden="true"><LineArrow /></span></a>
+            {showRoomWorkflow && !futureView && <a href={workflowLink.destination} data-exhibit-case="true">{workflowLink.action} <span aria-hidden="true"><LineArrow /></span></a>}
             </div>
           </div>
         </div>

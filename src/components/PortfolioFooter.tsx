@@ -8,7 +8,6 @@ const rideCaption = rideLines.join(' ');
 
 const navigation = [
   { label: 'Approach', href: '#approach' },
-  { label: 'Applied AI', href: '#ai-work' },
   { label: 'Internal tools', href: '/work/internal-tools' },
   { label: 'Workshop', href: '#workshop' },
   { label: 'Experience', href: '#experience' },
@@ -27,26 +26,21 @@ export function PortfolioFooter() {
             ))}
           </ul>
         </nav>
-        <div className={styles.details} data-appear-group>
-          <p data-appear="copy">
-            {profile.role} at {profile.employer} · {profile.location}
-          </p>
-          <div className={styles.social} data-appear="fade">
-            {/* LinkedIn and mail glyphs. See public/lucide-license.txt. */}
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
-                <path d="M2 9h4v12H2z" /><circle cx="4" cy="4" r="2" />
-              </svg>
-              LinkedIn<span className="sr-only"> (opens in a new tab)</span>
-            </a>
-            <a href={`mailto:${profile.email}`}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-                <rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-              </svg>
-              Email
-            </a>
-          </div>
+        <div className={styles.social} data-appear="fade">
+          {/* LinkedIn and mail glyphs. See public/lucide-license.txt. */}
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+              <path d="M2 9h4v12H2z" /><circle cx="4" cy="4" r="2" />
+            </svg>
+            LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          <a href={`mailto:${profile.email}`}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+              <rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            Email
+          </a>
         </div>
       </div>
       <div className={styles.scenicPass}>

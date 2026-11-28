@@ -59,6 +59,10 @@ export function PageMotion() {
     // Opt-in markers survive CSS-module renames and component redesigns.
     const items = Array.from(document.querySelectorAll<HTMLElement>('[data-appear]'));
     const animations = new Map<HTMLElement, Animation>();
+    const siteHeader = document.querySelector('.site-header');
+    const draftSource = document.querySelector('[data-draft-source]');
+    const draftCanvas = draftSource?.parentElement;
+    const activeDrafts = new Map<HTMLElement, HTMLElement>();
     let disposed = false;
     const reduceEntrances = () => motion.matches || forcedColors.matches || document.documentElement.dataset.motion === 'reduced';
     const observer = new IntersectionObserver(entries => {
@@ -70,9 +74,11 @@ export function PageMotion() {
       element.dataset.entry = 'shown';
       animations.get(element)?.cancel();
       animations.delete(element);
+      activeDrafts.get(element)?.remove();
+      activeDrafts.delete(element);
       entrances.unobserve(element);
     };
-    const enter = (element: HTMLElement) => {
+    const enter = (element: HTMLElement, viewportDelay = 0) => {
       if (disposed || document.hidden || element.dataset.entry !== 'waiting') return;
       entrances.unobserve(element);
       if (reduceEntrances() || typeof element.animate !== 'function' || element.contains(document.activeElement)) {
@@ -81,7 +87,7 @@ export function PageMotion() {
       const group = element.parentElement?.hasAttribute('data-appear-group') ? element.parentElement : null;
       const siblings = group ? Array.from(group.children).filter(child => child.hasAttribute('data-appear')) : [];
       const explicitDelay = Number(element.dataset.appearDelay);
-      const delay = Number.isFinite(explicitDelay) ? Math.max(0, Math.min(420, explicitDelay))
+      const entryDelay = Number.isFinite(explicitDelay) ? Math.max(0, Math.min(420, explicitDelay))
         : Math.max(0, Math.min(3, siblings.indexOf(element))) * 90;
       // A link or control must not move underneath a first click/focus.
       const fadeOnly = element.dataset.appear === 'fade' || element.matches('a, button, input, select, textarea, summary')
@@ -90,6 +96,8 @@ export function PageMotion() {
       const rise = narrow.matches ? 18 : 28;
       const angle = narrow.matches ? .8 : 1.6;
       const style = element.dataset.appear;
+      const drafting = element.hasAttribute('data-draft');
+      const delay = drafting ? Math.max(entryDelay, viewportDelay) : entryDelay;
       const poses: Record<string, Keyframe> = {
         left: { translate: `${-side}px 0` },
         title: { clipPath: 'inset(0 0 100% 0)', translate: `0 ${rise}px` },
@@ -105,21 +113,60 @@ export function PageMotion() {
       if (style === 'title' || style === 'heading') finishPose.clipPath = 'inset(-.2em -.25em -.2em -.2em)';
       // Keep the hero portrait visible while its frame settles into place.
       const startOpacity = style === 'portrait' ? 1 : 0;
-      const keyframes: Keyframe[] = fadeOnly ? [{ opacity: startOpacity }, { opacity: 1 }]
+      const mask = (right: string) => fadeOnly ? {} : { clipPath: `inset(-.2em ${right} -.2em -.2em)` };
+      const keyframes: Keyframe[] = drafting ? [
+        { opacity: 0, ...mask('100%') },
+        { opacity: 0, ...mask('100%'), offset: .28 },
+        { opacity: 1, ...mask('78%'), offset: .41 },
+        { opacity: 1, ...mask('-.25em'), offset: .8 },
+        { opacity: 1, ...mask('-.25em') },
+      ] : fadeOnly ? [{ opacity: startOpacity }, { opacity: 1 }]
         : [{ opacity: startOpacity, ...pose }, finishPose];
       element.dataset.entry = 'entering';
-      const duration = style === 'copy' || fadeOnly ? 580 : 850;
-      const easing = style === 'heading' ? 'cubic-bezier(.35,.1,.35,1)' : 'cubic-bezier(.22,1,.36,1)';
+      const duration = drafting ? 1000 : style === 'copy' || fadeOnly ? 580 : 850;
+      const easing = drafting ? 'linear' : style === 'heading' ? 'cubic-bezier(.35,.1,.35,1)' : 'cubic-bezier(.22,1,.36,1)';
+      if (drafting && draftCanvas && draftSource?.firstElementChild instanceof HTMLElement) {
+        const mark = draftSource.firstElementChild.cloneNode(true) as HTMLElement;
+        mark.setAttribute('aria-hidden', 'true');
+        mark.style.setProperty('--draft-delay', `${delay}ms`);
+        mark.style.setProperty('--draft-duration', `${duration}ms`);
+        draftCanvas.appendChild(mark);
+        activeDrafts.set(element, mark);
+        schedulePaths();
+      }
       const animation = element.animate(keyframes, { duration, delay, easing, fill: 'backwards' });
       animations.set(element, animation);
       animation.onfinish = () => { if (!disposed) { showImmediately(element); schedulePaths(); } };
     };
-    const entrances = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        enter(entry.target as HTMLElement);
+    const handleEntrances: IntersectionObserverCallback = entries => {
+      let draftIndex = 0;
+      entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
+        .forEach(({ target }) => {
+          const delay = target.hasAttribute('data-draft') ? Math.min(draftIndex++, 5) * 60 : 0;
+          enter(target as HTMLElement, delay);
+        });
+    };
+    const entranceBounds = () => {
+      const top = Math.ceil(siteHeader?.getBoundingClientRect().height ?? 0);
+      // Leave room for tall elements to intersect below the sticky header in short windows.
+      const bottom = Math.min(48, Math.max(0, Math.floor((window.innerHeight - top) / 4)));
+      return { rootMargin: `-${top}px 0px -${bottom}px 0px`, threshold: bottom < 48 ? 0 : .08, bottom };
+    };
+    let entranceOptions = entranceBounds();
+    let entrances = new IntersectionObserver(handleEntrances, entranceOptions);
+    const updateEntranceBounds = () => {
+      if (reduceEntrances()) return;
+      const next = entranceBounds();
+      if (next.rootMargin === entranceOptions.rootMargin) return;
+      entrances.disconnect();
+      entranceOptions = next;
+      entrances = new IntersectionObserver(handleEntrances, entranceOptions);
+      items.forEach(element => {
+        if (element.dataset.entry === 'waiting') entrances.observe(element);
       });
-    }, { threshold: .08, rootMargin: '0px 0px -48px 0px' });
+    };
     items.forEach(el => {
       // Already-passed content stays visible on deep links and history returns.
       el.dataset.entry = reduceEntrances() || (nativeScroll && el.dataset.appear === 'flow') || el.getBoundingClientRect().bottom <= 0 ? 'shown' : 'waiting';
@@ -193,7 +240,7 @@ export function PageMotion() {
     const measurePaths = () => {
       pathFrame = 0;
       if (document.hidden) return;
-      const headerBottom = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0;
+      const headerBottom = siteHeader?.getBoundingClientRect().bottom ?? 0;
       const start = window.innerHeight * .76;
       const end = Math.max(headerBottom + 48, window.innerHeight * .38);
       const readingLine = Math.max(headerBottom + 48, window.innerHeight * .55);
@@ -211,6 +258,24 @@ export function PageMotion() {
       const nextScopeIndex = scopeSteps.findIndex(step => step.getBoundingClientRect().top > readingLine);
       const scopeIndex = nextScopeIndex < 0 ? scopeSteps.length - 1 : Math.max(0, nextScopeIndex - 1);
       const scopeStep = scopeSteps[scopeIndex];
+      const canvasBounds = activeDrafts.size ? draftCanvas?.getBoundingClientRect() : undefined;
+      const draftBounds = canvasBounds ? Array.from(activeDrafts, ([element, mark]) => ({ element, mark, bounds: element.getBoundingClientRect() })) : [];
+      if (canvasBounds) {
+        const viewportWidth = document.documentElement.clientWidth;
+        const viewportHeight = window.innerHeight;
+        draftBounds.forEach(({ element, mark, bounds }) => {
+          if (bounds.bottom <= headerBottom || bounds.top >= viewportHeight || bounds.right <= 0 || bounds.left >= viewportWidth) {
+            showImmediately(element);
+            return;
+          }
+          const left = Math.max(0, bounds.left - 6);
+          const top = Math.max(headerBottom, bounds.top - 6);
+          mark.style.left = `${left - canvasBounds.left}px`;
+          mark.style.top = `${top - canvasBounds.top}px`;
+          mark.style.width = `${Math.min(viewportWidth, bounds.right + 22) - left}px`;
+          mark.style.height = `${Math.min(viewportHeight, bounds.bottom + 24) - top}px`;
+        });
+      }
       paths.forEach(({ element, steps }, pathIndex) => {
         const progress = readings[pathIndex];
         const continuesPastLast = element.dataset.scrollPath === 'background' && backgroundHorizontal.matches;
@@ -239,7 +304,7 @@ export function PageMotion() {
 
     const resets: Array<() => void> = [];
     const disposePointers: Array<() => void> = [];
-    document.querySelectorAll<HTMLElement>('.portrait-art, .perspective-drawing').forEach(el => {
+    document.querySelectorAll<HTMLElement>('.portrait-art').forEach(el => {
       let frame = 0;
       let rect: DOMRect | undefined;
       let x = 0;
@@ -250,13 +315,11 @@ export function PageMotion() {
         frame = 0;
         rect = undefined;
         delete el.dataset.pointerActive;
-        ['--pointer-x', '--pointer-y', '--pointer-rx', '--pointer-ry'].forEach(name => el.style.removeProperty(name));
+        ['--pointer-rx', '--pointer-ry'].forEach(name => el.style.removeProperty(name));
       };
       const paint = () => {
         frame = 0;
         if (!rect || motion.matches || !finePointer.matches || document.hidden) return;
-        el.style.setProperty('--pointer-x', `${x}px`);
-        el.style.setProperty('--pointer-y', `${y}px`);
         el.style.setProperty('--pointer-rx', `${((.5 - y / rect.height) * 3).toFixed(2)}deg`);
         el.style.setProperty('--pointer-ry', `${((x / rect.width - .5) * 3).toFixed(2)}deg`);
         el.dataset.pointerActive = 'true';
@@ -302,7 +365,7 @@ export function PageMotion() {
       } else {
         items.forEach(element => {
           const rect = element.getBoundingClientRect();
-          if (rect.top < window.innerHeight - 48 && rect.bottom > 0) enter(element);
+          if (rect.top < window.innerHeight - entranceOptions.bottom && rect.bottom > (siteHeader?.getBoundingClientRect().bottom ?? 0)) enter(element);
         });
         schedulePaths();
       }
@@ -313,6 +376,7 @@ export function PageMotion() {
     document.addEventListener('visibilitychange', visibilityChanged);
     // Cached pointer bounds must be measured again after native scrolling or reflow.
     window.addEventListener('resize', preferencesChanged);
+    window.addEventListener('resize', updateEntranceBounds);
     window.addEventListener('scroll', preferencesChanged, { passive: true });
     return () => {
       disposed = true;
@@ -320,6 +384,8 @@ export function PageMotion() {
       entrances.disconnect();
       animations.forEach(animation => animation.cancel());
       animations.clear();
+      activeDrafts.forEach(mark => mark.remove());
+      activeDrafts.clear();
       clearAnchorScroll();
       document.removeEventListener('click', beginAnchorScroll, true);
       window.removeEventListener('scrollend', clearAnchorScroll);
@@ -347,6 +413,7 @@ export function PageMotion() {
       finePointer.removeEventListener('change', preferencesChanged);
       document.removeEventListener('visibilitychange', visibilityChanged);
       window.removeEventListener('resize', preferencesChanged);
+      window.removeEventListener('resize', updateEntranceBounds);
       window.removeEventListener('scroll', preferencesChanged);
       items.forEach(el => { delete el.dataset.entry; });
       sections.forEach(el => { delete el.dataset.inView; });

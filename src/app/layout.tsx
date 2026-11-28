@@ -3,8 +3,10 @@ import { Inter } from 'next/font/google';
 import Script from 'next/script';
 import './globals.css';
 import './themes.css';
+import './riso.css';
+import { MobileReadingScroll } from '@/components/MobileReadingScroll';
 import { profile } from '@/content/profile';
-import { appearanceInit } from '@/lib/appearance';
+import { appearanceInit, defaultPalette } from '@/lib/appearance';
 import { portfolioPath } from '@/lib/portfolio-path';
 
 const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
@@ -40,10 +42,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={inter.variable} data-scroll-behavior="smooth" data-theme="dark" data-palette="sage" suppressHydrationWarning>
+    <html lang="en" className={inter.variable} data-scroll-behavior="smooth" data-theme="dark" data-palette={defaultPalette} suppressHydrationWarning>
       <body>
         {/* Next owns initialization before hydration, including client recovery. */}
         <Script id="portfolio-theme-init" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: appearanceInit }} />
+        <MobileReadingScroll />
         <a className="skip-link" href="#main">Skip to content</a>
         {children}
       </body>

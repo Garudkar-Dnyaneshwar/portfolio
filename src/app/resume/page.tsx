@@ -15,7 +15,6 @@ export default function Resume() {
           <header className="resume-heading">
             <h1>{profile.name}</h1>
             <p className="resume-role">{profile.role}</p>
-            <p className="resume-focus">{profile.focus.join(' ')}</p>
             <p className="resume-location">{profile.employer} / {profile.location}</p>
             <div className="resume-contact">
               <a href={`mailto:${profile.email}`}>{profile.email}</a>

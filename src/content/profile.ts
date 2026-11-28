@@ -39,9 +39,8 @@ export const profile = {
   verifiedOn: '15 November 2026',
   focus: ['Engineering leadership.', 'Hands-on delivery.'],
   introduction: '8+ years in software engineering. I manage development, design and support, coordinate with sales and clients, and stay hands-on across full-stack and AI applications.',
-  summary: 'Engineering Manager with 8+ years in software engineering, grounded in fundamentals and system design. I oversee development, design and support, coordinate with sales and clients, and build internal tools and AI applications.',
+  summary: '8+ years in software engineering. I lead development, design and support, coordinate with sales and clients, and build internal tools and AI applications.',
   appliedAIWork: {
-    summary: 'I build conversational tools that find relevant information and connect to existing workflows. My toolkit includes Firebase-backed retrieval-augmented generation (RAG), embeddings, vector search, and tool calling.',
     resumeTitle: 'Conversational AI & retrieval',
     resumeDescription: 'Built conversational chatbots end to end. Broader AI work includes Firebase-backed RAG, embeddings, vector search, and tool calling.',
   },
@@ -66,27 +65,27 @@ export const profile = {
   experience: [
     {
       title: 'Engineering Manager', from: 'May 2026', to: 'Present', year: '2026',
-      story: 'Responsible for development, design and support, with sales and client coordination. I identify manual process gaps and build internal tools to simplify them.',
+      story: 'One tool I built gives sales and development a shared view of requests, deadlines and progress.',
     },
     {
       title: 'Project Lead', from: 'February 2023', to: 'May 2026', year: '2023',
-      story: '',
+      story: 'Moved from senior product development into leading software projects.',
     },
     {
       title: 'Senior Product Developer', from: 'January 2022', to: 'February 2023', year: '2022',
-      story: '',
+      story: 'Across my senior roles, I documented client requirements and worked with designers to turn wireframes into working interfaces.',
     },
     {
       title: 'Senior Software Engineer', from: 'September 2021', to: 'January 2022', year: '2021',
-      story: '',
+      story: 'Across my senior roles, I co-designed a digital catalog’s architecture and led frontend development on an admin dashboard.',
     },
     {
       title: 'Associate Product Developer', from: 'April 2019', to: 'September 2021', year: '2019',
-      story: '',
+      story: 'Built offers, loyalty and multi-brand features for a point-of-sale system, maintained inventory dashboards, and developed a shared QR frontend for multiple sites.',
     },
     {
       title: 'Software Engineer', from: 'September 2018', to: 'March 2019', year: '2018',
-      story: 'Joined Relfor Labs after Advanced Computing at SunBeam. A new direction after Mechanical Engineering.',
+      story: 'Built and maintained React and Redux e-commerce features and tested them across browsers and mobile devices.',
     },
   ],
   capabilities: [

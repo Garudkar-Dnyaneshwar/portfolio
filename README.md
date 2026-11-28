@@ -7,7 +7,7 @@ A personal engineering portfolio focused on how I think through problems, make t
 ```sh
 nvm use
 npm ci
-npm run dev
+npm run dev -- --hostname 127.0.0.1 --port 3175
 ```
 
 Open [portfolio.localhost:3175](http://portfolio.localhost:3175). The portfolio uses Next.js, React, TypeScript, and Three.js. It runs without an account, database, or API key.

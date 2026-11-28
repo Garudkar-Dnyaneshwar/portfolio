@@ -24,7 +24,7 @@ export const careerChangeNote = makeEntry(
   'from-mechanical-engineering-to-software',
   'From Mechanical Engineering',
   'to my first software role',
-  'I studied Mechanical Engineering before moving into software. If you’re making a similar move, here’s one small project I’d start with.',
+  'If you’re moving into software, here’s one small project I’d start with.',
 );
 
 export const handoffNote = makeEntry(

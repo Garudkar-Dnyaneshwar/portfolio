@@ -10,6 +10,8 @@
 .picker[open] > summary { color: var(--accent); background: var(--accent-soft); }
 .swatch { display: block; inline-size: 16px; block-size: 16px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--line); }
 .currentSwatch { inline-size: 19px; block-size: 19px; }
+.swatch[data-swatch='normal'] { background: linear-gradient(135deg, #f8faf7 44%, #8fbe8e 44% 56%, #0d0e11 56%); }
+.swatch[data-swatch='riso'] { background: linear-gradient(135deg, #59d8e9 44%, #7e59a0 44% 56%, #f58bc3 56%); }
 .swatch[data-swatch='sage'] { background: linear-gradient(135deg, #b9dfb6 50%, #35643e 50%); }
 .swatch[data-swatch='cobalt'] { background: linear-gradient(135deg, #bed4ff 50%, #28559e 50%); }
 .swatch[data-swatch='copper'] { background: linear-gradient(135deg, #ffc8af 50%, #873e28 50%); }

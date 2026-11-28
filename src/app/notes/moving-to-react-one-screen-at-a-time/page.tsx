@@ -10,7 +10,7 @@ export default function GradualMigrationNote() {
     <NotebookArticle note={note}>
       <section aria-labelledby="keep-the-router">
         <h2 id="keep-the-router">What still needs to work tomorrow?</h2>
-        <p>I’ve worked on AngularJS 1.6 and several Angular versions, including 5, 6, and 8. I’ve migrated legacy code to React. I’ve also kept the existing application and its routing in place while building new features in React inside a wrapper.</p>
+        <p>I’ve worked on AngularJS 1.6 and several Angular versions, including 5, 6, and 8. For some new features, I kept the existing router in place and mounted React inside a wrapper.</p>
         <p>Say you’re adding a reports screen. <mark className={styles.inkMark}>Start by deciding who owns the URL.</mark> I’d let the existing router open the screen and let React own what happens inside it. I’d keep the wrapper small enough to understand what it passes in, what React sends back, and what gets cleaned up when someone leaves.</p>
       </section>
 

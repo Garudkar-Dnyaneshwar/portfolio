@@ -14,6 +14,7 @@
 .mosaic {
   z-index: 2;
   color: var(--surface-raised);
+  pointer-events: none;
 }
 
 .flight {
@@ -54,9 +55,17 @@
   pointer-events: none;
 }
 
+@media screen and (forced-colors: none) {
+  .photo img,
+  .mosaic,
+  .flight {
+    filter: var(--portrait-ink-filter, none);
+  }
+}
+
 @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .photo {
-    transition: opacity 460ms ease;
+    transition: opacity 340ms ease;
   }
 
   .portrait:is([data-portrait-reveal='active'], [data-portrait-reveal='complete']) .photo {
@@ -68,11 +77,8 @@
   }
 
   .portrait[data-portrait-reveal='active'] .mosaic {
+    pointer-events: auto;
     touch-action: none;
-  }
-
-  .portrait[data-portrait-reveal='returning'] .mosaic {
-    pointer-events: none;
   }
 }
 

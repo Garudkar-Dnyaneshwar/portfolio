@@ -1,8 +1,8 @@
 type Point = { x: number; y: number };
 
-export const portraitArrival = 460;
-export const portraitEntrance = 1120;
-export const portraitReturn = 620;
+export const portraitArrival = 330;
+export const portraitEntrance = 760;
+export const portraitReturn = 540;
 
 // Offsets alternate across the diagonal so the particles peel away as a stream.
 const lanes = [-.11, .075, -.045, .14, -.16, .025, -.085, .105, -.025, .05, -.125];
@@ -21,8 +21,8 @@ export function drawPortraitFlight(
   const end = returning ? button : center;
   const dx = end.x - start.x;
   const dy = end.y - start.y;
-  const stagger = returning ? 22 : 36;
-  const travel = returning ? 365 : portraitArrival;
+  const stagger = returning ? 16 : 28;
+  const travel = returning ? 330 : portraitArrival;
 
   context.save();
   context.fillStyle = color;

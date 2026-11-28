@@ -1,19 +1,19 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { isPalette, lastPaletteKey, palettes, palettePreferenceKey, type Palette, type PalettePreference } from '@/lib/appearance';
+import { defaultPalette, lastPaletteKey, palettes, palettePreferenceKey, readPalettePreference, readVisitPalette, type Palette, type PalettePreference } from '@/lib/appearance';
 import { DinosaurArtwork, DinosaurCompanion } from './DinosaurCompanion';
 import styles from './AppearanceControls.module.css';
 
-const paletteOptions = [{ id: 'auto', label: 'Rotate on new visits' }, ...palettes] as const;
+const paletteOptions = [...palettes, { id: 'auto', label: 'Rotate on new visits' }] as const;
 
 export function AppearanceControls({ companion = false }: { companion?: boolean }) {
   const [light, setLight] = useState(false);
   const [paused, setPaused] = useState(false);
   const [ready, setReady] = useState(false);
-  const [palette, setPalette] = useState<Palette>('sage');
-  const [preference, setPreference] = useState<PalettePreference>('auto');
-  const paletteChoice = useRef<PalettePreference>('auto');
+  const [palette, setPalette] = useState<Palette>(defaultPalette);
+  const [preference, setPreference] = useState<PalettePreference>(defaultPalette);
+  const paletteChoice = useRef<PalettePreference>(defaultPalette);
   const picker = useRef<HTMLDetailsElement>(null);
   const trigger = useRef<HTMLElement>(null);
 
@@ -25,11 +25,10 @@ export function AppearanceControls({ companion = false }: { companion?: boolean 
       try {
         saved = localStorage.getItem('portfolio-theme');
         setPaused(localStorage.getItem('portfolio-character') === 'paused');
-        const pinned = localStorage.getItem(palettePreferenceKey);
-        paletteChoice.current = isPalette(pinned) ? pinned : 'auto';
+        paletteChoice.current = readPalettePreference(localStorage.getItem(palettePreferenceKey));
       } catch { /* Keep the current in-memory selection when storage is unavailable. */ }
       const next = saved === 'light' || saved === 'dark' ? saved : media.matches ? 'light' : 'dark';
-      const visit = isPalette(root.dataset.visitPalette) ? root.dataset.visitPalette : 'sage';
+      const visit = readVisitPalette(root.dataset.visitPalette);
       const edition = paletteChoice.current === 'auto' ? visit : paletteChoice.current;
       if (root.dataset.theme !== next) root.dataset.theme = next;
       if (root.dataset.palette !== edition) root.dataset.palette = edition;
@@ -37,7 +36,7 @@ export function AppearanceControls({ companion = false }: { companion?: boolean 
       setPalette(edition);
       setPreference(paletteChoice.current);
     };
-    const dismiss = (event: PointerEvent) => {
+    const dismiss = (event: Event) => {
       const details = picker.current;
       if (details?.open && event.target instanceof Node && !details.contains(event.target)) details.open = false;
     };
@@ -46,28 +45,29 @@ export function AppearanceControls({ companion = false }: { companion?: boolean 
     media.addEventListener('change', sync);
     window.addEventListener('storage', sync);
     window.addEventListener('pageshow', sync);
+    // A WebKit tap on an option can blur the summary before the option gets its click.
     document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('focusin', dismiss);
     return () => {
       media.removeEventListener('change', sync);
       window.removeEventListener('storage', sync);
       window.removeEventListener('pageshow', sync);
       document.removeEventListener('pointerdown', dismiss);
+      document.removeEventListener('focusin', dismiss);
     };
   }, []);
 
   const choosePalette = (choice: PalettePreference) => {
     const root = document.documentElement;
-    const visit = isPalette(root.dataset.visitPalette) ? root.dataset.visitPalette : 'sage';
+    const visit = readVisitPalette(root.dataset.visitPalette);
     const edition = choice === 'auto' ? visit : choice;
     paletteChoice.current = choice;
     if (root.dataset.palette !== edition) root.dataset.palette = edition;
     setPalette(edition);
     setPreference(choice);
     try {
-      if (choice === 'auto') {
-        localStorage.removeItem(palettePreferenceKey);
-        localStorage.setItem(lastPaletteKey, visit);
-      } else localStorage.setItem(palettePreferenceKey, choice);
+      localStorage.setItem(palettePreferenceKey, choice);
+      if (choice === 'auto') localStorage.setItem(lastPaletteKey, visit);
     } catch { /* The picker still works for this document. */ }
   };
 
@@ -87,9 +87,7 @@ export function AppearanceControls({ companion = false }: { companion?: boolean 
       {companion && <button type="button" disabled={!ready} className={`${styles.control} ${styles.companionToggle}`} onClick={switchCharacter} aria-label={paused ? 'Resume dinosaur companion' : 'Pause dinosaur companion'} title={paused ? 'Resume dinosaur companion' : 'Pause dinosaur companion'}>
         <DinosaurArtwork icon paused={paused} />
       </button>}
-      <details ref={picker} className={styles.picker} onBlur={event => {
-        if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
-      }} onKeyDown={event => {
+      <details ref={picker} className={styles.picker} onKeyDown={event => {
         if (event.key !== 'Escape' || !event.currentTarget.open) return;
         event.stopPropagation();
         event.currentTarget.open = false;

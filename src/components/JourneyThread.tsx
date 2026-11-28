@@ -3,19 +3,17 @@
 import { portfolioPath } from '@/lib/portfolio-path';
 import { type CSSProperties, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { journeyDots } from '@/lib/journeyDots';
+import { journeyDotRadius } from '@/lib/journeyDots';
 import styles from './JourneyThread.module.css';
 
 type Point = { x: number; y: number };
-type Drawing = { before: string; after: string; y: number; rest?: string };
+type Drawing = { before: string; after: string; y: number };
 type ClosingRoute = {
   frame: HTMLElement;
   top: number;
   height: number;
   wheels: string;
   wheelHubs: string;
-  hubs: [Point, Point];
-  wheelRadius: number;
   approach: string;
   road: string;
   roadOcclusion: string;
@@ -123,8 +121,6 @@ function plotClosingRoute(gutter: number, viewport: number, mainBottom: number, 
       wheel(frontWheel),
     ].join(' '),
     wheelHubs: `M ${rearWheel} ${wheelBottom - wheelRadius} h .01 M ${frontWheel} ${wheelBottom - wheelRadius} h .01`,
-    hubs: [{ x: rearWheel, y: wheelBottom - wheelRadius }, { x: frontWheel, y: wheelBottom - wheelRadius }],
-    wheelRadius,
     approach: [
       `M ${frontWheel} ${wheelBottom}`,
       // Touch the saddle, turn back across the slope, then disappear before the cliff.
@@ -159,60 +155,6 @@ function plotClosingRoute(gutter: number, viewport: number, mainBottom: number, 
     rideStartScroll,
     endScroll,
   };
-}
-
-function drawWorkStory(
-  chapter: 'ai-work' | 'workflow-story', gutter: number, top: number, inputX: number, outputX: number,
-) {
-  const input = (x: number, y: number) => `${inputX + x} ${top + y}`;
-  const output = (x: number, y: number) => `${outputX + x} ${top + y}`;
-  const gap = (inputX + outputX) / 2;
-  if (chapter === 'workflow-story') {
-    const point = (x: number, y: number) => `${gap + x} ${top + y}`;
-    return [
-      `Q ${gutter} ${top + 27} ${gutter + 12} ${top + 27}`,
-      // A meeting and a spreadsheet take separate routes into the shared request.
-      `L ${input(-29, 27)} ${input(-29, 23)}`,
-      `Q ${input(-29, 18)} ${input(-24, 18)}`,
-      `L ${input(14, 18)} Q ${input(19, 18)} ${input(19, 23)}`,
-      `L ${input(19, 31)} Q ${input(19, 36)} ${input(14, 36)}`,
-      `L ${input(-12, 36)} ${input(-25, 41)} ${input(-22, 36)}`,
-      `L ${input(-24, 36)} Q ${input(-29, 36)} ${input(-29, 31)} L ${input(-29, 27)}`,
-      `L ${input(19, 27)} C ${point(-21, 27)} ${point(-20, 42)} ${point(3, 42)}`,
-      `C ${point(-20, 42)} ${point(-21, 58)} ${input(19, 58)}`,
-      `L ${input(19, 47)} ${input(-29, 47)} ${input(-29, 68)} ${input(19, 68)} ${input(19, 54)}`,
-      `L ${input(-29, 54)} ${input(-29, 61)} ${input(3, 61)} ${input(3, 47)}`,
-      `L ${input(-13, 47)} ${input(-13, 68)} ${input(19, 68)} ${input(19, 58)}`,
-      `C ${point(-21, 58)} ${point(-20, 42)} ${point(3, 42)}`,
-      `L ${output(-36, 42)} ${output(-36, 22)} ${output(39, 22)} ${output(39, 60)} ${output(-36, 60)}`,
-      `L ${output(-36, 42)} ${output(-24, 42)} ${output(-17, 49)} ${output(-5, 34)}`,
-      `L ${output(-17, 49)} ${output(-24, 42)} ${output(-36, 42)} ${output(-36, 60)}`,
-      `C ${output(-44, 73)} ${output(-66, 77)} ${output(-91, 77)}`,
-      `H ${gutter + 12}`, `Q ${gutter} ${top + 77} ${gutter} ${top + 85}`,
-    ];
-  }
-
-  const outline = [
-    // The first pass outlines a sheet with a folded corner, then a picture.
-    `L ${input(-45, 18)} ${input(-24, 18)} ${input(-12, 29)} ${input(-12, 52)} ${input(-45, 52)} ${input(-45, 37)}`,
-    `L ${input(-35, 37)} ${input(-23, 37)} ${input(-12, 37)} ${input(-12, 29)} ${input(-24, 29)} ${input(-24, 18)}`,
-    `L ${input(-12, 29)} ${input(-12, 36)} ${input(2, 36)} ${input(2, 24)} ${input(45, 24)} ${input(45, 50)}`,
-    `L ${input(2, 50)} ${input(14, 38)} ${input(23, 45)} ${input(33, 34)} ${input(45, 46)} ${input(45, 36)}`,
-  ];
-  const result = [
-    `L ${output(-39, 27)} ${output(39, 27)} ${output(39, 36)} ${output(-39, 36)} ${output(-39, 45)} ${output(39, 45)}`,
-    `L ${output(39, 54)} ${output(-11, 54)} ${output(-11, 18)} ${output(-11, 54)} ${output(-39, 54)}`,
-  ];
-  return [
-    `Q ${gutter} ${top + 36} ${gutter + 13} ${top + 36}`, `L ${input(-45, 36)}`,
-    ...outline,
-    `L ${gap + 7} ${top + 36}`,
-    `l -6 -5 6 5 -6 5 6 -5`,
-    `L ${output(-39, 36)} ${output(-39, 18)} ${output(39, 18)} ${output(39, 54)} ${output(-39, 54)}`,
-    ...result,
-    `C ${output(-48, 69)} ${output(-66, 70)} ${output(-92, 70)}`,
-    `H ${gutter + 12}`, `Q ${gutter} ${top + 70} ${gutter} ${top + 80}`,
-  ];
 }
 
 function drawChapterStory(
@@ -351,24 +293,6 @@ function plotRoute(main: HTMLElement, chapters: HTMLElement[], landscape: HTMLIm
     const chapterBounds = chapter.getBoundingClientRect();
     const top = Math.round(chapterBounds.top - bounds.top);
 
-    // Give the three perspectives a shared resting point on the request's top rule.
-    if (chapter.id === 'selected-work') {
-      const card = chapter.querySelector<HTMLElement>('[data-journey-request]')?.getBoundingClientRect();
-      if (!card) continue;
-      const y = Math.round(card.top - bounds.top);
-      const dock = Math.round(card.left - bounds.left + (narrow ? 53 : 72));
-      add(`V ${y - 8}`);
-      const drawingStart = path.length;
-      path.push(`Q ${gutter} ${y} ${gutter + 10} ${y}`, `H ${dock}`);
-      const rest = path.join(' ');
-      path.push(`Q ${dock + 8} ${y} ${dock + 8} ${y + 4}`,
-        `Q ${dock + 8} ${y + 8} ${dock} ${y + 8}`, `H ${gutter + 10}`,
-        `Q ${gutter} ${y + 8} ${gutter} ${y + 18}`);
-      drawings.push({ before: path.slice(0, drawingStart).join(' '), rest, after: path.join(' '), y });
-      guide.push(`V ${y + 18}`);
-      continue;
-    }
-
     // All turns clear the section's first content, including its entry motion.
     const inset = Number.parseFloat(getComputedStyle(chapter).paddingTop);
     if (inset < 36) continue;
@@ -411,19 +335,6 @@ function plotRoute(main: HTMLElement, chapters: HTMLElement[], landscape: HTMLIm
       continue;
     }
 
-    if (chapter.id === 'ai-work' || chapter.id === 'workflow-story') {
-      const left = chapterBounds.left - bounds.left;
-      const span = Math.min(chapterBounds.width, 360);
-      const inputX = Math.round(left + span * .24);
-      const outputX = Math.round(left + span * .76);
-      add(`V ${top + 21}`);
-      const drawingStart = path.length;
-      path.push(...drawWorkStory(chapter.id, gutter, top, inputX, outputX));
-      recordDrawing(drawingStart, top + 40);
-      guide.push(`M ${gutter} ${top + (chapter.id === 'workflow-story' ? 85 : 80)}`);
-      continue;
-    }
-
     if (chapter.id === 'experience' || chapter.id === 'approach' || chapter.id === 'capabilities' || chapter.id === 'about') {
       const milestoneCount = chapter.id === 'experience' ? chapter.querySelectorAll('[data-role-link]').length : 0;
       add(`V ${top + 18}`);
@@ -457,8 +368,8 @@ export function JourneyThread() {
   const element = useRef<SVGSVGElement>(null);
   const ink = useRef<SVGPathElement>(null);
   const ruler = useRef<SVGPathElement>(null);
-  const pageDots = useRef<SVGGElement>(null);
-  const footerDots = useRef<SVGGElement>(null);
+  const pageDot = useRef<SVGCircleElement>(null);
+  const footerDot = useRef<SVGCircleElement>(null);
   const wheelPath = useRef<SVGPathElement>(null);
   const approachPath = useRef<SVGPathElement>(null);
   const [route, setRoute] = useState<Route | null>(null);
@@ -466,7 +377,7 @@ export function JourneyThread() {
   useEffect(() => {
     const main = element.current?.parentElement;
     if (!main) return;
-    const chapters = Array.from(main.querySelectorAll<HTMLElement>(':scope > section, :scope > #selected-work'));
+    const chapters = Array.from(main.querySelectorAll<HTMLElement>(':scope > section'));
     const landscape = document.querySelector<HTMLImageElement>('[data-journey-landscape]');
     const footer = landscape?.closest('footer');
     const rideFrame = landscape?.closest('[data-journey-ride-frame]');
@@ -546,16 +457,11 @@ export function JourneyThread() {
       return measurePath.getTotalLength() / length;
     };
     const anchors = [{ fraction: 0, scroll: 0, drawing: false }];
-    for (const { before, after, y, rest } of route.drawings) {
+    for (const { before, after, y } of route.drawings) {
       const end = Math.min(endScroll, originOnPage + y - viewport * .36);
       const start = Math.max(anchors.at(-1)!.scroll + 1, end - drawingScroll);
       if (end <= start) continue;
       anchors.push({ fraction: fractionAt(before), scroll: start, drawing: true });
-      if (rest) {
-        const fraction = fractionAt(rest);
-        anchors.push({ fraction, scroll: start + (end - start) * .47, drawing: true },
-          { fraction, scroll: start + (end - start) * .69, drawing: true });
-      }
       anchors.push({ fraction: after === route.path ? 1 : fractionAt(after), scroll: end, drawing: false });
     }
     measurePath.removeAttribute('d');
@@ -590,8 +496,9 @@ export function JourneyThread() {
     svg.style.setProperty('--route-scroll-end', `${endScroll}px`);
     svg.style.setProperty('--route-timing', `linear(${stops.map(({ fraction, position }) => `${fraction.toFixed(5)} ${position.toFixed(3)}%`).join(', ')})`);
 
-    const markers = Array.from(pageDots.current?.children ?? []) as SVGCircleElement[];
-    const closingMarkers = Array.from(footerDots.current?.children ?? []) as SVGCircleElement[];
+    const pageMarker = pageDot.current;
+    const footerMarker = footerDot.current;
+    if (!pageMarker) return;
     const wheels = wheelPath.current;
     const approach = approachPath.current;
     const closing = route.closing;
@@ -600,7 +507,6 @@ export function JourneyThread() {
     const hasShapedTiming = CSS.supports('animation-timing-function', 'linear(0, 1)');
     const motion = window.matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)');
     const clamp = (value: number) => Math.max(0, Math.min(1, value));
-    const ease = (value: number) => value * value * (3 - 2 * value);
     const put = (marker: SVGCircleElement, position: Point, opacity: number) => {
       marker.setAttribute('cx', String(position.x));
       marker.setAttribute('cy', String(position.y));
@@ -611,10 +517,7 @@ export function JourneyThread() {
       frame = 0;
       if (!motion.matches) return;
       const scroll = window.scrollY;
-      const wheelDistance = closing
-        ? clamp((scroll - closing.startScroll) / (closing.wheelsEndScroll - closing.startScroll)) * wheelLength
-        : 0;
-      if (scroll <= endScroll || !closing) {
+      if (scroll <= endScroll || !closing || !footerMarker || !wheels || !approach) {
         const position = clamp(scroll / endScroll) * 100;
         // Follow the same scroll-to-distance map as the ink.
         const next = stops.findIndex(stop => stop.position > position);
@@ -622,56 +525,25 @@ export function JourneyThread() {
         const to = stops[next];
         const fraction = !hasShapedTiming ? position / 100 : next < 0 ? 1
           : from.fraction + (to.fraction - from.fraction) * (position - from.position) / (to.position - from.position);
-        markers.forEach((marker, index) => {
-          const { trail, opacity } = journeyDots[index];
-          const distance = fraction * length - trail;
-          const point = distance < 0 ? { x: route.start.x - distance, y: route.start.y } : path.getPointAtLength(distance);
-          put(marker, point, opacity);
-        });
-      } else {
-        markers.forEach((marker, index) => {
-          const { trail, opacity } = journeyDots[index];
-          if (wheelDistance >= trail) {
-            marker.style.opacity = '0';
-            return;
-          }
-          // Keep each follower on the page until its own turn to cross the join.
-          put(marker, path.getPointAtLength(Math.max(0, length + wheelDistance - trail)), opacity);
-        });
+        put(pageMarker, path.getPointAtLength(fraction * length), 1);
+        if (footerMarker) footerMarker.style.opacity = '0';
+        return;
       }
-      if (!closing || !wheels || !approach) return;
-      const { wheelsEndScroll, rideStartScroll, endScroll: closingEnd, hubs, wheelRadius } = closing;
-      const rimLength = 2 * Math.PI * wheelRadius;
-      const rearRimEnd = wheelLength - rimLength - (hubs[1].x - hubs[0].x);
-      closingMarkers.forEach((marker, index) => {
-        const { opacity, trail } = journeyDots[index];
-        if (scroll <= endScroll || wheelDistance < trail) {
-          marker.style.opacity = '0';
-          return;
-        }
-        if (index === 2 && scroll >= wheelsEndScroll) {
-          const progress = clamp((scroll - wheelsEndScroll) / (rideStartScroll - wheelsEndScroll) / .86);
-          put(marker, approach.getPointAtLength(progress * approachLength), opacity * clamp((1 - progress) / .10));
-          return;
-        }
-        const distance = wheelDistance - trail;
-        const overlap = FOOTER_STROKE_OVERLAP * (1 - clamp(distance / 32));
-        const position = wheels.getPointAtLength(distance + overlap);
-        const hub = hubs[index];
-        if (hub) {
-          const rimEnd = index === 0 ? rearRimEnd : wheelLength;
-          const settle = ease(clamp((wheelDistance - rimEnd + wheelRadius) / wheelRadius));
-          const ride = clamp((scroll - rideStartScroll) / (closingEnd - rideStartScroll));
-          put(marker, { x: position.x + (hub.x - position.x) * settle, y: position.y + (hub.y - position.y) * settle },
-            opacity * (1 - .28 * ride));
-        } else {
-          put(marker, position, opacity);
-        }
-      });
+
+      pageMarker.style.opacity = '0';
+      const { startScroll, wheelsEndScroll, rideStartScroll } = closing;
+      if (scroll >= wheelsEndScroll) {
+        const progress = clamp((scroll - wheelsEndScroll) / (rideStartScroll - wheelsEndScroll) / .86);
+        put(footerMarker, approach.getPointAtLength(progress * approachLength), clamp((1 - progress) / .10));
+        return;
+      }
+      const wheelDistance = clamp((scroll - startScroll) / (wheelsEndScroll - startScroll)) * wheelLength;
+      const overlap = FOOTER_STROKE_OVERLAP * (1 - clamp(wheelDistance / 32));
+      put(footerMarker, wheels.getPointAtLength(wheelDistance + overlap), 1);
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     svg.dataset.hasDots = 'true';
-    footerDots.current?.ownerSVGElement?.setAttribute('data-has-dots', 'true');
+    footerMarker?.ownerSVGElement?.setAttribute('data-has-dots', 'true');
     update();
     motion.addEventListener('change', schedule);
     window.addEventListener('scroll', schedule, { passive: true });
@@ -694,8 +566,8 @@ export function JourneyThread() {
         <circle className={styles.endpoint} cx={route.start.x} cy={route.start.y} r={3} />
         <path ref={ink} className={styles.progress} d={route.path} pathLength={1} vectorEffect="non-scaling-stroke" data-journey-progress />
         <path className={styles.tip} d={route.path} pathLength={1} vectorEffect="non-scaling-stroke" data-journey-tip />
-        <g ref={pageDots} className={styles.dots} data-journey-dots="page">
-          {journeyDots.map(({ name, radius }) => <circle key={name} r={radius} data-journey-dot={name} />)}
+        <g className={styles.dots} data-journey-dots="page">
+          <circle ref={pageDot} r={journeyDotRadius} data-journey-dot="lead" />
         </g>
       </>}
     </svg>
@@ -724,7 +596,7 @@ export function JourneyThread() {
             <ellipse className={styles.headlight} cx="18" cy="-4" rx="11" ry="3.7" fill={`url(#${closingInk}-headlight)`} data-ride-headlight />
             {/* The origin is the midpoint between the tire contact patches. */}
             <image href={portfolioPath('/images/footer-motorbike.webp')} x={-18.7} y={-12.5} width={36} height={16.2} className={styles.motorbikePhoto} />
-            <circle className={styles.headlightCore} cx="13" cy="-4" r="1.7" data-journey-dot="people" />
+            <circle className={styles.headlightCore} cx="13" cy="-4" r="1.7" data-journey-dot="lead" />
           </g>
           <clipPath id={`${closingInk}-visible-road`}>
             <path d={`M 0 0 H ${route.width} V ${closing.height} H 0 Z ${closing.roadOcclusion}`} clipRule="evenodd" />
@@ -748,8 +620,8 @@ export function JourneyThread() {
             </g>
           </g>
         </g>
-        <g ref={footerDots} className={styles.dots} data-journey-dots="footer">
-          {journeyDots.map(({ name, radius }) => <circle key={name} r={radius} data-journey-dot={name} />)}
+        <g className={styles.dots} data-journey-dots="footer">
+          <circle ref={footerDot} r={journeyDotRadius} data-journey-dot="lead" />
         </g>
       </svg>,
       closing.frame,

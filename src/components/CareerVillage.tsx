@@ -1,5 +1,6 @@
 'use client';
 
+import { LineArrow } from '@/components/LineArrow';
 import { portfolioPath } from '@/lib/portfolio-path';
 import { useEffect, useRef, useState } from 'react';
 import type { VillageScene } from '@/lib/careerVillageScene';
@@ -123,7 +124,7 @@ export function CareerVillage() {
                 </div>)}
               </dl>
               <span className={styles.date}>{date}</span>
-              <a href={href} aria-label={`Read more about ${title.toLowerCase()}`}>Read the chapter <span aria-hidden="true">↗</span></a>
+              <a href={href} aria-label={`Read more about ${title.toLowerCase()}`}>Read the chapter <span aria-hidden="true"><LineArrow /></span></a>
             </div>
           ))}
         </div>

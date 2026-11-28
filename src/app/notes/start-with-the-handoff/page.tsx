@@ -1,3 +1,4 @@
+import { LineArrow } from '@/components/LineArrow';
 import { portfolioPath } from '@/lib/portfolio-path';
 import type { Metadata } from 'next';
 import { handoffNote as note } from '@/content/engineering-notes';
@@ -28,7 +29,7 @@ export default function HandoffNote() {
           <li>Use a sample request. <mark className={styles.inkMark}>Move the due date after handing it over</mark>, then ask both people to find the latest date and status on their own. Watch where they look first.</li>
         </ol>
         <p>That last check tells me whether the workflow helps at the moment people need it. It’s the check I want before adding a dashboard or more fields.</p>
-        <a className={styles.returnLink} href={portfolioPath('/#workflow-story')}>See the example request <span aria-hidden="true">↗</span></a>
+        <a className={styles.returnLink} href={portfolioPath('/work/internal-tools#sample-request')}>See the example request <span aria-hidden="true"><LineArrow /></span></a>
       </section>
     </NotebookArticle>
   );

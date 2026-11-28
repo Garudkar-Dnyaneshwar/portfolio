@@ -100,13 +100,6 @@ ol, ul { padding: 0; list-style: none; }
 .text-link { display: inline-block; min-height: 44px; padding-block: 9px; text-decoration: underline; text-decoration-thickness: 1px; font-size: 16px; }
 .text-link:hover { color: var(--accent); }
 
-.career-summary { padding-block: 8px; }
-.career-summary ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
-.career-summary a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; min-height: 52px; padding-block: 8px; font-size: 15px; line-height: 1.45; }
-.career-summary a > span:first-child { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
-.career-summary a > span:last-child { color: var(--muted); transition: transform 180ms ease, color 180ms ease; }
-.career-summary a:hover { color: var(--accent); }
-.career-summary a:hover > span:last-child { color: var(--accent); transform: translate(2px, -2px); }
 .career-index { display: grid; grid-template-columns: repeat(6, minmax(44px, 1fr)); gap: 2px; max-width: 288px; margin-top: 24px; }
 .career-index a { display: grid; place-items: center; min-height: 44px; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; transition: color 180ms ease; }
 .career-index a:is(:hover, [aria-current]) { color: var(--accent); }
@@ -117,7 +110,6 @@ ol, ul { padding: 0; list-style: none; }
 h2 { font-size: var(--type-section); line-height: 1.16; letter-spacing: -.025em; font-weight: 550; }
 .section-intro > p { margin-top: 16px; max-width: 580px; font-size: 16px; line-height: 1.55; color: var(--muted); }
 /* Give the showcase its own reading viewport, while long content grows naturally. */
-.production-work { min-height: calc(100svh - 104px - var(--section-space)); }
 .production-heading { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: end; }
 .production-heading .chapter-label { margin-bottom: 16px; }
 .production-context { margin-top: 12px; color: var(--copper-ink); font-size: 14px; line-height: 1.6; }
@@ -151,8 +143,6 @@ h2 { font-size: var(--type-section); line-height: 1.16; letter-spacing: -.025em;
 .management-remit { margin-top: 28px; max-width: 32ch; }
 .management-remit h4 { color: var(--text); font-size: 13px; line-height: 1.5; font-weight: 500; }
 .management-remit ul { display: grid; gap: 8px; margin-top: 12px; color: var(--muted); font-size: 14px; line-height: 1.6; }
-.work-index { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; }
-.employer .work-index a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 0; font-size: 13px; }
 .employer { align-self: start; position: static; top: 112px; }
 @media (min-width: 901px) {
   .experience-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 48px; margin-top: 28px; }
@@ -213,73 +203,15 @@ summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 .section-intro h2 { font-size: var(--type-section); }
 .employer .employer-note { margin: 0 0 20px; color: var(--accent); font-size: 14px; font-variant-numeric: tabular-nums; }
 .paper-section { --text: #242723; --muted: #5c6059; --accent: #a9462d; --line: #9c9f93; --soft-line: #c8cabf; background: #eae9e1; color: var(--text); }
-.approach { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
 .perspective-intro h2 { margin-top: 16px; font-size: var(--type-section); font-weight: 500; line-height: 1.15; letter-spacing: -.04em; }
 .perspective-intro h2 span { color: var(--accent); }
 .perspective-intro > p:last-of-type { margin-top: 16px; color: var(--muted); font-size: 16px; line-height: 1.65; }
 .perspective-career { display: inline-flex; align-items: center; gap: 36px; min-height: 44px; margin-top: 16px; font-size: 15px; border-bottom: 1px solid var(--line); }
 .perspective-career span { color: var(--accent); }
-.engineering-perspective { min-width: 0; display: grid; width: 100%; max-width: 620px; justify-self: start; }
-.perspective-selector { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border: 0; padding: 0; gap: 6px; }
-.perspective-selector label { position: relative; cursor: pointer; text-align: center; padding: 12px 8px; min-height: 48px; border-radius: var(--radius-control); color: var(--muted); font-size: 15px; transition: color 180ms ease, background-color 180ms ease; }
-.perspective-selector input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-.perspective-selector label:has(input:checked) { color: var(--accent); background: var(--accent-soft); }
-.perspective-selector label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
-.perspective-selector label:hover { color: var(--text); }
-/* Three small working views replace the decorative nested frames. */
-.perspective-drawing { position: relative; display: grid; margin-top: 22px; }
-.perspective-panel { grid-area: 1 / 1; min-width: 0; visibility: hidden; opacity: 0; transition: opacity 360ms ease; }
-.perspective-title { font-size: 15px; font-weight: 500; color: var(--text); }
-.change-review, .tradeoff-map, .coordination-map { position: relative; height: 180px; margin-top: 12px; }
-.change-review { display: grid; grid-template-columns: 60px minmax(0, 1fr); align-items: center; gap: 16px; }
-.change-glyph { width: 60px; height: 60px; stroke: var(--accent); stroke-width: 1.25; }
-.review-lines { display: grid; gap: 8px; width: 100%; max-width: 420px; padding: 12px 16px; border-radius: 12px; background: var(--surface); }
-.review-line { display: flex; align-items: center; gap: 10px; min-height: 36px; color: var(--text); font-size: 14px; }
-.review-number { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.review-mark { margin-left: auto; width: 7px; height: 7px; flex-shrink: 0; border-radius: 50%; background: var(--accent); }
-.tradeoff-map > svg, .coordination-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; stroke: var(--line); stroke-width: 1.1; overflow: visible; }
-.tradeoff-map path, .coordination-map path { vector-effect: non-scaling-stroke; }
-.tradeoff-map .perspective-trace { stroke: var(--accent); opacity: .7; }
-.tradeoff-center, .tradeoff-node { position: absolute; transform: translate(-50%, -50%); padding: 6px 10px; background: var(--background); font-size: 14px; white-space: nowrap; }
-.tradeoff-center { left: 50%; top: 50%; color: var(--accent); background: var(--surface-raised); border-radius: var(--radius-control); }
-.tradeoff-node { color: var(--muted); }
-.tradeoff-security { left: 20%; top: 16.6667%; }
-.tradeoff-reliability { left: 80%; top: 16.6667%; }
-.tradeoff-latency { left: 20%; top: 83.3333%; }
-.tradeoff-cost { left: 80%; top: 83.3333%; }
-.coordination-map .perspective-trace { stroke: var(--accent); opacity: .7; }
-.coordination-node, .coordination-center { position: absolute; translate: -50% -50%; padding: 6px 8px; background: var(--background); font-size: 14px; white-space: nowrap; }
-.coordination-node { color: var(--muted); }
-.coordination-sales { left: 25%; top: 13.3333%; }
-.coordination-clients { left: 75%; top: 13.3333%; }
-.coordination-center { left: 50%; top: 50%; color: var(--accent); background: var(--surface-raised); border-radius: var(--radius-control); padding-inline: 12px; }
-.coordination-design { left: 16.6667%; top: 86.6667%; }
-.coordination-development { left: 50%; top: 86.6667%; }
-.coordination-support { left: 83.3333%; top: 86.6667%; }
-.perspective-notes { display: grid; margin-top: 14px; }
-.perspective-notes p { grid-area: 1 / 1; font-size: 15px; line-height: 1.6; color: var(--muted); visibility: hidden; opacity: 0; transition: opacity 360ms ease; }
-.perspective-playback { display: flex; visibility: hidden; justify-content: flex-end; margin-top: 4px; }
-.engineering-perspective[data-enhanced='true'] .perspective-playback { visibility: visible; }
-.perspective-playback button { min-height: 44px; padding: 8px 0 8px 16px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
-.perspective-playback button:hover { color: var(--text); }
-.engineering-perspective:has(input[value='code']:checked) [data-perspective='code'],
-.engineering-perspective:has(input[value='system']:checked) [data-perspective='system'],
-.engineering-perspective:has(input[value='team']:checked) [data-perspective='team'] { visibility: visible; opacity: 1; }
-@supports not selector(:has(*)) { .perspective-selector { display: none; } .perspective-panel:not(.perspective-panel-code) { display: none; } .perspective-panel-code { visibility: visible; opacity: 1; } .perspective-notes p { grid-area: auto; visibility: visible; opacity: 1; margin-top: 8px; } }
 @media (min-width: 801px) {
-  .approach { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 32px; }
-  .perspective-intro { padding-top: 12px; }
   .perspective-intro > p:last-of-type { margin-top: 20px; }
   .perspective-career { margin-top: 24px; }
-  .change-review { grid-template-columns: 80px minmax(0,1fr); gap: 24px; }
-  .change-glyph { width: 72px; height: 72px; }
-  .review-line { font-size: 15px; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .engineering-perspective:has(input[value='system']:checked) .perspective-panel-system .perspective-trace,
-  .engineering-perspective:has(input[value='team']:checked) .perspective-panel-team .perspective-trace { animation: perspective-trace-in 700ms ease both; }
-}
-@keyframes perspective-trace-in { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
 .engineering-focus { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
 .engineering-flow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 .engineering-flow + .engineering-flow { margin-top: 36px; }
@@ -321,6 +253,8 @@ summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 .portrait-backdrop::before { content: ''; position: absolute; inset: -15% -6% 13% 10%; border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-top-right-radius: var(--radius-surface); }
 .portrait-art img { position: relative; z-index: 2; mask-image: linear-gradient(0deg, transparent, #000 12%); }
 .hero-portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+
+[data-line-arrow] { display: inline-block; flex: none; vertical-align: -.14em; }
 .about-copy h2 { margin-top: 16px; font-size: var(--type-section); font-weight: 500; line-height: 1.2; }
 /* A single connected route replaces the duplicate timeline and education rows. */
 .background-path { margin-top: 36px; }
@@ -369,7 +303,6 @@ summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 .resume-document { background: var(--resume-paper); color: var(--resume-ink); padding: 28px 24px 40px; }
 .resume-heading h1 { font-size: clamp(28px, 3.4vw, 36px); line-height: 1.15; letter-spacing: -.035em; font-weight: 650; text-wrap: initial; }
 .resume-role { font-size: 20px; line-height: 1.4; margin-top: 10px; font-weight: 500; }
-.resume-focus { font-size: 15px; color: var(--resume-accent); margin-top: 6px; }
 .resume-location { font-size: 14px; color: var(--resume-muted); margin-top: 18px; }
 .resume-heading a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; text-decoration: underline; text-underline-offset: 4px; font-size: 14px; color: var(--resume-muted); overflow-wrap: anywhere; }
 .resume-contact { display: flex; flex-wrap: wrap; gap: 0 20px; }
@@ -417,8 +350,6 @@ summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
   .site-header nav { gap: clamp(4px, calc((100vw - 540px) / 8), 24px); }
   .header-resume { display: none; }
   .site-header nav a { font-size: 14px; }
-  .career-summary { padding-block: 8px; }
-  .career-summary ol { gap: 18px; }
   .section-intro > p { font-size: 16px; margin-top: 18px; }
   .employer h3 { font-size: 18px; }
   .employer p { font-size: 16px; margin-top: 4px; }
@@ -447,15 +378,20 @@ summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 @media (max-width: 360px) {
   .wordmark { font-size: 22px; }
   .site-header nav { --nav-pill-inset: 1px; margin-inline: -8px; width: calc(100% + 16px); gap: 4px; }
-  .site-header nav a { font-size: 13px; }
 
+}
+
+@media screen and (max-width: 700px) {
+  .resume-document { padding: 24px clamp(14px, 4.5vw, 24px) 36px; }
+  .resume-heading h1 { font-size: clamp(1.5rem, 6.85vw, 1.75rem); }
+  .resume-section { gap: 8px; margin-top: 26px; }
+  .resume-section h2 { font-size: 1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
   .header-wave-line { transform: none; }
-  .engineering-perspective[data-enhanced='true'] .perspective-playback { visibility: hidden; }
 }
 
 @media print {
@@ -466,7 +402,6 @@ summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
   .resume-document { padding: 0; background: #fff; }
   .resume-heading h1 { font-size: 24pt; }
   .resume-role { font-size: 13pt; margin-top: 5px; }
-  .resume-focus { font-size: 9pt; margin-top: 2px; }
   .resume-location { font-size: 9pt; margin-top: 7px; }
   .resume-heading a { min-height: 0; font-size: 9pt; margin-top: 4px; }
   .resume-section { grid-template-columns: 78pt minmax(0,1fr); gap: 16pt; margin-top: 16pt; break-inside: avoid; }
@@ -507,17 +442,6 @@ html[data-motion='reduced'] *, html[data-motion='reduced'] *::before, html[data-
 }
 
 
-/* Career navigation reflow. */
-@media (max-width: 1000px) {
-  .career-summary ol { gap: 24px; }
-}
-@media (max-width: 800px) {
-  .career-summary ol { grid-template-columns: 1fr; gap: 0; }
-  .career-summary a { grid-template-columns: 44px 1fr auto; gap: 14px; min-height: 52px; }
-  .career-summary { padding-block: 8px; }
-}
-
-
 /* Small finishing details, with no effect on document geometry. */
 @media (prefers-reduced-motion: no-preference) {
   [data-appear][data-entry='waiting']:not([data-appear='portrait']) { opacity: 0; }
@@ -525,12 +449,6 @@ html[data-motion='reduced'] *, html[data-motion='reduced'] *::before, html[data-
   [data-appear][data-entry='shown'], [data-appear]:focus-within { opacity: 1; }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .perspective-drawing::after {
-    content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(180px circle at var(--pointer-x, 50%) var(--pointer-y, 50%), rgb(143 190 142 / .055), transparent 75%);
-    opacity: 0; transition: opacity 260ms ease;
-  }
-  .perspective-drawing[data-pointer-active='true']::after { opacity: 1; }
   .portrait-art img { transform: perspective(850px) rotateX(var(--pointer-rx, 0deg)) rotateY(var(--pointer-ry, 0deg)); transition: transform 400ms cubic-bezier(.2,.7,.2,1); }
   .portrait-art[data-pointer-active='true'] img { transition-duration: 120ms; }
   .career-index a:hover { transform: translateY(-1px); }

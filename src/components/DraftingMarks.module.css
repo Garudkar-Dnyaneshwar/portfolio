@@ -1,0 +1,81 @@
+.marks {
+  --draft-easing: cubic-bezier(.3, .7, .25, 1);
+  position: absolute;
+  display: none;
+  z-index: 3;
+  inset: 0 auto auto 0;
+  width: 0;
+  height: 0;
+  contain: layout paint;
+  pointer-events: none;
+  color: var(--accent);
+}
+
+.plane { position: absolute; inset: 6px 22px 24px 6px; }
+.selection, .frame, .guide, .cursor, .alignCursor { position: absolute; inset: 0; }
+.selection { inset: 0 auto auto 0; }
+.frame {
+  border: 1px solid color-mix(in srgb, currentColor 72%, transparent);
+  background: linear-gradient(132deg, var(--accent-soft), transparent 56%);
+}
+.frame > span {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border: 1px solid currentColor;
+  background: var(--background);
+}
+.frame > span:nth-child(1) { inset: 1px auto auto 1px; }
+.frame > span:nth-child(2) { inset: 1px 1px auto auto; }
+.frame > span:nth-child(3) { inset: auto 1px 1px auto; }
+.frame > span:nth-child(4) { inset: auto auto 1px 1px; }
+.guide {
+  border-top: 1px dashed currentColor;
+  inset: -4px 0 auto;
+  transform-origin: right;
+}
+.cursor { inset: 100% auto auto 100%; }
+.cursor svg, .alignCursor svg { display: block; transform: translate(-3px, -2px); }
+.alignCursor { color: color-mix(in srgb, var(--accent) 48%, var(--text)); }
+
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :global(html:not([data-motion='reduced'])) .marks {
+    display: block;
+  }
+  .selection { animation: size-selection var(--draft-duration) var(--draft-easing) var(--draft-delay) both; }
+  .frame { animation: show-frame var(--draft-duration) linear var(--draft-delay) both; }
+  .guide { animation: draw-guide var(--draft-duration) var(--draft-easing) var(--draft-delay) both; }
+  .cursor { animation: place-pointer var(--draft-duration) var(--draft-easing) var(--draft-delay) both; }
+  .alignCursor { animation: check-edge var(--draft-duration) var(--draft-easing) var(--draft-delay) both; }
+}
+
+@media (max-width: 700px) {
+  .guide, .alignCursor { display: none; }
+}
+
+@keyframes size-selection {
+  0%, 21% { width: 0; height: 0; }
+  53% { width: 62%; height: 65%; }
+  72%, 100% { width: 100%; height: 100%; }
+}
+@keyframes show-frame {
+  0%, 21% { opacity: 0; }
+  30%, 84% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes draw-guide {
+  0%, 14% { opacity: 0; transform: scaleX(0); }
+  47%, 68% { opacity: .68; transform: scaleX(1); }
+  95%, 100% { opacity: 0; transform: scaleX(1); }
+}
+@keyframes place-pointer {
+  0% { opacity: 0; transform: translate(-8px, 18px); }
+  16%, 84% { opacity: 1; transform: translate(0, 0); }
+  100% { opacity: 0; transform: translate(0, 0); }
+}
+@keyframes check-edge {
+  0%, 14% { opacity: 0; transform: translate(82%, 20%); }
+  27% { opacity: 1; transform: translate(calc(100% - 14px), 0); }
+  47%, 66% { opacity: .9; transform: translate(12%, 0); }
+  85%, 100% { opacity: 0; transform: translate(7%, -8px); }
+}

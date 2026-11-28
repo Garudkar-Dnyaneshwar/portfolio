@@ -1,3 +1,4 @@
+import { LineArrow } from '@/components/LineArrow';
 import { portfolioPath } from '@/lib/portfolio-path';
 import type { ReactNode } from 'react';
 import localFont from 'next/font/local';
@@ -21,7 +22,7 @@ export default function NotesLayout({ children }: { children: ReactNode }) {
         {children}
         <footer className={`site-footer page-width ${styles.footer}`}>
           <span>{profile.name}</span>
-          <a href={portfolioPath('/#approach')}>Back to Approach <span aria-hidden="true">&nbsp;↗</span></a>
+          <a href={portfolioPath('/#approach')}>Back to Approach <span aria-hidden="true"><LineArrow /></span></a>
         </footer>
       </div>
     </>

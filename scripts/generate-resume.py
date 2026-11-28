@@ -25,7 +25,6 @@ accent = colors.HexColor('#356044')
 styles = {
     'name': ParagraphStyle('Name', fontName='Inter-SemiBold', fontSize=25, leading=30, textColor=ink),
     'role': ParagraphStyle('Role', fontName='Inter', fontSize=13, leading=18, textColor=ink),
-    'focus': ParagraphStyle('Focus', fontName='Inter', fontSize=10, leading=14, textColor=accent),
     'body': ParagraphStyle('Body', fontName='Inter', fontSize=10, leading=14, textColor=ink),
     'muted': ParagraphStyle('Muted', fontName='Inter', fontSize=9, leading=12.5, textColor=muted),
     'label': ParagraphStyle('Label', fontName='Inter-SemiBold', fontSize=9, leading=13, textColor=accent),
@@ -65,8 +64,7 @@ def section(label, content):
 
 story = [
     p(clean(profile['name']), 'name'), Spacer(1, 5),
-    p(clean(profile['role']), 'role'), Spacer(1, 2),
-    p(clean(' '.join(profile['focus'])), 'focus'), Spacer(1, 10),
+    p(clean(profile['role']), 'role'), Spacer(1, 10),
     p(clean(profile['employer'] + ' / ' + profile['location']), 'muted'),
     Spacer(1, 3),
     p('<link href="mailto:' + escape(profile['email'], quote=True) + '">' + clean(profile['email']) + '</link> · '
