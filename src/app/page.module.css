@@ -49,11 +49,11 @@
 .page :global(.hero-role) { margin:0; display:flex; align-items:center; flex-wrap:wrap; gap:6px 20px; font-size:13px; color:var(--accent); }
 .page :global(.hero-tenure) { color:var(--muted); font-size:12px; }
 .page :global(.hero-copy) { position:relative; z-index:2; min-width:0; }
-.page :global(.hero-statement) { font-size:clamp(58px,6.7vw,98px); line-height:.96; letter-spacing:-.075em; font-weight:520; margin:12px 0 0; text-wrap:nowrap; }
+.page :global(.hero-statement) { font-size:clamp(2.75rem,6.35vw,6rem); line-height:.96; letter-spacing:-.075em; font-weight:520; margin:12px 0 0; overflow-wrap:anywhere; }
 .page :global(.hero-statement > span) { display:block; }
-.page :global(.hero-statement-middle) { margin-top:6px; color:var(--muted); font-size:.72em; letter-spacing:-.065em; }
-.page :global(.hero-statement-angle) { width:max-content; margin-top:0; font-size:1.65em; color:var(--accent); }
-.heroAngleMark { display:inline-block; width:.73em; height:auto; margin-inline-start:.045em; vertical-align:-.025em; pointer-events:none; }
+.page :global(.hero-statement-middle) { margin-top:6px; color:var(--muted); font-size:.82em; letter-spacing:-.065em; }
+.page :global(.hero-statement-world) { font-size:1.38em; color:var(--accent); }
+.heroAngleMark { display:inline-block; width:.54em; height:auto; margin-inline-start:.11em; vertical-align:-.025em; pointer-events:none; }
 .heroAngleArrow { transform-box:view-box; transform-origin:12px 108px; }
 @supports (animation-timeline:scroll()) and (animation-range:0px 200px) {
   @media (prefers-reduced-motion:no-preference) {
@@ -157,8 +157,7 @@
   .page :global(.hero-role) { margin-top:6px; font-size:.875rem; gap:3px 12px; }
   .page :global(.hero-tenure) { font-size:.8125rem; }
   .page :global(.hero-role), .page :global(.hero-actions) { justify-content:center; }
-  .page :global(.hero-statement) { margin-top:4px; font-size:clamp(2.5rem,11.25vw,4.75rem); }
-  .page :global(.hero-statement-angle) { margin-inline:auto; }
+  .page :global(.hero-statement) { margin-top:4px; font-size:clamp(2.25rem,10.75vw,4.75rem); }
   .page :global(.hero-description) { max-width:36ch; margin:16px auto 0; font-size:1rem; line-height:1.55; }
   .page :global(.hero-actions) { margin-top:16px; gap:8px; }
   .page :global(.hero-action-experience) { gap:8px; }
@@ -174,7 +173,7 @@
   .page :global(.folio-note) { margin-bottom:18px; font-size:.875rem; }
   .page :global(.section-intro > p:last-child:not(.folio-note)) { margin-top:16px; }
   .page :global(.experience-layout) { margin-top:32px; }
-  .page :global(.hero-perspectives) { margin-top:14px; gap:8px; }
+  .page :global(.hero-perspectives) { flex-wrap:wrap; margin-top:14px; gap:8px; }
   .page :global(.hero-perspectives a) { gap:8px; font-size:.875rem; }
 }
 @media(max-width:359px) {

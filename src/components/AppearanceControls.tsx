@@ -1,19 +1,15 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { defaultPalette, lastPaletteKey, palettes, palettePreferenceKey, readPalettePreference, readVisitPalette, type Palette, type PalettePreference } from '@/lib/appearance';
+import { defaultPalette, isPalette, palettes, tabPaletteKey, type Palette } from '@/lib/appearance';
 import { DinosaurArtwork, DinosaurCompanion } from './DinosaurCompanion';
 import styles from './AppearanceControls.module.css';
-
-const paletteOptions = [...palettes, { id: 'auto', label: 'Rotate on new visits' }] as const;
 
 export function AppearanceControls({ companion = false }: { companion?: boolean }) {
   const [light, setLight] = useState(false);
   const [paused, setPaused] = useState(false);
   const [ready, setReady] = useState(false);
   const [palette, setPalette] = useState<Palette>(defaultPalette);
-  const [preference, setPreference] = useState<PalettePreference>(defaultPalette);
-  const paletteChoice = useRef<PalettePreference>(defaultPalette);
   const picker = useRef<HTMLDetailsElement>(null);
   const trigger = useRef<HTMLElement>(null);
 
@@ -25,16 +21,16 @@ export function AppearanceControls({ companion = false }: { companion?: boolean 
       try {
         saved = localStorage.getItem('portfolio-theme');
         setPaused(localStorage.getItem('portfolio-character') === 'paused');
-        paletteChoice.current = readPalettePreference(localStorage.getItem(palettePreferenceKey));
-      } catch { /* Keep the current in-memory selection when storage is unavailable. */ }
+      } catch { /* Storage may be unavailable. */ }
       const next = saved === 'light' || saved === 'dark' ? saved : media.matches ? 'light' : 'dark';
-      const visit = readVisitPalette(root.dataset.visitPalette);
-      const edition = paletteChoice.current === 'auto' ? visit : paletteChoice.current;
+      let savedPalette: string | null = null;
+      try { savedPalette = sessionStorage.getItem(tabPaletteKey); } catch { /* Use the current document palette. */ }
+      const currentPalette = root.dataset.palette;
+      const edition = isPalette(savedPalette) ? savedPalette : isPalette(currentPalette) ? currentPalette : defaultPalette;
       if (root.dataset.theme !== next) root.dataset.theme = next;
       if (root.dataset.palette !== edition) root.dataset.palette = edition;
       setLight(next === 'light');
       setPalette(edition);
-      setPreference(paletteChoice.current);
     };
     const dismiss = (event: Event) => {
       const details = picker.current;
@@ -57,18 +53,11 @@ export function AppearanceControls({ companion = false }: { companion?: boolean 
     };
   }, []);
 
-  const choosePalette = (choice: PalettePreference) => {
+  const choosePalette = (choice: Palette) => {
     const root = document.documentElement;
-    const visit = readVisitPalette(root.dataset.visitPalette);
-    const edition = choice === 'auto' ? visit : choice;
-    paletteChoice.current = choice;
-    if (root.dataset.palette !== edition) root.dataset.palette = edition;
-    setPalette(edition);
-    setPreference(choice);
-    try {
-      localStorage.setItem(palettePreferenceKey, choice);
-      if (choice === 'auto') localStorage.setItem(lastPaletteKey, visit);
-    } catch { /* The picker still works for this document. */ }
+    if (root.dataset.palette !== choice) root.dataset.palette = choice;
+    setPalette(choice);
+    try { sessionStorage.setItem(tabPaletteKey, choice); } catch { /* The picker still works for this document. */ }
   };
 
   const switchTheme = () => {
@@ -108,8 +97,8 @@ export function AppearanceControls({ companion = false }: { companion?: boolean 
           next.focus();
           next.click();
         }}>
-          {paletteOptions.map(option => <button type="button" className={styles.paletteOption} key={option.id}
-            disabled={!ready} aria-pressed={preference === option.id} onClick={() => choosePalette(option.id)}>
+          {palettes.map(option => <button type="button" className={styles.paletteOption} key={option.id}
+            disabled={!ready} aria-pressed={palette === option.id} onClick={() => choosePalette(option.id)}>
             <span className={styles.swatch} data-swatch={option.id} aria-hidden="true" />
             <span>{option.label}</span>
           </button>)}

@@ -71,16 +71,23 @@
   html[data-palette='butter'] { --portrait-ink-filter: hue-rotate(96deg) saturate(.68); }
   html[data-palette='glacier'] { --portrait-ink-filter: hue-rotate(242deg) saturate(.72); }
   html[data-palette='electric-lime'] { --portrait-ink-filter: hue-rotate(128deg) saturate(.84); }
+  html[data-palette='neon'] { --portrait-ink-filter: hue-rotate(245deg) saturate(1.12); }
+  html[data-palette='glitch'] {
+    --portrait-ink-filter: grayscale(.85) contrast(1.06);
+    --print-primary-edge: rgb(0 255 255 / .65);
+    --print-secondary-edge: rgb(255 0 0 / .48);
+    --print-primary-dot-coverage: 0%;
+    --print-secondary-dot-coverage: 0%;
+  }
 
   :where(html:not([data-palette='normal'])) :is(main h1, main h2) { text-shadow: var(--print-offset); }
-  :where(html:not([data-palette='normal'])) .wordmark { text-shadow: -.65px .35px var(--print-secondary-edge), .65px -.35px var(--print-primary-edge); }
   :where(html:not([data-palette='normal'])) :is(.hero h1, .resume-document h2) { text-shadow: none; }
 
   :where(html:not([data-palette='normal'])) .hero-statement > span:first-child {
     text-shadow: -.018em .014em var(--print-secondary-edge), .017em -.009em var(--print-primary-edge);
   }
 
-  :where(html:not([data-palette='normal'])) .hero-statement-angle {
+  :where(html:not([data-palette='normal'])) .hero-statement-world {
     text-shadow: -.022em .011em var(--print-secondary-edge);
   }
 
@@ -88,7 +95,6 @@
     box-shadow: -2px 2px var(--print-secondary-edge);
   }
 
-  :where(html:not([data-palette='normal'])) .wordmark::after,
   :where(html:not([data-palette='normal'])) .folio-note::before {
     box-shadow: -3px 2px 0 -.4px var(--print-secondary-edge);
   }
@@ -119,7 +125,7 @@
       text-shadow: -.014em .01em var(--print-secondary-edge), .014em -.008em var(--print-primary-edge);
     }
 
-    :where(html:not([data-palette='normal'])) .hero-statement-angle { text-shadow: -.016em .009em var(--print-secondary-edge); }
+    :where(html:not([data-palette='normal'])) .hero-statement-world { text-shadow: -.016em .009em var(--print-secondary-edge); }
 
     :where(html:not([data-palette='normal'])) main:has(> .hero) > section:not(.hero)::after {
       inline-size: 36%;
@@ -135,6 +141,6 @@
       --print-secondary-edge: transparent;
       --print-screen: none;
     }
-    :where(html:not([data-palette='normal'])) :is(.hero-statement > span:first-child, .hero-statement-angle) { text-shadow: none; }
+    :where(html:not([data-palette='normal'])) :is(.hero-statement > span:first-child, .hero-statement-world) { text-shadow: none; }
   }
 }

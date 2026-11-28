@@ -1106,3 +1106,131 @@ Actual localhost checks passed in Chrome at 1512 × 863, 393 × 844 and 320 × 6
 Ordinary vertical swipes on touch-first screens move the portfolio 40% of the finger distance and stop on release. The shared layout applies the pace to the homepage, Notebook, case study and résumé. Native touch handling covers links, controls, nested scrollers, zoomed pages, selection, and dedicated gesture surfaces such as the Workshop. Reduced motion and JavaScript-disabled reading use browser scrolling.
 
 At 393 × 844 in local Chrome mobile emulation, a 300 px swipe settled at 347–349 px with browser momentum before the change and at 120 px after it. A 200 px swipe traveled 80 px at 320 × 640 and 844 × 390. Reverse swipes, native page pinch, the Workshop pinch, the palette scroller and browser Back passed. Desktop wheel input still traveled 84 px for a 300 px event. iPhone WebKit emulation passed a supplemental DOM-event check and a Notebook tap. Native iPhone swipe feel remains unverified on physical hardware. Typecheck and the 233-file freeze check passed. Measurements are in `.local/qa/mobile-reading-220/`.
+
+## Reading area focus outline — revision 221
+
+Tapping DG can focus the main content area. On the published site, iPhone WebKit emulation reproduced the browser’s blue focus outline along the navbar’s lower edge. The shared stylesheet removes the outline from the main content and the Workshop details fragment target. Both still receive focus. The navbar wave and visible keyboard focus on interactive controls are preserved.
+
+Local WebKit at 390 × 844 verified the DG tap and visually checked the navbar in both themes. Desktop Chrome verified keyboard skip-link focus, arrival at the content area, and the next visible keyboard focus indicator on all 15 portfolio pages and the 404 page. Focus on the Workshop details target was also checked. Typecheck passed. Screenshots and focus measurements are in `.local/qa/outline-221/`.
+
+## Slower drafting marks — revision 222
+
+The homepage cursor and selection-frame sequence runs for 1.7 seconds per element, with up to 100 ms between consecutive reveals in the same viewport batch. The frame grows as the content appears, holds at its final size, and fades. Keyboard focus still reveals a control immediately.
+
+Local desktop Chrome at 1512 × 863 and iPhone 13 WebKit emulation at 390 × 844 confirmed frame growth, the hold over readable text, the fade, cleanup when the target leaves the viewport and no replay on return. Keyboard navigation to the Workshop, visible focus, reduced motion and forced colors passed in Chrome. Typecheck passed. Browser evidence is in `.local/qa/draft-pacing-222/`.
+
+## Palette rotation on refresh — revision 223
+
+Normal is the default on a fresh tab. Each browser refresh advances one palette in picker order and wraps back to Normal. The tab keeps its current palette through links, Back and Forward. Choosing a palette applies it immediately and sets the starting point for the next refresh. The picker lists the eleven colors. Light and dark mode continue to follow the system setting or the saved mode choice.
+
+Local desktop Chrome at 1512 × 863 verified the full palette cycle, keyboard selection and Escape, manual selection across résumé navigation and browser Back, rotation on the Notes page, light mode persistence, new-tab isolation and fallback with the legacy auto setting. iPhone 13 WebKit emulation at 390 × 844 confirmed touch selection, refresh, anchor navigation and rotation on the résumé. The no-script homepage used Normal. Typecheck passed. Evidence is in `.local/qa/palette-refresh-223/`.
+
+## DG portfolio mark — revision 224
+
+The earlier portfolio used a peach DG in a complete frame with a square upper-right corner. The new mark uses two open corners with the same asymmetry and upright Inter initials. A shared component draws the mark in the header and 404 page and supplies the geometry for the favicon and sharing card. The visible mark follows the site's active palette.
+
+Actual localhost Chrome checked header clearance at eleven widths from 320 to 1512 px, the eleven dark palettes, keyboard focus, the 44 px home target, forced colors, and the home link from the Résumé and the 404 page. Notes, Internal Tools and the no-script fallback rendered the same mark. iPhone 13 WebKit emulation checked light Normal and Riso and confirmed that tapping the mark leaves only the intended waveform below the header. The generated 64 px icon and 1200 × 630 sharing card were inspected. Typecheck passed. The earlier capture is in `.local/qa/old-portfolio.QmGUTR/` and new evidence is in `.local/qa/portfolio-mark-224/`.
+
+## Experience drafting reveals — revision 225
+
+The Experience intro, employer details, responsibility heading and list items, six year links, LinkedIn link, and each role's year, title, date and description use individual cursor and selection-box reveals. The current-role label also gets its own frame. The role-year text is separate from the timeline marker. Both the journey's running dot and the chapter dots continue to follow scroll. Selection marks clear when a sticky card is covered.
+
+Actual localhost desktop Chrome at 1512 × 863 and iPhone 13 WebKit emulation at 390 × 844 observed all 43 individual entrances, cleanup and no replay on return. All six year jumps worked in Chrome, and keyboard focus and the 2018 jump worked at 320 px. Reduced motion, forced colors and scripting disabled kept the section readable. Typecheck passed. Evidence is in `.local/qa/experience-drafting-225/`.
+
+## Rounded header and DG cursor launch — revision 226
+
+A single continuous round edge replaces the navbar wave and carries the same reading-progress accent. The lower DG corner follows a continuous curve. On a top-of-page load, two cursors travel from the mark to the name and role and join their existing selection-box reveals. Returning via the DG link keeps the page's once-per-entry behavior. Section deep links use the usual local reveals.
+
+Local desktop Chrome and iPhone 13 WebKit emulation measured both origins and travel paths, confirmed the cursors cleared the navbar, and verified the progress accent, refresh replay and DG link. The Résumé, Notes, Internal Tools and a direct Experience link were checked. Reduced-motion, forced-colors and no-script views kept the opening static at 320 px. Typecheck passed. Evidence is in `.local/qa/rounded-header-226/`.
+
+## Neon, Glitch and palette-specific cursors — revision 227
+
+Neon pairs cyan drafting outlines with a blue glow. Glitch uses a pixel-stepped white and black cursor with the reference's pure red and cyan offsets. Riso uses a pink, gold and violet gradient with small trailing droplets. Cobalt, Copper, Butter, Lilac and Blush use glossy cursors in coordinating colors. The cursor artwork uses original inline geometry and local paint definitions. The thirteen palettes are available in the picker and refresh cycle. Normal remains the initial palette for fresh tabs.
+
+Live local Chrome and iPhone WebKit verified the cursor styles during the DG launch and Neon and Glitch during later viewport reveals. The picker worked at 320 px, and refresh, résumé navigation, browser Back and independent light and dark mode passed. Six selected text and action contrast pairs across both new palettes and modes measured at least 5.72:1. Reduced-motion, forced-color and print checks suppressed the drafting overlays. Typecheck passed. Captures and measurements are in `.local/qa/cursor-palettes-227/`.
+
+## Portfolio cross-check and navbar progress — revision 228
+
+The WebKit check exposed a one-pixel vertical seam at the end of the navbar reading-progress accent. The rounded edge now paints progress as a color change on the same curve, with a solid divider in forced colors. Chrome and iPhone WebKit checks at the start, three intermediate positions and the end showed the accent tracking scroll. Sampling the six intermediate captures found no color change inside the navbar at the progress split.
+
+Actual localhost checks covered all 75 configured drafting reveals, the 43 Experience reveals, all six year links, the thirteen-palette refresh cycle, the four live Workshop rooms and ten exhibits, camera and tour actions, workflow selection after browser Back, and the still fallback when WebGL was disabled. All 15 pages and the custom 404 were visited. The 11 Notebook article links, 125 internal fragment destinations, résumé PDF download and both PNG identity routes were checked. A 300 px emulated touch swipe settled at 120 px on the homepage, an article, the case study and the résumé. Reduced motion, forced colors, print and no-script checks passed. Typecheck passed. Evidence is in `.local/qa/end-to-end-227/`.
+
+## Restored wavy navbar divider — revision 229
+
+The full-width wave returns with its original curve and scroll-driven drift. The reading-progress accent and base stroke use a shared wave mask, keeping the accent within the divider. Reduced motion keeps the wave stationary.
+
+Local Chrome at 1512 × 863 and iPhone 13 WebKit emulation at 390 × 844 checked the wave, accent width, DG launch, navigation, and home focus. Notes, Résumé and Internal Tools showed the same divider. Pixel sampling at six intermediate progress positions found no vertical seam. Typecheck passed. Evidence is in `.local/qa/wavy-navbar-229/`.
+
+## Personal hero headline — revision 230
+
+The hero reads “Engineering is how I see the world.” across three lines, with “the world.” enlarged in the active accent. The angle motif sits beside it. The supporting line explains how Danny builds software and helps teams decide what to build and how to deliver it. Explore my world leads into the courtyard, and View résumé opens the résumé. The portrait sits beside the copy on desktop and follows it on mobile.
+
+Actual localhost Chrome checks at thirteen widths from 320 to 1920 px and iPhone 13 WebKit emulation at 390 × 844 verified the headline layout, portrait placement, wavy navbar and both hero links. Chrome checked the DG cursor launch and the 320 px no-script view. WebKit confirmed the Riso text effect. Typecheck passed. Captures and measurements are in `.local/qa/personal-hero-230/`.
+
+## Portfolio cross-check and hero reflow — revision 231
+
+At 320 px with a 200% root text-size setting, the previous hero clipped the angle motif and the portrait links extended past the viewport. The title and motif can now wrap as a line fills up. The three portrait links can also wrap onto another row. The normal-size headline stayed on three lines across thirteen widths from 320 to 1920 px. Chrome and iPhone WebKit at 320 px verified enlarged text without horizontal overflow.
+
+Actual localhost desktop Chrome and iPhone 13 WebKit covered all 75 drafting reveals, all six career links after scrolling settled, the full 13-palette refresh cycle, the ten Workshop exhibits and navigation, the navbar wave and DG home link, and both hero destinations. The internal route audit visited 15 pages and the custom 404, opened 11 Notebook articles and checked 125 fragment links, the résumé PDF and both PNG identity routes. An emulated 300 px swipe moved the page 120 px on four reading surfaces. The portrait reveal, companion toggle, Workshop stills, keyboard focus, reduced motion, forced colors, print and no-script views were also checked. Typecheck and the 234-file source freeze passed. Evidence is in `.local/qa/end-to-end-230/`.
+
+## Rounded DG elbow — revision 232
+
+The lower-left DG stroke uses a rounded elbow with short vertical and horizontal ends. The upper-right corner remains square. The shared mark carries the shape onto the navbar, 404 page, favicon and social image.
+
+Local iPhone 13 WebKit in light Neon verified the mobile header and home link. Desktop Chrome checked the homepage, Notes, Résumé, Internal Tools and 404. Both generated PNGs were inspected. Typecheck and the 234-file design freeze check passed. Evidence is in `.local/qa/rounded-logo-232/`.
+
+## Rounded D letterform — revision 233
+
+The lower-left corner of the D now curves to echo the G. The shared mark uses outlines from the bundled Inter SemiBold font with a custom cut on the D. The outer frame returns to the shape used before revision 232.
+
+Chrome and iPhone 13 WebKit verified the letterform at navbar size and the home target at 44 px. Chrome also verified the DG cursor launch, keyboard focus in forced colors, and the mark on Notes, Résumé, Internal Tools and 404. The generated favicon and sharing image were inspected. Typecheck and the 234-file design freeze check passed. Evidence is in `.local/qa/rounded-d-233/`.
+
+## Opening cursors from DG — revision 234
+
+On a top-of-page load, cursors for the initially visible hero elements emerge from the lower-left stroke of the G. They pause briefly on the letter and leave 100 ms apart, then settle into the existing drafting boxes. Elements first reached by scrolling use the local drafting reveal.
+
+Desktop Chrome and iPhone 13 WebKit emulation measured seven nearby origins and landings, with six at 320 × 568. A Neon refresh, section deep link, logo home link, reduced motion, forced colors and no-script view passed. The full scroll sweep played all 75 reveals, including 43 in Experience, on both browsers. The cold localhost recording shows a brief initial hero paint before hydration kicks off the animation. Typecheck and the 234-file design freeze check passed. Evidence is in `.local/qa/dg-launch-234/`.
+
+## DG corner entrance — revision 235
+
+The square upper-right stroke emerges from the G and the rounded lower-left stroke follows from the D. Each grows as it moves to its existing position over 540 ms. The rounded stroke leaves 65 ms after the square stroke. Favicon and sharing-image bytes match revision 233.
+
+Actual localhost Chrome at 1512 × 863 and iPhone 13 WebKit at 390 × 844 verified that both origins fall inside their letters, the shapes travel outward and settle at navbar size, the seven hero cursors still launch, and the DG home link returns to the top without replaying the corners. Chrome also checked static corners in reduced motion, forced colors, print, no-script and 404 views. Typecheck and the 234-file design freeze check passed. Evidence is in `.local/qa/dg-corners-235/`.
+
+## Open Plan DG mark — revision 236
+
+The selected Open Plan concept supplies the connected DG silhouette, the square accent on the G, and the rounded accent on the D. The header mark follows the active palette, and its frame grows out of those two accents. The favicon, sharing card and 404 use the standalone monogram. The two PNGs pair white lettering with teal on the existing dark background.
+
+Desktop Chrome and iPhone 13 WebKit confirmed the two accent origins, the settled wordmark and its 44 px home target. Seven hero cursors still leave the G in both browsers, with six at 320 × 568 and seven on a Neon refresh. Direct Experience links use the local reveals. Chrome checked Notes, Résumé, Internal Tools, the 404, static motion fallbacks and both PNG endpoints. The favicon was inspected at 64 px and 16 px. Typecheck and the 234-file design freeze check passed. Evidence is in `.local/qa/open-plan-236/`.
+
+## DG accents on the letter strokes — revision 237
+
+The header uses the standalone Open Plan mark. The two accents draw along their existing paths from the exact junctions on the G and D, with a 70 ms stagger. The detached frame is removed.
+
+Local Chrome and iPhone 13 WebKit verified the start, intermediate and final accent geometry, the 44 px home target and the launch of seven hero cursors. Reduced-motion, forced-colors, print, no-script and 404 views show the complete mark. Evidence is in `.local/qa/open-plan-flush-237/`.
+
+## Transparent DG favicon — revision 238
+
+The 64 px favicon uses true PNG transparency and the shared Open Plan mark. Its blue and teal strokes were chosen for visibility against light and dark browser tabs.
+
+The local homepage, Notes, Résumé, Internal Tools and 404 all referenced and served the same PNG. The outer corners and letter interiors have zero alpha. Both stroke colors cleared 3:1 against the sampled light and dark backgrounds, and both 16 px previews were inspected. The sharing PNG bytes match revision 236. Typecheck and the 234-file design freeze check passed. Evidence is in `.local/qa/transparent-favicon-238/`.
+
+## Portrait sharing card — revision 239
+
+The 1200 × 630 card uses the Open Plan DG mark, the full name, Engineering Manager, and the homepage line “Engineering is how I see the world.” The existing portrait sits in a navy and teal panel with a rounded lower-left corner. The local 528 px portrait layer at `assets/identity/og-portrait.png` was derived from `public/images/dnyaneshwar-cutout-v3.webp` using Lanczos resize and a palette PNG export with alpha. The route renders with the bundled Inter and the local portrait.
+
+Chrome on the local homepage, Notes, Résumé, Internal Tools and 404 and iPhone 13 WebKit on the first three confirmed that the Open Graph and X metadata point to the same PNG and describe its text and portrait. The delivered image is 209,200 bytes. The title, role and headline fit inside the checked 16:9 crop. Full-size and 320 px and 360 px previews were inspected. Typecheck passed. Evidence is in `.local/qa/og-card-239/`.
+
+## DG assembly and drafting launches — revision 240
+
+The square G elbow begins six pixels up and right of its assembled position. The rounded D stroke begins six pixels down and left. After a short hold, both join the letters. Each drafting box has one arrow. It starts at the lower-left stroke of the completed G, whether the target is on the first screen, reached by scrolling or loaded through a section link.
+
+The hero avoids an initial content flash while the site loads. A bounded CSS fallback shows the copy after 1100 ms if client scripts are late. Copy already visible at that point stays visible when the scripts finish loading. Reduced-motion, forced-colors, print and no-script views show the complete mark and hero immediately.
+
+Chrome and iPhone 13 WebKit verified the offset, settled geometry and arrow timing. On both browsers all 75 drafting reveals launched from the logo, including the 43 Experience reveals, and the six career links worked. A direct Experience load and delayed scripts also passed. The 64 px favicon remains transparent. The 1200 × 630 sharing card pixel changes are confined to the DG mark. Typecheck passed. Evidence and the mobile browser recording are in `.local/qa/dg-docking-240/`.
+
+## Dotted sharing-card portrait frame — revision 241
+
+The portrait on the sharing card uses an angled teal backing with fine dots and a tilted outline with four corner marks. The approved portrait retains its colors and fades softly along its lower edge. Image comparison confirmed that all changed pixels are within the portrait area.
+
+The local Open Graph and X metadata still resolve to the same 1200 × 630 PNG on the homepage, Notes, Résumé, Internal Tools and 404. The rendered PNG is 272,372 bytes. Actual 320 px and 360 px previews and a centered 16:9 crop were checked. Typecheck passed. Evidence is in `.local/qa/og-portrait-frame-241/`.

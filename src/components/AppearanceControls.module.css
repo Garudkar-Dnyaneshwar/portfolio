@@ -21,7 +21,8 @@
 .swatch[data-swatch='butter'] { background: linear-gradient(135deg, #ffebb1 50%, #705407 50%); }
 .swatch[data-swatch='glacier'] { background: linear-gradient(135deg, #66dbff 50%, #006081 50%); }
 .swatch[data-swatch='electric-lime'] { background: linear-gradient(135deg, #c6fb49 50%, #3d5700 50%); }
-.swatch[data-swatch='auto'] { background: conic-gradient(#baf2e5 0deg 90deg, #e8d7ff 90deg 180deg, #ffd0e2 180deg 270deg, #ffebb1 270deg); }
+.swatch[data-swatch='neon'] { background: linear-gradient(135deg, #061033 42%, #35e7ff 52%, #1256d8 75%); }
+.swatch[data-swatch='glitch'] { background: linear-gradient(135deg, #000 32%, #f00 32% 43%, #fff 43% 57%, #0ff 57% 68%, #000 68%); }
 .paletteOptions {
   position: absolute;
   z-index: 2;

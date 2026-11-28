@@ -38,6 +38,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/dnyaneshwar-garudkar/',
   verifiedOn: '15 November 2026',
   focus: ['Engineering leadership.', 'Hands-on delivery.'],
+  sharingHeadline: 'Engineering is how I see the world.',
   introduction: '8+ years in software engineering. I manage development, design and support, coordinate with sales and clients, and stay hands-on across full-stack and AI applications.',
   summary: '8+ years in software engineering. I lead development, design and support, coordinate with sales and clients, and build internal tools and AI applications.',
   appliedAIWork: {

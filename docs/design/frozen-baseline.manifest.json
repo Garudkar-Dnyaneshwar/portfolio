@@ -162,10 +162,10 @@
     "scripts/generate-resume.mjs": "7a2f2086217126877a91e6a6fcfff1e9a18df5b70754ebf84a394757c366a67d",
     "scripts/generate-resume.py": "1aed54dd9d4d3389003ddf142e4d8c29438a3c0e4f50a307c672fa5bd76cb6a8",
     "scripts/verify-freeze.mjs": "d3be2d5d49ee0457278a72df221a4b6d12ca3695b8f92db63c2316610fee3662",
-    "src/app/globals.css": "17641e4ee3b6ee73e9d6d94c5a2d9e61f878ffeb563195d6450d67c2a185492f",
-    "src/app/icon.png/route.tsx": "662e7f0933bf5c2ac32c6dd57c09cab885f7d5992abd2bdf7e40fa7c6c585d73",
-    "src/app/layout.tsx": "537c436f4273bc030b3751c4ac17c908ea0b423db11e6bd4764ddad570c3c9d9",
-    "src/app/not-found.tsx": "a667515fefe3e887f33e2425b4e79b49a4c4ec1c95b8ab4e63c14191c1c3a32b",
+    "src/app/globals.css": "da6a9c14d65e49b181456563f6881f791ad05d1efa72b321098d105779c11ea0",
+    "src/app/icon.png/route.tsx": "6fff644657d3e58c5544b8fb66bb489aecb762174c174f3938f2050cbc03095a",
+    "src/app/layout.tsx": "35d0637fc6f3e958a97584f82e57de38cbd135d354c2f4e35d5e0fbf29d55880",
+    "src/app/not-found.tsx": "c618530a228a504fad36aabd54536d462bcc93efc2c109508681b3eb5044968f",
     "src/app/notes/NotebookArticle.tsx": "c218c5b606c1a5f3d679291ffed4bb2da4f66ee53f51ea0e10d279b559f76ba2",
     "src/app/notes/can-i-restore-this-backup/page.tsx": "f9acb32d7db49e4b56fcfcbc85f1fcfc14d77270ccbe592f472363bc85635762",
     "src/app/notes/checking-a-save-from-the-reader-side/page.tsx": "0aa5e626b02c8c02189f7f1110eedcb1f0fb21c72b360d6d8f25c14f143e573f",
@@ -181,16 +181,16 @@
     "src/app/notes/upgrading-an-image-without-moving-the-animation/page.tsx": "ebd59dd38ae39da8c6a22eb2eaadc28d88f1dec620f173457a7b4387756a2281",
     "src/app/notes/uploads-and-autosave/page.tsx": "609a4e22c1084439d201b5449a1b71422827ef2de592938bcb12eed74843532f",
     "src/app/notes/what-happens-after-you-click-cancel/page.tsx": "319e2531f5f0906891258c7d2d063bd568359c1b38eb976aec2680e698d283aa",
-    "src/app/opengraph-image.png/route.tsx": "9e10873129a5b1efb90a1211e317b0dfffe9eb3dffb27a95496129684340c876",
-    "src/app/page.module.css": "bcc76521c033634fd364d995df382f14c2009d1d1dfc768e3b5fde6d13f47b32",
-    "src/app/page.tsx": "655360a36da4f78275375ad9e1e4068e6f36d396b3859538f687aad2f5a5bd9f",
+    "src/app/opengraph-image.png/route.tsx": "7b0b3eb1b6c7e668c0114ce62d39a047cffeac6e58c6c614520a2f1976e3b3d5",
+    "src/app/page.module.css": "1bd661be6dc90f05427a31d2d22c44c35d042c959a0a78c39abefff95243662e",
+    "src/app/page.tsx": "60284b7a20b421ec06d7f45c711f40dee43c2cb10539837973ddd6d66da2880e",
     "src/app/resume/page.tsx": "e2ac457fade0632e0c0890adf18148b36c9171ba26d57964d1d0611dd7a5e034",
-    "src/app/riso.css": "647baf6af4bf3d69c619bc2c5b67cd508314979ea9997042409e0d528c242ecf",
-    "src/app/themes.css": "a0fd12ec17c9418b1e42829930b149ce69a8b6843278e4b1667e016372e01d97",
+    "src/app/riso.css": "7515d62af979bfe43b7e84af3ef6bc65ae2923a9a8f051d6327f219afec60232",
+    "src/app/themes.css": "d36a9c32f842d27c7bb10db2595610278074e05a4ae0668b049cfbbd9ca6f201",
     "src/app/work/internal-tools/case.module.css": "b5acea6872ce744aa5bc1182ce07da9adacf1494ce232359c1bcaf7564386267",
     "src/app/work/internal-tools/page.tsx": "f39954e9e054055b34ecc03ac8211b9a26ac0884cb03b23b8f3ee466f0704aa1",
-    "src/components/AppearanceControls.module.css": "252839a66d4b3ff030922f4b193ce21b162d5870ceb500e912c6eb54556f0d5d",
-    "src/components/AppearanceControls.tsx": "1e9b3d3eb5a9c5e478967c3a3975124c99a951b8ce84c118e5a21e21ce94520c",
+    "src/components/AppearanceControls.module.css": "8226ffc9c9a561b5939d8a93aa6a5ca00e4461e118edc07aaf348760c8846113",
+    "src/components/AppearanceControls.tsx": "84148bdfb1625d7381affbe8b937325540938bad47e8ae32eb3604d34ad1dbae",
     "src/components/CapabilityExplorer.tsx": "cc8c49d828cab1a0532a549185ea8de3277514373bff21a808e19dfce4428677",
     "src/components/CareerVillage.module.css": "8b237b052713f82977c86f3da65af06ade00cadbfd3756d4e5e772f69297f670",
     "src/components/CareerVillage.tsx": "6ca8ea1f104f93bcfec77516ad0c0b840a4ea7c1dc2633e4364ffb43f88c00f6",
@@ -202,14 +202,14 @@
     "src/components/EngineeringFocus.module.css": "a7f6ce6dd17afd5c69cf943ebad280ffffa1d4cfec8e6ea44563cc2f400b6a12",
     "src/components/EngineeringFocus.tsx": "505016e8dce1552ba0c40aba88516b483ca28d909044cee77484bf72dadeda3a",
     "src/components/ExperienceTimeline.module.css": "1f10ed99e86ac8117bc2d26648ef79536ce94931c46da1828b4ab7fc2931b0ae",
-    "src/components/ExperienceTimeline.tsx": "7cdd3f7bc036eec242e48b8879aa316806c01995c7a608fcced5f480fd0d0a18",
-    "src/components/Header.tsx": "a8d9f867f692f021aecb37f3c953dc066a1b5aa4fbb961ead4e91b1da8c45449",
+    "src/components/ExperienceTimeline.tsx": "5ca7043fb757475a9614eb2ee3e37b1e8a323a8add3aecc1d8a0b40efc278c51",
+    "src/components/Header.tsx": "a565a082b78e3bd1a223399e75ee4692bff8798e7c45132939da27f79583e021",
     "src/components/HeroPortrait.module.css": "9f2e1a16ec80ec7acfb8f240322f603e3a6d1769591abe36bc8f8005e0e58330",
     "src/components/HeroPortrait.tsx": "5e32abc0caea3551f54c0a366446d5cc6fa13a66e7f0b50d8c7c251be7818900",
     "src/components/JourneyThread.module.css": "b4a364f0765447cf89917ea35cbd80350aa310e6d5520766fd95b3e5d4a51fc7",
     "src/components/JourneyThread.tsx": "cf169dac493deb26f1107ffaadcfaa080071eefabe7e15e9444abec1eeeeab9e",
     "src/components/LineArrow.tsx": "d11da2dc2fde61e816507c4645e454b327ff02f6281ad27b24a994f0f3d56c61",
-    "src/components/PageMotion.tsx": "3dc900a623ab47384cbdd99963eb3504496b1c290b46867ef12b05a75752d843",
+    "src/components/PageMotion.tsx": "d48541ad29c761cdee93dd11abb82a9f6381dd0b5066f9b91b8a84777d815ebb",
     "src/components/ParticleSignature.module.css": "af646f0972929b9b2fc3ff06da413809cd1c942a3a0f8a6fbcf9d239f801a3b6",
     "src/components/ParticleSignature.tsx": "43840c07963a62e0369c27b1e078af3b9bddf5e8342841efbe7c6ee230124e3b",
     "src/components/PortfolioFooter.module.css": "7768f75bce7d386162f85b44f4d64990a35f5f35532995a775b437a927a4097a",
@@ -220,11 +220,11 @@
     "src/components/WorkLight.module.css": "be96135b62b205be34329473678f4dff8d51d038831956e4de417e60c73060a1",
     "src/components/WorkLight.tsx": "f8152ad7af2627d26f0c491b8a1204abea8a9d86d379e6b933231230294f718f",
     "src/content/engineering-notes.ts": "1c2bfb58cff6092cb54e20d4be0b34380e92dd37b7bfd10d23b8e1a655ee0f02",
-    "src/content/profile.ts": "607f8e29998d0718452cff4b39a28a65499ccb038fbfaa182bb19fcbeb287994",
+    "src/content/profile.ts": "ac442a197ca7535f01a4984c34d1ac745304b106adaab48959324c4306e51f83",
     "src/content/systemStudy.ts": "634e2c6170eb53aeaf8d44fbd7b1a5edf2b29d5e5a56bba84f3b1ba25b18e99b",
     "src/content/technology-marks.ts": "37a0ea34181e6babb7287a2057f0744222de3682e8d8833934e9cc8efdd9c390",
     "src/content/workshopLearning.ts": "7d2ba224fae7c7619b1c40cdda8c559a890fc7438b35429d48077b601a674b7b",
-    "src/lib/appearance.ts": "8da9bcf5c364a9c49161e6a5a3c134bfad1bfe5773b50bf4f62e24228d0aac25",
+    "src/lib/appearance.ts": "e70953ece7bc5e65cf782396deaf0c471f74306f45ac97d71f2edd047f3e5b39",
     "src/lib/atelierScene.ts": "93aabc2c65a8c1ee2d77c34110eca53323ca9570cd8cdb9f57b40d47ea104d33",
     "src/lib/careerVillageScene.ts": "ea94381ddbfe5a371a5b37a73d2ad983c808eada9af0f11f424190aae5d3a693",
     "src/lib/identity-font.ts": "15d4384c1255ac2873c9d15f8d38738f5cf4450f1c22df9c25d0bd1ce62411e7",
@@ -234,11 +234,13 @@
     "src/lib/portraitMosaic.ts": "817833efd6cf39c54528947fe79ed55017407930107fd427837a60b296e45dc3",
     "src/lib/systemScene.ts": "1d1051e9bd77526fe5da565c51c22643a3c4dad87291993f5e8e128a1d9b4ece",
     "tsconfig.json": "335ba3b4dbe95dcca7c22244c0e6559bbf585185953ac53862f4d64a7cae0131",
-    "src/components/DraftingMarks.tsx": "385b10adc21a9849d60a11c0ed2c26d63f5503eefc2863ce958ef1a794cbc12d",
-    "src/components/DraftingMarks.module.css": "8076bc539cbedf19e4321770c7b3ac386b3adc3bf429371798fc95808338569a",
-    "src/components/MobileReadingScroll.tsx": "d1024911193a440a905c0431d20a6f23962f301e738cc2791efd877b2d186345"
+    "src/components/DraftingMarks.tsx": "4d4961cef690690be9b810086bf807a8e3c74320394e6e5df5b8f84e9c85b3fc",
+    "src/components/DraftingMarks.module.css": "4216f3da33cf5af2757f6a011079cab5ba41787d44a0729796406b778f486fdc",
+    "src/components/MobileReadingScroll.tsx": "d1024911193a440a905c0431d20a6f23962f301e738cc2791efd877b2d186345",
+    "src/components/PortfolioMark.tsx": "ac020d31db81557a2e3be3759af83b9c16d21f2b84cf5cff865f75f317ee3094",
+    "assets/identity/og-portrait.png": "e4c2c6d2901a65fd5b80aba51c14c979853e8319556880db6278d773e303b09e"
   },
-  "revision": 220,
+  "revision": 241,
   "amendments": [
     {
       "at": "2026-11-13T15:55:59.599550+05:30",
@@ -7284,6 +7286,520 @@
         }
       ],
       "evidence": "docs/design/frozen-baseline.md#mobile-reading-scroll--revision-220"
+    },
+    {
+      "revision": 221,
+      "at": "2026-11-28T17:04:44.095Z",
+      "scope": "Remove browser outlines from reading areas that receive fragment focus while preserving visible keyboard focus on controls.",
+      "changedFiles": 1,
+      "changes": [
+        {
+          "path": "src/app/globals.css",
+          "before": "17641e4ee3b6ee73e9d6d94c5a2d9e61f878ffeb563195d6450d67c2a185492f",
+          "after": "06927a249b1e63fb41acf538f4587021826543399dbdc91022ff8fd5b772f4ee"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#reading-area-focus-outline--revision-221"
+    },
+    {
+      "revision": 222,
+      "at": "2026-11-28T17:17:15.766Z",
+      "scope": "Slow homepage drafting cursors and selection frames so the drawing and placement are easier to follow.",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/components/DraftingMarks.module.css",
+          "before": "8076bc539cbedf19e4321770c7b3ac386b3adc3bf429371798fc95808338569a",
+          "after": "37da4951ce712c86b92570a7d7ad5d15ca077fea1d72d61cf5d347d64f356d83"
+        },
+        {
+          "path": "src/components/PageMotion.tsx",
+          "before": "3dc900a623ab47384cbdd99963eb3504496b1c290b46867ef12b05a75752d843",
+          "after": "bf682f064c9a330ec9da23f803adb570959b257f184fa6dd97ce7a26087d5d0e"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#slower-drafting-marks--revision-222"
+    },
+    {
+      "revision": 223,
+      "at": "2026-11-28T17:21:18.334Z",
+      "scope": "Keep Normal as the initial palette, advance colors on browser refresh, and simplify the palette picker.",
+      "changedFiles": 3,
+      "changes": [
+        {
+          "path": "src/components/AppearanceControls.module.css",
+          "before": "252839a66d4b3ff030922f4b193ce21b162d5870ceb500e912c6eb54556f0d5d",
+          "after": "ab46897c303faad39b3dc665e28feece064979423ca128d865256f1a4301e521"
+        },
+        {
+          "path": "src/components/AppearanceControls.tsx",
+          "before": "1e9b3d3eb5a9c5e478967c3a3975124c99a951b8ce84c118e5a21e21ce94520c",
+          "after": "84148bdfb1625d7381affbe8b937325540938bad47e8ae32eb3604d34ad1dbae"
+        },
+        {
+          "path": "src/lib/appearance.ts",
+          "before": "8da9bcf5c364a9c49161e6a5a3c134bfad1bfe5773b50bf4f62e24228d0aac25",
+          "after": "b3b78ad543bc77fb0c7fac26b311d32ae36329b851e4f73f28faf1905f3de45c"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#palette-rotation-on-refresh--revision-223"
+    },
+    {
+      "revision": 224,
+      "at": "2026-11-28T17:32:13.577Z",
+      "scope": "Adapt the original DG frame into an open-corner mark shared by the portfolio header and metadata artwork.",
+      "changedFiles": 8,
+      "changes": [
+        {
+          "path": "src/app/globals.css",
+          "before": "06927a249b1e63fb41acf538f4587021826543399dbdc91022ff8fd5b772f4ee",
+          "after": "972f6b9460df335462f0a54411cb62563fc8ae97b689751f3f1343055a0c89fb"
+        },
+        {
+          "path": "src/app/icon.png/route.tsx",
+          "before": "662e7f0933bf5c2ac32c6dd57c09cab885f7d5992abd2bdf7e40fa7c6c585d73",
+          "after": "487de9a1fb642dcd7d809422428209f9c31a9f6ba59531c6a35d3030caa3eb44"
+        },
+        {
+          "path": "src/app/not-found.tsx",
+          "before": "a667515fefe3e887f33e2425b4e79b49a4c4ec1c95b8ab4e63c14191c1c3a32b",
+          "after": "c618530a228a504fad36aabd54536d462bcc93efc2c109508681b3eb5044968f"
+        },
+        {
+          "path": "src/app/opengraph-image.png/route.tsx",
+          "before": "9e10873129a5b1efb90a1211e317b0dfffe9eb3dffb27a95496129684340c876",
+          "after": "6674b4e7d2d1887ddf5e45324bc70631f336d85180fc1cbeca8a8a6263e11314"
+        },
+        {
+          "path": "src/app/riso.css",
+          "before": "647baf6af4bf3d69c619bc2c5b67cd508314979ea9997042409e0d528c242ecf",
+          "after": "af4a381dbc165649b9e0102fdc85881722d12a9e12e0bbb8f306feef60ed0dbe"
+        },
+        {
+          "path": "src/app/themes.css",
+          "before": "a0fd12ec17c9418b1e42829930b149ce69a8b6843278e4b1667e016372e01d97",
+          "after": "71e4b08689578bdf3c8ffcb55bbd60000103f16cb518fec22260e3ef88a994e5"
+        },
+        {
+          "path": "src/components/Header.tsx",
+          "before": "a8d9f867f692f021aecb37f3c953dc066a1b5aa4fbb961ead4e91b1da8c45449",
+          "after": "d888c241a5a894ed937ef941bda5379cb9dffbe03406c1cbfa88ceaca44c584e"
+        },
+        {
+          "path": "src/components/PortfolioMark.tsx",
+          "before": null,
+          "after": "4d0c02e50120728baf4f37c513ec01d42ad2159ea22f62561cb342fc2c4f19dc"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#dg-portfolio-mark--revision-224"
+    },
+    {
+      "revision": 225,
+      "at": "2026-11-28T17:38:07.956Z",
+      "scope": "Animate individual Experience content and year links with drafting marks while keeping journey and timeline dots independent.",
+      "changedFiles": 4,
+      "changes": [
+        {
+          "path": "src/app/globals.css",
+          "before": "972f6b9460df335462f0a54411cb62563fc8ae97b689751f3f1343055a0c89fb",
+          "after": "d69628a8260ff623a11bb9ea3a1624a72125b897956a69ab8bce9b20ce949465"
+        },
+        {
+          "path": "src/app/page.tsx",
+          "before": "655360a36da4f78275375ad9e1e4068e6f36d396b3859538f687aad2f5a5bd9f",
+          "after": "dfb6a43e9cb097d280df0d998d57101ee5d71115f8092c49233912955293ff01"
+        },
+        {
+          "path": "src/components/ExperienceTimeline.tsx",
+          "before": "7cdd3f7bc036eec242e48b8879aa316806c01995c7a608fcced5f480fd0d0a18",
+          "after": "5ca7043fb757475a9614eb2ee3e37b1e8a323a8add3aecc1d8a0b40efc278c51"
+        },
+        {
+          "path": "src/components/PageMotion.tsx",
+          "before": "bf682f064c9a330ec9da23f803adb570959b257f184fa6dd97ce7a26087d5d0e",
+          "after": "238906d87dae8b397ae40189efda8c9e54e1814ecdbb6c6a718ae5d001416069"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#experience-drafting-reveals--revision-225"
+    },
+    {
+      "revision": 226,
+      "at": "2026-11-28T17:45:20.955Z",
+      "scope": "Round the navbar edge and the lower DG corner, and launch the first two drafting cursors from the wordmark.",
+      "changedFiles": 6,
+      "changes": [
+        {
+          "path": "src/app/globals.css",
+          "before": "d69628a8260ff623a11bb9ea3a1624a72125b897956a69ab8bce9b20ce949465",
+          "after": "870b5e87395e8b154bc1ae6b1a0d0402879c3bbca0b4f325269026f033effcf5"
+        },
+        {
+          "path": "src/app/page.tsx",
+          "before": "dfb6a43e9cb097d280df0d998d57101ee5d71115f8092c49233912955293ff01",
+          "after": "0e74a90947a43b37878a46af07f22472e34e42a86fb1ea97557eb21dcfc1b3b5"
+        },
+        {
+          "path": "src/components/DraftingMarks.module.css",
+          "before": "37da4951ce712c86b92570a7d7ad5d15ca077fea1d72d61cf5d347d64f356d83",
+          "after": "257ee19eff94f1a0da00a59069b4e9230956d60f00b7d90594b1be806605452e"
+        },
+        {
+          "path": "src/components/Header.tsx",
+          "before": "d888c241a5a894ed937ef941bda5379cb9dffbe03406c1cbfa88ceaca44c584e",
+          "after": "fa31764053b472c34893b387a2f82957247389f3ed55d5b8c3234e8acda7dae2"
+        },
+        {
+          "path": "src/components/PageMotion.tsx",
+          "before": "238906d87dae8b397ae40189efda8c9e54e1814ecdbb6c6a718ae5d001416069",
+          "after": "bee055ad07892579f265a11cc599a9ecea167a31a1425dad33eeb4d121025854"
+        },
+        {
+          "path": "src/components/PortfolioMark.tsx",
+          "before": "4d0c02e50120728baf4f37c513ec01d42ad2159ea22f62561cb342fc2c4f19dc",
+          "after": "56e80e742bfd261a9f172b1a051fbb907b9d5528d55671a1b6c973b307ceb384"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#rounded-header-and-dg-cursor-launch--revision-226"
+    },
+    {
+      "revision": 227,
+      "at": "2026-11-28T17:51:02.250Z",
+      "scope": "Add Neon and Glitch palettes and give the drafting cursors palette-specific artwork inspired by the supplied references.",
+      "changedFiles": 6,
+      "changes": [
+        {
+          "path": "src/app/riso.css",
+          "before": "af4a381dbc165649b9e0102fdc85881722d12a9e12e0bbb8f306feef60ed0dbe",
+          "after": "538955d05df22e4a83ec76b110e09413dda8ad41af2e03d732f882f887dfba2a"
+        },
+        {
+          "path": "src/app/themes.css",
+          "before": "71e4b08689578bdf3c8ffcb55bbd60000103f16cb518fec22260e3ef88a994e5",
+          "after": "d36a9c32f842d27c7bb10db2595610278074e05a4ae0668b049cfbbd9ca6f201"
+        },
+        {
+          "path": "src/components/AppearanceControls.module.css",
+          "before": "ab46897c303faad39b3dc665e28feece064979423ca128d865256f1a4301e521",
+          "after": "8226ffc9c9a561b5939d8a93aa6a5ca00e4461e118edc07aaf348760c8846113"
+        },
+        {
+          "path": "src/components/DraftingMarks.module.css",
+          "before": "257ee19eff94f1a0da00a59069b4e9230956d60f00b7d90594b1be806605452e",
+          "after": "7ec9f8204efce65f1649042966e35d15c204950818773beec8e8fab99320c397"
+        },
+        {
+          "path": "src/components/DraftingMarks.tsx",
+          "before": "385b10adc21a9849d60a11c0ed2c26d63f5503eefc2863ce958ef1a794cbc12d",
+          "after": "aa64b188d3afb5c77f12e00339961152ed636641d07fc67f32f9894f56e3cc2d"
+        },
+        {
+          "path": "src/lib/appearance.ts",
+          "before": "b3b78ad543bc77fb0c7fac26b311d32ae36329b851e4f73f28faf1905f3de45c",
+          "after": "e70953ece7bc5e65cf782396deaf0c471f74306f45ac97d71f2edd047f3e5b39"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#neon-glitch-and-palette-specific-cursors--revision-227"
+    },
+    {
+      "revision": 228,
+      "at": "2026-11-28T18:00:08.769Z",
+      "scope": "Keep the rounded navbar reading-progress line free of a vertical seam in WebKit.",
+      "changedFiles": 1,
+      "changes": [
+        {
+          "path": "src/app/globals.css",
+          "before": "870b5e87395e8b154bc1ae6b1a0d0402879c3bbca0b4f325269026f033effcf5",
+          "after": "232c66d53e4478edd3cf58aeae02cc9d511ec07ae2b4c4da761d35766df377b6"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#portfolio-cross-check-and-navbar-progress--revision-228"
+    },
+    {
+      "revision": 229,
+      "at": "2026-11-28T18:04:37.226Z",
+      "scope": "Restore the moving wavy navbar divider and keep the progress accent within the same drawn stroke.",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/app/globals.css",
+          "before": "232c66d53e4478edd3cf58aeae02cc9d511ec07ae2b4c4da761d35766df377b6",
+          "after": "4d6c036bdf9f1ebe57ab705ff4d8d407cf3b1b6a453bceb1313bf7f939198789"
+        },
+        {
+          "path": "src/components/Header.tsx",
+          "before": "fa31764053b472c34893b387a2f82957247389f3ed55d5b8c3234e8acda7dae2",
+          "after": "a565a082b78e3bd1a223399e75ee4692bff8798e7c45132939da27f79583e021"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#restored-wavy-navbar-divider--revision-229"
+    },
+    {
+      "revision": 230,
+      "at": "2026-11-28T18:10:12.880Z",
+      "scope": "Use the approved personal hero copy and résumé label, with three lines and the strongest emphasis on the final line.",
+      "changedFiles": 3,
+      "changes": [
+        {
+          "path": "src/app/page.module.css",
+          "before": "bcc76521c033634fd364d995df382f14c2009d1d1dfc768e3b5fde6d13f47b32",
+          "after": "3bf29a1e4ba908f7c3ecb128b057e4cf9d7f83a15085f252c13d6162956651ea"
+        },
+        {
+          "path": "src/app/page.tsx",
+          "before": "0e74a90947a43b37878a46af07f22472e34e42a86fb1ea97557eb21dcfc1b3b5",
+          "after": "04f821c67ac30808c7af71ca1a76c5dfa6007ab1a5f00f6d782befd06a004dbf"
+        },
+        {
+          "path": "src/app/riso.css",
+          "before": "538955d05df22e4a83ec76b110e09413dda8ad41af2e03d732f882f887dfba2a",
+          "after": "7515d62af979bfe43b7e84af3ef6bc65ae2923a9a8f051d6327f219afec60232"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#personal-hero-headline--revision-230"
+    },
+    {
+      "revision": 231,
+      "at": "2026-11-28T18:34:40.025Z",
+      "scope": "Allow the hero angle motif and portrait links to wrap at enlarged text sizes on narrow screens.",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/app/page.module.css",
+          "before": "3bf29a1e4ba908f7c3ecb128b057e4cf9d7f83a15085f252c13d6162956651ea",
+          "after": "1bd661be6dc90f05427a31d2d22c44c35d042c959a0a78c39abefff95243662e"
+        },
+        {
+          "path": "src/app/page.tsx",
+          "before": "04f821c67ac30808c7af71ca1a76c5dfa6007ab1a5f00f6d782befd06a004dbf",
+          "after": "668e1e807013574792633193fffea854c85078e6b5ef343eae0cb64a7b881782"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#portfolio-cross-check-and-hero-reflow--revision-231"
+    },
+    {
+      "revision": 232,
+      "at": "2026-11-28T18:36:41.807Z",
+      "scope": "Shape the lower-left DG corner into a rounded elbow with short straight ends.",
+      "changedFiles": 1,
+      "changes": [
+        {
+          "path": "src/components/PortfolioMark.tsx",
+          "before": "56e80e742bfd261a9f172b1a051fbb907b9d5528d55671a1b6c973b307ceb384",
+          "after": "3e9b98586df421e54dfded08dc8cc38bb2c18209099ea90179fb065a17d64c04"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#rounded-dg-elbow--revision-232"
+    },
+    {
+      "revision": 233,
+      "at": "2026-11-28T19:28:34.125Z",
+      "scope": "Round the lower-left corner of the D glyph and restore the original outer frame.",
+      "changedFiles": 1,
+      "changes": [
+        {
+          "path": "src/components/PortfolioMark.tsx",
+          "before": "3e9b98586df421e54dfded08dc8cc38bb2c18209099ea90179fb065a17d64c04",
+          "after": "b27bacdaaf83d6ebc828f836855d6b8820194bdf28f5a52762032feba87d5aae"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#rounded-d-letterform--revision-233"
+    },
+    {
+      "revision": 234,
+      "at": "2026-11-28T19:58:14.662Z",
+      "scope": "Launch the initial visible hero cursors directly from the DG lettering with a staggered start.",
+      "changedFiles": 4,
+      "changes": [
+        {
+          "path": "src/app/page.tsx",
+          "before": "668e1e807013574792633193fffea854c85078e6b5ef343eae0cb64a7b881782",
+          "after": "60284b7a20b421ec06d7f45c711f40dee43c2cb10539837973ddd6d66da2880e"
+        },
+        {
+          "path": "src/components/DraftingMarks.module.css",
+          "before": "7ec9f8204efce65f1649042966e35d15c204950818773beec8e8fab99320c397",
+          "after": "b7ce0db6a3f78b7249900fe0800cb01f8f985df5fce37a1f563da3fff1c366d5"
+        },
+        {
+          "path": "src/components/PageMotion.tsx",
+          "before": "bee055ad07892579f265a11cc599a9ecea167a31a1425dad33eeb4d121025854",
+          "after": "8a5a8cfe211bf01007c255283eea300327fd059e417070d1144b02970eff2e78"
+        },
+        {
+          "path": "src/components/PortfolioMark.tsx",
+          "before": "b27bacdaaf83d6ebc828f836855d6b8820194bdf28f5a52762032feba87d5aae",
+          "after": "8b6ea098a74de3e563d6e86538e3c7ce89068ee3aff66c6721ba2762b3ef0eb6"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#opening-cursors-from-dg--revision-234"
+    },
+    {
+      "revision": 235,
+      "at": "2026-11-28T20:02:07.004Z",
+      "scope": "Animate the square and rounded header strokes out from the DG letterforms.",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/app/globals.css",
+          "before": "4d6c036bdf9f1ebe57ab705ff4d8d407cf3b1b6a453bceb1313bf7f939198789",
+          "after": "00907961d2ac34d41ca81431a9ce256e9adfab3f7ceb7a570e7645ab8ebc2e20"
+        },
+        {
+          "path": "src/components/PortfolioMark.tsx",
+          "before": "8b6ea098a74de3e563d6e86538e3c7ce89068ee3aff66c6721ba2762b3ef0eb6",
+          "after": "b44bba1690e0da782bf65191d805aa3daf0a215271645f0326aa7c544894a6b0"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#dg-corner-entrance--revision-235"
+    },
+    {
+      "revision": 236,
+      "at": "2026-11-28T20:06:55.752Z",
+      "scope": "Adopt the owner-selected Open Plan DG monogram and launch the header frame from its two accented strokes.",
+      "changedFiles": 5,
+      "changes": [
+        {
+          "path": "src/app/globals.css",
+          "before": "00907961d2ac34d41ca81431a9ce256e9adfab3f7ceb7a570e7645ab8ebc2e20",
+          "after": "a729970c1c9f7f826e5111e82ce6e82ea96391240e49981ef073e243f379d43b"
+        },
+        {
+          "path": "src/app/icon.png/route.tsx",
+          "before": "487de9a1fb642dcd7d809422428209f9c31a9f6ba59531c6a35d3030caa3eb44",
+          "after": "4741bb00ee3033273e8db424498429233c3ff34e215b5eece6e5a188e0ac479b"
+        },
+        {
+          "path": "src/app/opengraph-image.png/route.tsx",
+          "before": "6674b4e7d2d1887ddf5e45324bc70631f336d85180fc1cbeca8a8a6263e11314",
+          "after": "ce5a4d7f4162ebfd856cf5d04d7ca40b74259bb45b294acd40d193f0b4ff9121"
+        },
+        {
+          "path": "src/components/Header.tsx",
+          "before": "a565a082b78e3bd1a223399e75ee4692bff8798e7c45132939da27f79583e021",
+          "after": "3dc08dbdc544e10f04bf8a64219385f3d0abc51c946618490b310b535c87f2bf"
+        },
+        {
+          "path": "src/components/PortfolioMark.tsx",
+          "before": "b44bba1690e0da782bf65191d805aa3daf0a215271645f0326aa7c544894a6b0",
+          "after": "ca568e8bc1bb48b0c9ad2fd290da9ee7d6cf4a541d37e1dcf0d4f7cb3ad45aac"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#open-plan-dg-mark--revision-236"
+    },
+    {
+      "revision": 237,
+      "at": "2026-11-28T20:16:15.311Z",
+      "scope": "Remove the detached DG frame and draw each integrated accent from its junction with the letter.",
+      "changedFiles": 3,
+      "changes": [
+        {
+          "path": "src/app/globals.css",
+          "before": "a729970c1c9f7f826e5111e82ce6e82ea96391240e49981ef073e243f379d43b",
+          "after": "3d7097479a70443323fb35be86977a9285296f4d0f74ea1375f72f093da26af5"
+        },
+        {
+          "path": "src/components/Header.tsx",
+          "before": "3dc08dbdc544e10f04bf8a64219385f3d0abc51c946618490b310b535c87f2bf",
+          "after": "a565a082b78e3bd1a223399e75ee4692bff8798e7c45132939da27f79583e021"
+        },
+        {
+          "path": "src/components/PortfolioMark.tsx",
+          "before": "ca568e8bc1bb48b0c9ad2fd290da9ee7d6cf4a541d37e1dcf0d4f7cb3ad45aac",
+          "after": "fdcda942a9ff1d412835556356781d5b808faa34b9dae0bdc52f59107e8e890f"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#dg-accents-on-the-letter-strokes--revision-237"
+    },
+    {
+      "revision": 238,
+      "at": "2026-11-28T20:16:15.312Z",
+      "scope": "Use a transparent PNG favicon with blue and teal monogram strokes.",
+      "changedFiles": 1,
+      "changes": [
+        {
+          "path": "src/app/icon.png/route.tsx",
+          "before": "4741bb00ee3033273e8db424498429233c3ff34e215b5eece6e5a188e0ac479b",
+          "after": "6fff644657d3e58c5544b8fb66bb489aecb762174c174f3938f2050cbc03095a"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#transparent-dg-favicon--revision-238"
+    },
+    {
+      "revision": 239,
+      "at": "2026-11-28T20:22:20.576Z",
+      "scope": "Redesign the sharing image around the approved profile, Open Plan DG mark and existing editorial portrait.",
+      "changedFiles": 4,
+      "changes": [
+        {
+          "path": "assets/identity/og-portrait.png",
+          "before": null,
+          "after": "e4c2c6d2901a65fd5b80aba51c14c979853e8319556880db6278d773e303b09e"
+        },
+        {
+          "path": "src/app/layout.tsx",
+          "before": "537c436f4273bc030b3751c4ac17c908ea0b423db11e6bd4764ddad570c3c9d9",
+          "after": "35d0637fc6f3e958a97584f82e57de38cbd135d354c2f4e35d5e0fbf29d55880"
+        },
+        {
+          "path": "src/app/opengraph-image.png/route.tsx",
+          "before": "ce5a4d7f4162ebfd856cf5d04d7ca40b74259bb45b294acd40d193f0b4ff9121",
+          "after": "1f46e9250f15b8fff321f0eb9d38eb45f34709dd4c1581760a60f8d23f84fe6d"
+        },
+        {
+          "path": "src/content/profile.ts",
+          "before": "607f8e29998d0718452cff4b39a28a65499ccb038fbfaa182bb19fcbeb287994",
+          "after": "ac442a197ca7535f01a4984c34d1ac745304b106adaab48959324c4306e51f83"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#portrait-sharing-card--revision-239"
+    },
+    {
+      "revision": 240,
+      "at": "2026-11-28T20:34:43.053Z",
+      "scope": "Assemble the DG from two diagonally separated accents, then launch every drafting arrow from the completed mark.",
+      "changedFiles": 5,
+      "changes": [
+        {
+          "path": "src/app/globals.css",
+          "before": "3d7097479a70443323fb35be86977a9285296f4d0f74ea1375f72f093da26af5",
+          "after": "da6a9c14d65e49b181456563f6881f791ad05d1efa72b321098d105779c11ea0"
+        },
+        {
+          "path": "src/components/DraftingMarks.module.css",
+          "before": "b7ce0db6a3f78b7249900fe0800cb01f8f985df5fce37a1f563da3fff1c366d5",
+          "after": "4216f3da33cf5af2757f6a011079cab5ba41787d44a0729796406b778f486fdc"
+        },
+        {
+          "path": "src/components/DraftingMarks.tsx",
+          "before": "aa64b188d3afb5c77f12e00339961152ed636641d07fc67f32f9894f56e3cc2d",
+          "after": "4d4961cef690690be9b810086bf807a8e3c74320394e6e5df5b8f84e9c85b3fc"
+        },
+        {
+          "path": "src/components/PageMotion.tsx",
+          "before": "8a5a8cfe211bf01007c255283eea300327fd059e417070d1144b02970eff2e78",
+          "after": "d48541ad29c761cdee93dd11abb82a9f6381dd0b5066f9b91b8a84777d815ebb"
+        },
+        {
+          "path": "src/components/PortfolioMark.tsx",
+          "before": "fdcda942a9ff1d412835556356781d5b808faa34b9dae0bdc52f59107e8e890f",
+          "after": "ac020d31db81557a2e3be3759af83b9c16d21f2b84cf5cff865f75f317ee3094"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#dg-assembly-and-drafting-launches--revision-240"
+    },
+    {
+      "revision": 241,
+      "at": "2026-11-28T20:38:08.499Z",
+      "scope": "Apply the selected dotted backing and tilted corner frame to the Open Graph portrait.",
+      "changedFiles": 1,
+      "changes": [
+        {
+          "path": "src/app/opengraph-image.png/route.tsx",
+          "before": "1f46e9250f15b8fff321f0eb9d38eb45f34709dd4c1581760a60f8d23f84fe6d",
+          "after": "7b0b3eb1b6c7e668c0114ce62d39a047cffeac6e58c6c614520a2f1976e3b3d5"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#dotted-sharing-card-portrait-frame--revision-241"
     }
   ],
   "sectionFreezes": {

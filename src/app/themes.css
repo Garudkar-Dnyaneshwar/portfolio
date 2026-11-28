@@ -364,11 +364,93 @@ html[data-palette='electric-lime'][data-theme='light'] {
   --work-light: rgb(109 147 20 / .12);
 }
 
+html[data-palette='neon'] {
+  --background: #041031;
+  --surface: #0a1940;
+  --surface-raised: #132952;
+  --text: #ecfaff;
+  --muted: #b0c8e3;
+  --accent: #35e7ff;
+  --accent-hover: #a8faff;
+  --accent-soft: rgb(53 231 255 / .13);
+  --copper-ink: #95b0ff;
+  --line: #4e719a;
+  --soft-line: #294471;
+  --chapter-workshop: #091f46;
+  --chapter-pine: #0a2044;
+  --chapter-graphite: #0a1835;
+  --workshop-glow: rgb(0 152 255 / .24);
+  --work-light: rgb(53 231 255 / .13);
+  --resume-ink: #142b49;
+  --resume-muted: #435f7c;
+  --resume-accent: #006383;
+  --resume-paper: #f6fcff;
+}
+
+html[data-palette='neon'][data-theme='light'] {
+  --background: #f0faff;
+  --surface: #e4f4fe;
+  --surface-raised: #d5eafb;
+  --text: #142b49;
+  --muted: #435f7c;
+  --accent: #006383;
+  --accent-hover: #004b66;
+  --accent-soft: rgb(0 99 131 / .09);
+  --copper-ink: #264dbc;
+  --line: #6b87a5;
+  --soft-line: #b8d2e5;
+  --chapter-workshop: #e0f2fd;
+  --chapter-pine: #e4f6ff;
+  --chapter-graphite: #e6effb;
+  --workshop-glow: rgb(0 140 220 / .20);
+  --work-light: rgb(0 99 131 / .08);
+}
+
+html[data-palette='glitch'] {
+  --background: #0b0b0e;
+  --surface: #15151a;
+  --surface-raised: #222228;
+  --text: #fafafa;
+  --muted: #b9bac4;
+  --accent: #00ffff;
+  --accent-hover: #9bffff;
+  --accent-soft: rgb(0 255 255 / .11);
+  --copper-ink: #ff6969;
+  --line: #70717e;
+  --soft-line: #373843;
+  --chapter-workshop: #16171e;
+  --chapter-pine: #151b20;
+  --chapter-graphite: #151519;
+  --workshop-glow: rgb(0 255 255 / .16);
+  --work-light: rgb(255 0 0 / .12);
+  --resume-ink: #24242d;
+  --resume-muted: #535766;
+  --resume-accent: #00636a;
+  --resume-paper: #fbfbfd;
+}
+
+html[data-palette='glitch'][data-theme='light'] {
+  --background: #f8f8fa;
+  --surface: #efeff3;
+  --surface-raised: #e5e7ee;
+  --text: #24242d;
+  --muted: #535766;
+  --accent: #00636a;
+  --accent-hover: #004e54;
+  --accent-soft: rgb(0 99 106 / .09);
+  --copper-ink: #a81928;
+  --line: #777987;
+  --soft-line: #c5c9d1;
+  --chapter-workshop: #e9eff1;
+  --chapter-pine: #e7f1f2;
+  --chapter-graphite: #eeeef2;
+  --workshop-glow: rgb(0 141 148 / .16);
+  --work-light: rgb(190 0 30 / .08);
+}
+
 .header-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
 @media (min-width: 541px) and (max-width: 900px) {
   .header-inner { gap: 12px; padding-inline: 8px; }
-  .wordmark { gap: 12px; }
-  .wordmark::after { width: 24px; }
 }
 @media (max-width: 540px) {
   .header-inner { position: relative; }

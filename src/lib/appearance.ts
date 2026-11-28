@@ -10,39 +10,25 @@ export const palettes = [
   { id: 'butter', label: 'Butter' },
   { id: 'glacier', label: 'Glacier' },
   { id: 'electric-lime', label: 'Electric Lime' },
+  { id: 'neon', label: 'Neon' },
+  { id: 'glitch', label: 'Glitch' },
 ] as const;
 
 export type Palette = typeof palettes[number]['id'];
-export type PalettePreference = Palette | 'auto';
 
 export const defaultPalette = 'normal';
-const rotatingPalettes = palettes.filter(({ id }) => id !== 'normal').map(({ id }) => id);
-const firstVisitPalette = rotatingPalettes[0];
-export const palettePreferenceKey = 'portfolio-palette';
-export const lastPaletteKey = 'portfolio-last-palette';
+export const tabPaletteKey = 'portfolio-tab-palette';
 
 export function isPalette(value: string | null | undefined): value is Palette {
   return palettes.some(({ id }) => id === value);
 }
 
-export function readPalettePreference(value: string | null): PalettePreference {
-  return value === 'auto' || isPalette(value) ? value : defaultPalette;
-}
-
-export function readVisitPalette(value: string | undefined): Palette {
-  return isPalette(value) && value !== 'normal' ? value : firstVisitPalette;
-}
-
-// Run with the initial document. Only an established tab visit advances the
-// rotation, so an unavailable session store cannot cycle the palette on reload.
+// Only a browser reload advances the palette. Other navigations reuse the tab's color.
 export const appearanceInit = `(() => {
   const root = document.documentElement;
   const palettes = ${JSON.stringify(palettes.map(({ id }) => id))};
-  const rotatingPalettes = ${JSON.stringify(rotatingPalettes)};
   const defaultPalette = ${JSON.stringify(defaultPalette)};
-  const visitKey = 'portfolio-visit-palette';
-  const lastKey = ${JSON.stringify(lastPaletteKey)};
-  const preferenceKey = ${JSON.stringify(palettePreferenceKey)};
+  const tabPaletteKey = ${JSON.stringify(tabPaletteKey)};
   const read = (storage, key) => {
     try { return window[storage].getItem(key); } catch { return null; }
   };
@@ -50,26 +36,11 @@ export const appearanceInit = `(() => {
   root.dataset.theme = mode === 'light' || mode === 'dark'
     ? mode : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
 
-  const pinned = read('localStorage', preferenceKey);
-  const preference = pinned === 'auto' || palettes.includes(pinned) ? pinned : defaultPalette;
-  let visit = read('sessionStorage', visitKey);
-  if (!rotatingPalettes.includes(visit)) {
-    const previous = read('localStorage', lastKey);
-    if (rotatingPalettes.includes(previous)) {
-      const candidates = rotatingPalettes.filter(palette => palette !== previous);
-      visit = candidates[Math.floor(Math.random() * candidates.length)];
-    } else {
-      visit = rotatingPalettes[0];
-    }
-    try {
-      sessionStorage.setItem(visitKey, visit);
-    } catch {
-      visit = rotatingPalettes[0];
-    }
-    if (preference === 'auto' && read('sessionStorage', visitKey) === visit) {
-      try { localStorage.setItem(lastKey, visit); } catch {}
-    }
+  const saved = read('sessionStorage', tabPaletteKey);
+  let palette = palettes.includes(saved) ? saved : defaultPalette;
+  if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+    palette = palettes[(palettes.indexOf(palette) + 1) % palettes.length];
   }
-  root.dataset.visitPalette = visit;
-  root.dataset.palette = preference === 'auto' ? visit : preference;
+  root.dataset.palette = palette;
+  try { sessionStorage.setItem(tabPaletteKey, palette); } catch {}
 })();`;

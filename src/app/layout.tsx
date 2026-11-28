@@ -17,7 +17,7 @@ const sharingImage = {
   width: 1200,
   height: 630,
   type: 'image/png',
-  alt: `${profile.name}, ${profile.role}. ${profile.focus.join(' ')} ${profile.location}.`,
+  alt: `Portrait of ${profile.name}, ${profile.role}. ${profile.sharingHeadline}`,
 };
 
 export const metadata: Metadata = {

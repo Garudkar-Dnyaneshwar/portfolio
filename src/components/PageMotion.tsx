@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 function paceWheel(event: WheelEvent) {
   const root = document.documentElement;
@@ -33,6 +33,7 @@ function paceWheel(event: WheelEvent) {
 
 /** Progressive polish for the homepage, with native anchors and scroll timelines. */
 export function PageMotion() {
+  const paintedOpeningRef = useRef<Set<Element> | null>(null);
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
     const update = () => {
@@ -60,6 +61,18 @@ export function PageMotion() {
     const items = Array.from(document.querySelectorAll<HTMLElement>('[data-appear]'));
     const animations = new Map<HTMLElement, Animation>();
     const siteHeader = document.querySelector('.site-header');
+    const opening = document.querySelector('[data-angle-scene="opening"]');
+    // Keep the static paint decision across a development-mode effect restart.
+    const paintedOpening = paintedOpeningRef.current ??= new Set(
+      Array.from(opening?.querySelectorAll('[data-draft]') ?? []).filter(el => getComputedStyle(el).opacity === '1'),
+    );
+    const draftOrigin = siteHeader?.querySelector('.wordmark [data-draft-origin]');
+    const logoAnimations = draftOrigin?.getAnimations?.({ subtree: true }) ?? [];
+    const logoReadyAt = performance.now() + Math.max(0, ...logoAnimations.map(animation => {
+      const end = animation.effect?.getComputedTiming().endTime;
+      const elapsed = animation.currentTime ?? 0;
+      return typeof end === 'number' && typeof elapsed === 'number' ? end - elapsed : 0;
+    }));
     const draftSource = document.querySelector('[data-draft-source]');
     const draftCanvas = draftSource?.parentElement;
     const activeDrafts = new Map<HTMLElement, HTMLElement>();
@@ -97,7 +110,9 @@ export function PageMotion() {
       const angle = narrow.matches ? .8 : 1.6;
       const style = element.dataset.appear;
       const drafting = element.hasAttribute('data-draft');
-      const delay = drafting ? Math.max(entryDelay, viewportDelay) : entryDelay;
+      const delay = drafting
+        ? Math.max(entryDelay, viewportDelay) + Math.max(0, Math.ceil(logoReadyAt - performance.now()))
+        : entryDelay;
       const poses: Record<string, Keyframe> = {
         left: { translate: `${-side}px 0` },
         title: { clipPath: 'inset(0 0 100% 0)', translate: `0 ${rise}px` },
@@ -116,16 +131,16 @@ export function PageMotion() {
       const mask = (right: string) => fadeOnly ? {} : { clipPath: `inset(-.2em ${right} -.2em -.2em)` };
       const keyframes: Keyframe[] = drafting ? [
         { opacity: 0, ...mask('100%') },
-        { opacity: 0, ...mask('100%'), offset: .28 },
-        { opacity: 1, ...mask('78%'), offset: .41 },
-        { opacity: 1, ...mask('-.25em'), offset: .8 },
+        { opacity: 0, ...mask('100%'), offset: .18 },
+        { opacity: 1, ...mask('78%'), offset: .28 },
+        { opacity: 1, ...mask('-.25em'), offset: .57 },
         { opacity: 1, ...mask('-.25em') },
       ] : fadeOnly ? [{ opacity: startOpacity }, { opacity: 1 }]
         : [{ opacity: startOpacity, ...pose }, finishPose];
       element.dataset.entry = 'entering';
-      const duration = drafting ? 1000 : style === 'copy' || fadeOnly ? 580 : 850;
+      const duration = drafting ? 1700 : style === 'copy' || fadeOnly ? 580 : 850;
       const easing = drafting ? 'linear' : style === 'heading' ? 'cubic-bezier(.35,.1,.35,1)' : 'cubic-bezier(.22,1,.36,1)';
-      if (drafting && draftCanvas && draftSource?.firstElementChild instanceof HTMLElement) {
+      if (drafting && draftOrigin && draftCanvas && draftSource?.firstElementChild instanceof HTMLElement) {
         const mark = draftSource.firstElementChild.cloneNode(true) as HTMLElement;
         mark.setAttribute('aria-hidden', 'true');
         mark.style.setProperty('--draft-delay', `${delay}ms`);
@@ -144,7 +159,7 @@ export function PageMotion() {
         .filter(entry => entry.isIntersecting)
         .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
         .forEach(({ target }) => {
-          const delay = target.hasAttribute('data-draft') ? Math.min(draftIndex++, 5) * 60 : 0;
+          const delay = target.hasAttribute('data-draft') ? Math.min(draftIndex++, 8) * 85 : 0;
           enter(target as HTMLElement, delay);
         });
     };
@@ -169,7 +184,9 @@ export function PageMotion() {
     };
     items.forEach(el => {
       // Already-passed content stays visible on deep links and history returns.
-      el.dataset.entry = reduceEntrances() || (nativeScroll && el.dataset.appear === 'flow') || el.getBoundingClientRect().bottom <= 0 ? 'shown' : 'waiting';
+      const bounds = el.getBoundingClientRect();
+      const alreadyPainted = paintedOpening.has(el) && bounds.top < window.innerHeight;
+      el.dataset.entry = reduceEntrances() || (nativeScroll && el.dataset.appear === 'flow') || bounds.bottom <= 0 || alreadyPainted ? 'shown' : 'waiting';
       if (el.dataset.entry === 'waiting') entrances.observe(el);
     });
     // Enables the progressively enhanced CSS view timeline after hydration.
@@ -260,20 +277,28 @@ export function PageMotion() {
       const scopeStep = scopeSteps[scopeIndex];
       const canvasBounds = activeDrafts.size ? draftCanvas?.getBoundingClientRect() : undefined;
       const draftBounds = canvasBounds ? Array.from(activeDrafts, ([element, mark]) => ({ element, mark, bounds: element.getBoundingClientRect() })) : [];
+      const originBounds = draftBounds.length ? draftOrigin?.getBoundingClientRect() : undefined;
       if (canvasBounds) {
         const viewportWidth = document.documentElement.clientWidth;
         const viewportHeight = window.innerHeight;
         draftBounds.forEach(({ element, mark, bounds }) => {
-          if (bounds.bottom <= headerBottom || bounds.top >= viewportHeight || bounds.right <= 0 || bounds.left >= viewportWidth) {
+          if (bounds.bottom <= headerBottom || bounds.top >= viewportHeight || bounds.right <= 0 || bounds.left >= viewportWidth
+            || element.closest('.experience-list > [data-covered="true"]')) {
             showImmediately(element);
             return;
           }
           const left = Math.max(0, bounds.left - 6);
           const top = Math.max(headerBottom, bounds.top - 6);
+          if (originBounds) {
+            // Start the pointer tip on the lower-left stroke of the G.
+            mark.style.setProperty('--draft-from-x', `${originBounds.left + originBounds.width * .61 - left - 6}px`);
+            mark.style.setProperty('--draft-from-y', `${originBounds.top + originBounds.height * .82 - top - 6}px`);
+          }
           mark.style.left = `${left - canvasBounds.left}px`;
           mark.style.top = `${top - canvasBounds.top}px`;
           mark.style.width = `${Math.min(viewportWidth, bounds.right + 22) - left}px`;
           mark.style.height = `${Math.min(viewportHeight, bounds.bottom + 24) - top}px`;
+          mark.style.visibility = 'visible';
         });
       }
       paths.forEach(({ element, steps }, pathIndex) => {

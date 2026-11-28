@@ -66,14 +66,11 @@ export function ExperienceTimeline({ children }: { children: ReactNode }) {
       });
       let next = -1;
       let nearest = Infinity;
-      bounds.forEach((rect, index) => {
-        const copy = copies[index];
+      copies.forEach((copy, index) => {
         if (copy.bottom > headerBottom + 24 && copy.top < window.innerHeight * .88) {
           const distance = Math.abs(copy.top + copy.height / 2 - readingLine);
           if (distance < nearest) { nearest = distance; next = index; }
         }
-        if (rect.top < window.innerHeight * .88) rows[index].dataset.entered = 'true';
-        else if (!rows[index].dataset.entered) rows[index].dataset.entered = 'false';
       });
       if (stacking) {
         next = front >= 0 ? front : (listBounds.top < window.innerHeight * .88 ? 0 : -1);
@@ -85,7 +82,6 @@ export function ExperienceTimeline({ children }: { children: ReactNode }) {
         row.dataset.joining = String(stacking && front >= 0 && index === front + 1
           && naturalPositions[index] - stackTop < (12 + front * 2.4) / 2 + 6.5);
       });
-      element.dataset.enhanced = 'true';
       if (next >= 0) {
         const year = rows[next].querySelector<HTMLElement>('.role-year');
         if (year) {
@@ -136,11 +132,10 @@ export function ExperienceTimeline({ children }: { children: ReactNode }) {
       inputEvents.forEach(event => window.removeEventListener(event, interact));
       reducedMotion.removeEventListener('change', layout);
       rows.forEach(row => {
-        delete row.dataset.active; delete row.dataset.entered; delete row.dataset.covered; delete row.dataset.joining; delete row.dataset.dotMotion;
+        delete row.dataset.active; delete row.dataset.covered; delete row.dataset.joining; delete row.dataset.dotMotion;
         ['--career-anchor-offset', '--stack-dot-scale', '--stack-dot-peak', '--stack-dot-from', '--first-dot-inset'].forEach(property => row.style.removeProperty(property));
       });
       chapterLinks.forEach(link => link.removeAttribute('aria-current'));
-      delete element.dataset.enhanced;
       delete element.dataset.stacking;
       element.style.removeProperty('--career-stack-top');
       element.style.removeProperty('--career-progress');

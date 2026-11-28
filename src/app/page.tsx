@@ -17,12 +17,14 @@ import { profile } from '@/content/profile';
 function CareerRole({ job, index }: { job: typeof profile.experience[number]; index: number }) {
   return (
     <li id={`role-${job.year}`} className={index === 0 ? 'current-role' : undefined}>
-      {index === 0 && <p className="career-step">Current role</p>}
-      <span className="role-year" aria-hidden="true">{job.year}</span>
-      <div className="career-chapter" data-career-copy data-appear="copy" data-draft>
-        <h3>{job.title}</h3>
-        <p className="role-dates">{job.from} - {job.to}</p>
-        {job.story && <p className="role-story">{job.story}</p>}
+      {index === 0 && <p className="career-step" data-appear="copy" data-draft>Current role</p>}
+      <span className="role-year" aria-hidden="true">
+        <span className="role-year-label" data-appear="copy" data-draft>{job.year}</span>
+      </span>
+      <div className="career-chapter" data-career-copy data-appear-group>
+        <h3 data-appear="heading" data-draft>{job.title}</h3>
+        <p className="role-dates" data-appear="copy" data-draft>{job.from} - {job.to}</p>
+        {job.story && <p className="role-story" data-appear="copy" data-draft>{job.story}</p>}
       </div>
     </li>
   );
@@ -43,10 +45,10 @@ export default function Home() {
           </div>
           <div className="hero-copy" data-appear-group>
             <p className="hero-statement" data-appear="title" data-draft>
-              <span>Engineering,</span>
-              <span className="hero-statement-middle">from every</span>
-              <span className="hero-statement-angle">
-                angle<span className="sr-only">.</span>
+              <span>Engineering</span>{' '}
+              <span className="hero-statement-middle">is how I see</span>{' '}
+              <span className="hero-statement-world">
+                the world.
                 <svg className={styles.heroAngleMark} viewBox="0 0 112 120" aria-hidden="true" focusable="false">
                   <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M12 108H99" strokeWidth="2.5" opacity=".48" />
@@ -57,7 +59,7 @@ export default function Home() {
                 </svg>
               </span>
             </p>
-            <p className="hero-description" data-appear="copy" data-appear-delay="180" data-draft>I clarify what needs to change, weigh the technical trade-offs, and stay hands-on through delivery.</p>
+            <p className="hero-description" data-appear="copy" data-appear-delay="180" data-draft>I build software and help teams decide what’s worth building and how to deliver it.</p>
             <div className="hero-actions" data-appear-group>
               {/* Lucide arrow-down-right / file-text; notices: public/lucide-license.txt. */}
               <a className="hero-action hero-action-experience" href="#workshop" data-appear="fade" data-draft>
@@ -66,9 +68,9 @@ export default function Home() {
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m7 7 10 10" /><path d="M17 7v10H7" /></svg>
                 </span>
               </a>
-              <a className="hero-action hero-action-resume" href={portfolioPath('/resume')} aria-label="View resume" data-appear="fade" data-draft>
+              <a className="hero-action hero-action-resume" href={portfolioPath('/resume')} data-appear="fade" data-draft>
                 <svg className="hero-action-document" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" /><polyline points="14 2 14 8 20 8" /><path d="M16 13H8M16 17H8M10 9H8" /></svg>
-                <span>Resume</span>
+                <span>View résumé</span>
               </a>
             </div>
             <p className="hero-location" data-appear="rise" data-appear-delay="360">{profile.employer}<span aria-hidden="true"> / </span><span>{profile.location}</span></p>
@@ -114,24 +116,24 @@ export default function Home() {
 
         <section id="experience" className="experience section-space page-width" aria-labelledby="experience-title" data-reveal>
           <div className="section-intro career-intro" data-appear-group>
-            <p className="chapter-label folio-note" data-appear="fade">Experience</p>
+            <p className="chapter-label folio-note" data-appear="fade" data-draft>Experience</p>
             <h2 id="experience-title" data-appear="heading" data-draft>The scope grew.<br /><span className="accent-phrase">The engineer stayed.</span></h2>
             <p data-appear="copy" data-draft>Six roles, from Software Engineer in 2018 to Engineering Manager today.</p>
           </div>
           <div className="experience-layout">
             <div className="employer" data-appear-group>
-              <p className="employer-note" data-appear="fade">2018 to present</p>
-              <h3 data-appear="heading">{profile.employer}</h3>
-              <p data-appear="copy">Full-time</p>
-              <p data-appear="copy">{profile.location}</p>
+              <p className="employer-note" data-appear="fade" data-draft>2018 to present</p>
+              <h3 data-appear="heading" data-draft>{profile.employer}</h3>
+              <p data-appear="copy" data-draft>Full-time</p>
+              <p data-appear="copy" data-draft>{profile.location}</p>
               <div className="management-remit" data-appear-group>
-                <h4 data-appear="heading">Current responsibility</h4>
-                <ul data-appear="copy">{profile.managementScope.map(item => <li key={item}>{item}</li>)}</ul>
+                <h4 data-appear="heading" data-draft>Current responsibility</h4>
+                <ul data-appear-group>{profile.managementScope.map(item => <li key={item} data-appear="copy" data-draft>{item}</li>)}</ul>
               </div>
-              <nav className="career-index" aria-label="Jump to a career chapter" data-appear="fade">
-                {profile.experience.map(job => <a key={job.year} href={`#role-${job.year}`} data-role-link={job.year} aria-label={`${job.year}: ${job.title}`}>{job.year}</a>)}
+              <nav className="career-index" aria-label="Jump to a career chapter" data-appear-group>
+                {profile.experience.map(job => <a key={job.year} href={`#role-${job.year}`} data-role-link={job.year} aria-label={`${job.year}: ${job.title}`} data-appear="fade" data-draft>{job.year}</a>)}
               </nav>
-              <a className="text-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer" data-appear="fade">Career details on LinkedIn<span className="sr-only"> (opens in a new tab)</span></a>
+              <a className="text-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer" data-appear="fade" data-draft>Career details on LinkedIn<span className="sr-only"> (opens in a new tab)</span></a>
             </div>
             <div className="career-details">
               <ExperienceTimeline>{profile.experience.map((job, i) => <CareerRole key={job.title} job={job} index={i} />)}</ExperienceTimeline>
