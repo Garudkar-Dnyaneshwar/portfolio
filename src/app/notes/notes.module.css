@@ -1,13 +1,5 @@
-@font-face {
-  font-family: 'Patrick Hand';
-  src: url('/fonts/patrick-hand-latin.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
 .desk {
-  --notebook-hand: 'Patrick Hand', 'Segoe Print', 'Bradley Hand', var(--font-body);
+  --notebook-hand: var(--font-patrick-hand), 'Segoe Print', 'Bradley Hand', var(--font-body);
   --paper: #eadfc7;
   --paper-light: #f2e7d1;
   --paper-edge: #b9a98e;

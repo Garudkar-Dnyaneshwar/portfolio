@@ -1,3 +1,4 @@
+import { portfolioPath } from '@/lib/portfolio-path';
 const titleLead = 'How I doubled an image’s resolution';
 const titleFinish = 'without moving the animation';
 
@@ -16,7 +17,7 @@ function makeEntry(
   finish: string,
   summary: string,
 ): NotebookEntry {
-  return { href: `/notes/${slug}`, title: `${lead} ${finish}`, titleLead: lead, titleFinish: finish, summary };
+  return { href: portfolioPath(`/notes/${slug}`), title: `${lead} ${finish}`, titleLead: lead, titleFinish: finish, summary };
 }
 
 export const careerChangeNote = makeEntry(
@@ -90,8 +91,8 @@ export const autosaveNote = makeEntry(
 );
 
 const footerComparison = {
-  previous: '/images/notes/footer-road-previous.webp',
-  current: '/images/notes/footer-road-current.webp',
+  previous: portfolioPath('/images/notes/footer-road-previous.webp'),
+  current: portfolioPath('/images/notes/footer-road-current.webp'),
   width: 1160,
   height: 580,
 } as const;

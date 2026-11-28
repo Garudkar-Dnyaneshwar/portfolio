@@ -1,5 +1,6 @@
 'use client';
 
+import { portfolioPath } from '@/lib/portfolio-path';
 import { type CSSProperties, useEffect, useId, useRef } from 'react';
 import styles from './ProductionAIWork.module.css';
 
@@ -46,7 +47,7 @@ export function ProductionAIWork({ summary }: { summary: string }) {
         <div className={styles.art} aria-hidden="true" data-information-art>
           <svg viewBox="0 0 1536 1024" focusable="false">
             <defs>
-              <image id={imageId} href="/images/information-sculpture-v1.webp" width="1536" height="1024" />
+              <image id={imageId} href={portfolioPath('/images/information-sculpture-v1.webp')} width="1536" height="1024" />
               {informationPieces.map(({ name, edge }) => <clipPath key={name} id={`${imageId}-${name}`}><path d={edge} /></clipPath>)}
             </defs>
             <g className={styles.pieces}>

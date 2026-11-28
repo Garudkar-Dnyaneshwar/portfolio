@@ -1,3 +1,4 @@
+import { portfolioPath } from '@/lib/portfolio-path';
 import type { Metadata } from 'next';
 import { careerChangeNote as note } from '@/content/engineering-notes';
 import { NotebookArticle } from '../NotebookArticle';
@@ -27,7 +28,7 @@ export default function CareerChangeNote() {
       <section aria-labelledby="explain-it">
         <h2 id="explain-it">Get comfortable explaining what you built</h2>
         <p>AI helps me get to a first version faster. I still want to know where the code makes a decision, how the data changes, and what happens when something goes wrong. If you can explain those three things with a project you’ve built, you have something concrete to talk through in an interview.</p>
-        <a className={styles.returnLink} href="/#workshop">Explore the career workshop <span aria-hidden="true">↗</span></a>
+        <a className={styles.returnLink} href={portfolioPath('/#workshop')}>Explore the career workshop <span aria-hidden="true">↗</span></a>
       </section>
     </NotebookArticle>
   );

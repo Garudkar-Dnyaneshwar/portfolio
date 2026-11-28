@@ -1,3 +1,4 @@
+import { portfolioPath } from '@/lib/portfolio-path';
 import type { CSSProperties } from 'react';
 import { profile } from '@/content/profile';
 import styles from './PortfolioFooter.module.css';
@@ -22,7 +23,7 @@ export function PortfolioFooter() {
         <nav className={styles.nav} aria-label="Footer navigation" data-appear="fade">
           <ul role="list">
             {navigation.map(({ label, href }) => (
-              <li key={href}><a href={href}>{label}</a></li>
+              <li key={href}><a href={portfolioPath(href)}>{label}</a></li>
             ))}
           </ul>
         </nav>
@@ -75,7 +76,7 @@ export function PortfolioFooter() {
           <div className={styles.landscape}>
             <img
               alt=""
-              src="/images/footer-sahyadri.webp"
+              src={portfolioPath('/images/footer-sahyadri.webp')}
               width={4080}
               height={1360}
               loading="lazy"

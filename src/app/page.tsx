@@ -1,3 +1,4 @@
+import { portfolioPath } from '@/lib/portfolio-path';
 import styles from './page.module.css';
 import { ContactSection } from '@/components/ContactSection';
 import { PortfolioFooter } from '@/components/PortfolioFooter';
@@ -65,7 +66,7 @@ export default function Home() {
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m7 7 10 10" /><path d="M17 7v10H7" /></svg>
                 </span>
               </a>
-              <a className="hero-action hero-action-resume" href="/resume" aria-label="View resume">
+              <a className="hero-action hero-action-resume" href={portfolioPath('/resume')} aria-label="View resume">
                 <svg className="hero-action-document" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" /><polyline points="14 2 14 8 20 8" /><path d="M16 13H8M16 17H8M10 9H8" /></svg>
                 <span>Resume</span>
               </a>
@@ -93,7 +94,7 @@ export default function Home() {
             <p data-appear="copy">I talk to the people doing the work, trace where it gets stuck, and agree on what a useful change would look like. I write core logic I can trace and change, and use libraries where they fit.</p>
             <div className={styles.approachLinks} data-appear="fade">
               <a className="perspective-career" href="#capabilities">Skills &amp; tools <span aria-hidden="true">↗</span></a>
-              <a className="perspective-career" href="/notes">Notebook <span aria-hidden="true">↗</span></a>
+              <a className="perspective-career" href={portfolioPath('/notes')}>Notebook <span aria-hidden="true">↗</span></a>
             </div>
           </div>
           <EngineeringPerspective />
@@ -111,7 +112,7 @@ export default function Home() {
           <h2 id="selected-work-title" data-appear="heading">Engineering examples</h2>
           <ul className={styles.workList}>
             <li className={styles.featuredWork} data-appear="fade" data-appear-delay="90">
-              <a className={styles.workFeature} href="/work/internal-tools" aria-labelledby="featured-work-title" aria-describedby="featured-work-example" data-journey-request>
+              <a className={styles.workFeature} href={portfolioPath('/work/internal-tools')} aria-labelledby="featured-work-title" aria-describedby="featured-work-example" data-journey-request>
                 <div className={styles.workHeading}>
                   <h3 id="featured-work-title">One request, two teams</h3>
                   <span aria-hidden="true">↗</span>

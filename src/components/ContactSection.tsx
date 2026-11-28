@@ -1,3 +1,4 @@
+import { portfolioPath } from '@/lib/portfolio-path';
 import { profile } from '@/content/profile';
 import styles from './ContactSection.module.css';
 
@@ -22,7 +23,7 @@ export function ContactSection() {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3" /><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" /></svg>
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
-          <a className={styles.link} href="/resume" data-appear="fade">
+          <a className={styles.link} href={portfolioPath('/resume')} data-appear="fade">
             <span className={styles.copy}><span className={styles.title}>View resume</span><span className={styles.detail}>Career, selected work &amp; skills</span></span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
           </a>

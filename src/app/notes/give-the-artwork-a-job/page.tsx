@@ -1,3 +1,4 @@
+import { portfolioPath } from '@/lib/portfolio-path';
 import type { Metadata } from 'next';
 import { visualStoryNote as note } from '@/content/engineering-notes';
 import { NotebookArticle } from '../NotebookArticle';
@@ -27,7 +28,7 @@ export default function VisualStoryNote() {
           <li><mark className={styles.inkMark}>Show the drawing without explaining it.</mark> Ask what changed or where they looked next. If they miss the connection, change the drawing at that point and try again.</li>
           <li>Scroll through on a phone and a desktop. Check whether someone can see what matters before it moves away, and whether the written content still makes sense with motion reduced.</li>
         </ol>
-        <a className={styles.returnLink} href="/#footer">See the line lead into the ride <span aria-hidden="true">↗</span></a>
+        <a className={styles.returnLink} href={portfolioPath('/#footer')}>See the line lead into the ride <span aria-hidden="true">↗</span></a>
       </section>
     </NotebookArticle>
   );

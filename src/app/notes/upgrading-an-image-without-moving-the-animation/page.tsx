@@ -1,3 +1,4 @@
+import { portfolioPath } from '@/lib/portfolio-path';
 import type { Metadata } from 'next';
 import { footerImageNote as note } from '@/content/engineering-notes';
 import { NotebookArticle } from '../NotebookArticle';
@@ -44,7 +45,7 @@ export default function FooterImageNote() {
       <section aria-labelledby="verify-the-ride">
         <h2 id="verify-the-ride">Compare at the same scroll positions</h2>
         <p>I checked the image bounds, SVG paths, and rider position midway through the ride and at the end. They matched before and after at 1512px, 390px, and 320px. The same approach works for markers, annotations, and hotspots pinned to an image.</p>
-        <a className={styles.returnLink} href="/#footer">See the footer ride <span aria-hidden="true">↗</span></a>
+        <a className={styles.returnLink} href={portfolioPath('/#footer')}>See the footer ride <span aria-hidden="true">↗</span></a>
       </section>
     </NotebookArticle>
   );

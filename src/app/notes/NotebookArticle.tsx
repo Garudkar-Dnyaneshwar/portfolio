@@ -1,3 +1,4 @@
+import { portfolioPath } from '@/lib/portfolio-path';
 import type { ReactNode } from 'react';
 import type { NotebookEntry } from '@/content/engineering-notes';
 import { profile } from '@/content/profile';
@@ -14,7 +15,7 @@ export function NotebookArticle({
 }) {
   return (
     <main id="main" tabIndex={-1} className={`${styles.page} ${styles.readingPage}`}>
-      <a className={styles.returnLink} href="/notes"><span aria-hidden="true">←</span> Notebook contents</a>
+      <a className={styles.returnLink} href={portfolioPath('/notes')}><span aria-hidden="true">←</span> Notebook contents</a>
       <article className={styles.article} aria-labelledby="note-title">
         <header className={styles.articleHeader}>
           <h1 id="note-title">{note.titleLead} <span>{note.titleFinish}</span></h1>

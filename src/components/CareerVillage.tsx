@@ -1,5 +1,6 @@
 'use client';
 
+import { portfolioPath } from '@/lib/portfolio-path';
 import { useEffect, useRef, useState } from 'react';
 import type { VillageScene } from '@/lib/careerVillageScene';
 import styles from './CareerVillage.module.css';
@@ -91,7 +92,7 @@ export function CareerVillage() {
         <h2 id="career-village-title">Career village</h2>
       </header>
       <figure className={styles.view} aria-label="Four homes on a terraced Sahyadri hillside" data-live={live || undefined}>
-        <img className={styles.poster} src="/images/career-village.webp" width={1536} height={1024} loading="lazy" decoding="async" alt="" />
+        <img className={styles.poster} src={portfolioPath('/images/career-village.webp')} width={1536} height={1024} loading="lazy" decoding="async" alt="" />
         <div className={styles.canvas} ref={host} aria-hidden="true" />
         {live && openHome >= 0 && <figcaption className={styles.inside}>
           {chapters[openHome].title}

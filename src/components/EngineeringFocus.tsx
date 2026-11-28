@@ -1,3 +1,4 @@
+import { portfolioPath } from '@/lib/portfolio-path';
 import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import { profile } from '@/content/profile';
@@ -44,7 +45,7 @@ function TechnologyMark({ file, name = '' }: { file: string; name?: string }) {
       className={styles.logo}
       data-monochrome={monochromeMarks.has(file) || undefined}
       data-lighten={darkContrastMarks.has(file) || undefined}
-      src={`/images/technology/${file}`}
+      src={portfolioPath(`/images/technology/${file}`)}
       alt={name}
       title={name || undefined}
       width={file === 'recharts.svg' ? 60 : size}

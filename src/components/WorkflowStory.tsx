@@ -1,3 +1,4 @@
+import { portfolioPath } from '@/lib/portfolio-path';
 import { requirementSample } from '@/content/profile';
 import styles from './WorkflowStory.module.css';
 
@@ -31,7 +32,7 @@ export function WorkflowStory() {
         <p id="workflow-handoffs" className={styles.ownership} data-appear="copy">
           I like finding where work slows down. I build internal tools that automate repetitive steps and bring requests, deadlines, and progress into one place so teams can move faster.
         </p>
-        <a className={styles.caseLink} href="/work/internal-tools" data-appear="fade">
+        <a className={styles.caseLink} href={portfolioPath('/work/internal-tools')} data-appear="fade">
           <span>Explore the example</span><span aria-hidden="true">↗</span>
         </a>
       </header>

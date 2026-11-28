@@ -1,3 +1,4 @@
+import { portfolioPath } from '@/lib/portfolio-path';
 import type { Metadata } from 'next';
 import { Header } from '@/components/Header';
 import { profile } from '@/content/profile';
@@ -9,7 +10,7 @@ export default function Resume() {
     <>
       <div className="resume-navigation"><Header resume /></div>
       <main id="main" tabIndex={-1} className="resume page-width">
-        <div className="resume-controls"><a className="text-link" href="/">Back to portfolio</a><a className="button" href="/resume/dnyaneshwar-garudkar.pdf" download>Download PDF</a></div>
+        <div className="resume-controls"><a className="text-link" href={portfolioPath('/')}>Back to portfolio</a><a className="button" href={portfolioPath('/resume/dnyaneshwar-garudkar.pdf')} download>Download PDF</a></div>
         <article className="resume-document" aria-label="Professional resume">
           <header className="resume-heading">
             <h1>{profile.name}</h1>

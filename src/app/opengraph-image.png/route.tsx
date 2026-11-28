@@ -2,11 +2,10 @@ import { ImageResponse } from 'next/og';
 import { identityFont } from '@/lib/identity-font';
 import { profile } from '@/content/profile';
 
-export const alt = `${profile.name}, ${profile.role}. ${profile.focus.join(' ')} ${profile.location}.`;
-export const size = { width: 1200, height: 630 };
-export const contentType = 'image/png';
+export const dynamic = 'force-static';
+const size = { width: 1200, height: 630 };
 
-export default async function SharingImage() {
+export async function GET() {
   return new ImageResponse(
     <div style={{ display: 'flex', flexDirection: 'column', width: '100%', height: '100%', padding: '60px 68px', background: '#050506', color: '#f0f0f0', fontFamily: 'Inter', fontWeight: 600 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 24, fontSize: 30 }}>

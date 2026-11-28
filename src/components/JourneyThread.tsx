@@ -1,5 +1,6 @@
 'use client';
 
+import { portfolioPath } from '@/lib/portfolio-path';
 import { type CSSProperties, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { journeyDots } from '@/lib/journeyDots';
@@ -722,7 +723,7 @@ export function JourneyThread() {
           <g id={`${closingInk}-rider`}>
             <ellipse className={styles.headlight} cx="18" cy="-4" rx="11" ry="3.7" fill={`url(#${closingInk}-headlight)`} data-ride-headlight />
             {/* The origin is the midpoint between the tire contact patches. */}
-            <image href="/images/footer-motorbike.webp" x={-18.7} y={-12.5} width={36} height={16.2} className={styles.motorbikePhoto} />
+            <image href={portfolioPath('/images/footer-motorbike.webp')} x={-18.7} y={-12.5} width={36} height={16.2} className={styles.motorbikePhoto} />
             <circle className={styles.headlightCore} cx="13" cy="-4" r="1.7" data-journey-dot="people" />
           </g>
           <clipPath id={`${closingInk}-visible-road`}>

@@ -1,3 +1,4 @@
+import { portfolioPath } from '@/lib/portfolio-path';
 import type { Metadata } from 'next';
 import { Header } from '@/components/Header';
 import { profile, requirementSample } from '@/content/profile';
@@ -13,7 +14,7 @@ export default function InternalToolsCase() {
     <>
       <Header caseStudy />
       <main id="main" tabIndex={-1} className={`page-width ${styles.page}`}>
-        <a className={styles.returnLink} href="/#workflow-story">
+        <a className={styles.returnLink} href={portfolioPath('/#workflow-story')}>
           <span aria-hidden="true">←</span> Back to internal tools
         </a>
         <article aria-labelledby="case-title">
@@ -76,7 +77,7 @@ export default function InternalToolsCase() {
       </main>
       <footer className="site-footer page-width">
         <span>{profile.name}</span>
-        <a href="/#ai-work">Explore applied AI <span aria-hidden="true">&nbsp;↗</span></a>
+        <a href={portfolioPath('/#ai-work')}>Explore applied AI <span aria-hidden="true">&nbsp;↗</span></a>
       </footer>
     </>
   );

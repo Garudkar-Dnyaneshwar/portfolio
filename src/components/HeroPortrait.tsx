@@ -1,5 +1,6 @@
 'use client';
 
+import { portfolioPath } from '@/lib/portfolio-path';
 import Image from 'next/image';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { mountPortraitMosaic } from '@/lib/portraitMosaic';
@@ -49,7 +50,7 @@ export function HeroPortrait() {
     <div className={styles.portrait} data-portrait-reveal={stage}>
       <div className={styles.photo}>
         <Image
-          src="/images/dnyaneshwar-cutout-v3.webp"
+          src={portfolioPath('/images/dnyaneshwar-cutout-v3.webp')}
           width={1100}
           height={1100}
           preload

@@ -1,5 +1,6 @@
 'use client';
 
+import { portfolioPath } from '@/lib/portfolio-path';
 import { type CSSProperties, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { profile } from '@/content/profile';
 import { workshopLearning, workshopLearningLanding } from '@/content/workshopLearning';
@@ -644,9 +645,9 @@ export function VerticalAtelier() {
             {status === 'fallback' && <div className={styles.stillViews}>
               {/* Captured from this exact courtyard, not a substitute 3D renderer. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className={styles.darkStill} src={`/images/world-stills/dark-${still}.webp`} width="868" height="600" alt="" />
+              <img className={styles.darkStill} src={portfolioPath(`/images/world-stills/dark-${still}.webp`)} width="868" height="600" alt="" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className={styles.lightStill} src={`/images/world-stills/light-${still}.webp`} width="868" height="600" alt="" />
+              <img className={styles.lightStill} src={portfolioPath(`/images/world-stills/light-${still}.webp`)} width="868" height="600" alt="" />
             </div>}
           </div>
           {status === 'loading' && <div className={styles.fallback}>

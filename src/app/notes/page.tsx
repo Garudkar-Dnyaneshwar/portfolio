@@ -1,3 +1,4 @@
+import { portfolioPath } from '@/lib/portfolio-path';
 import type { Metadata } from 'next';
 import { engineeringNotes, footerImageNote } from '@/content/engineering-notes';
 import styles from './notes.module.css';
@@ -11,7 +12,7 @@ export default function NotesPage() {
 
   return (
     <main id="main" tabIndex={-1} className={styles.page}>
-      <a className={styles.returnLink} href="/#approach"><span aria-hidden="true">←</span> Back to portfolio</a>
+      <a className={styles.returnLink} href={portfolioPath('/#approach')}><span aria-hidden="true">←</span> Back to portfolio</a>
       <div className={styles.book}>
         <header className={styles.intro}>
           <h1>My <span>Notebook</span></h1>

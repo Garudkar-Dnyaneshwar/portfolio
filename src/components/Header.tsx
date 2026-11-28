@@ -1,5 +1,6 @@
 'use client';
 
+import { portfolioPath } from '@/lib/portfolio-path';
 import { useEffect, useId, useRef, useState } from 'react';
 import { profile } from '@/content/profile';
 import { AppearanceControls } from './AppearanceControls';
@@ -20,7 +21,7 @@ function WaveLine({ id, progress = false }: { id: string; progress?: boolean }) 
 
 export function Header({ resume = false, caseStudy = false }: { resume?: boolean; caseStudy?: boolean }) {
   const standalone = resume || caseStudy;
-  const prefix = standalone ? '/' : '';
+  const prefix = standalone ? portfolioPath('/') : '';
   const [active, setActive] = useState('');
   const header = useRef<HTMLElement>(null);
   const navigation = useRef<HTMLElement>(null);
@@ -145,7 +146,7 @@ export function Header({ resume = false, caseStudy = false }: { resume?: boolean
           <a data-nav-id="contact" href={`${prefix}#contact`} aria-current={active === 'contact' ? 'location' : undefined}>Contact</a>
         </nav>
         <div className="header-actions">
-          {!resume && <a className="header-resume" href="/resume">Resume</a>}
+          {!resume && <a className="header-resume" href={portfolioPath('/resume')}>Resume</a>}
           <AppearanceControls companion={!standalone} />
         </div>
       </div>
