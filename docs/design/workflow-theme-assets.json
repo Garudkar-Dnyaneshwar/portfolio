@@ -1,0 +1,33 @@
+{
+  "createdAt": "2026-11-16T16:42:53.304928+00:00",
+  "mode": "Built-in ImageGen edit; transparent backgrounds; no CLI/API-key fallback",
+  "prompts": {
+    "desktop_initial": "Precise colour-only edit of this existing transparent horizontal workflow illustration for a dark-theme professional portfolio. Preserve EXACT arrangement, geometry, object scale, spacing, all wording and typography, lines, tape, paper shapes, holes and texture. Do not redesign, add or remove anything. Keep wide horizontal composition at the exact same 2057:765 aspect ratio, tightly framed like the original. Change cream paper and note surfaces to charcoal sage #26312b with subtle matte paper texture and slightly lighter edges; tape muted #50654c. Change all lettering to warm off-white #e7ece3 and all connectors/rules/status dots to soft sage #98bc90. In-image text must remain verbatim: Meeting; Excel; Handover; Sales; Development; Requirements · Deadlines; Planned; In progress; Completed. Same note doodles and Excel grid. Keep subtle dark shadows with clean real alpha, no light halo. Background MUST be fully transparent with no card, no panel, no scene, no checkerboard pattern. This is the same image recoloured, not a new drawing. Do not render a browser, website or mockup.",
+    "desktop_label_correction": "Precise correction to this dark workflow image: change ONLY the two floating team words at the top, 'Sales' and 'Development', to bright warm off-white #e7ece3, matching the bright 'Requirements · Deadlines' lettering on the paper. Those two words MUST be easily readable against a very dark background. Preserve everything else exactly: all papers, positions, scale, text, texture, transparent background, line art, notes, holes, shadows and wide composition. Do not add extra labels, background, panel, scene, objects or decoration. Keep all nine text phrases verbatim. Only make the existing Sales and Development lettering bright off-white.",
+    "mobile": "Precise colour-only edit of this existing transparent vertical workflow illustration for a dark-theme professional portfolio. Preserve EXACT arrangement, geometry, object scale, spacing, all wording and typography, lines, tape, paper shapes, holes and texture. Do not redesign, add or remove anything. Keep portrait composition at the exact same 1065:1477 aspect ratio, tightly framed like the original. Change cream paper, notes and Sales/Development label surfaces to charcoal sage #26312b with subtle matte paper texture and slightly lighter edges; tape muted #50654c. Change all lettering to warm off-white #e7ece3 and all connectors/rules/status dots to soft sage #98bc90. In-image text must remain verbatim: Meeting; Excel; Handover; Sales; Development; Requirements · Deadlines; Planned; In progress; Completed. Preserve stacked status rows and same Excel grid/doodles. Keep subtle dark shadows with clean real alpha, no light halo. Background MUST be fully transparent with no card, no panel, no scene, no checkerboard pattern. This is the same image recoloured, not a new drawing. Do not render a browser, website or mockup."
+  },
+  "assets": [
+    {
+      "path": "public/images/workflow-fieldnote-dark.webp",
+      "dimensions": [
+        2056,
+        765
+      ],
+      "bytes": 211238,
+      "master": "/Users/danny/.codex/generated_images/01a1ce28-2ac1-7743-81a2-b59a01990cbd/exec-38fade00-1918-4fbf-912e-224344088b61.png",
+      "initialCandidate": "/Users/danny/.codex/generated_images/01a1ce28-2ac1-7743-81a2-b59a01990cbd/exec-98760220-6b78-4825-baaa-c6bee775cc5b.png",
+      "sha256": "7089a9d839ec79b569eb5a8af626bd806e006983f6a2b386127cae874a28dbd2"
+    },
+    {
+      "path": "public/images/workflow-fieldnote-mobile-dark.webp",
+      "dimensions": [
+        1065,
+        1477
+      ],
+      "bytes": 219194,
+      "master": "/Users/danny/.codex/generated_images/01a1ce28-2ac1-7743-81a2-b59a01990cbd/exec-d6c741d3-fdec-41fa-8597-2efc4d256cd7.png",
+      "sha256": "7747ea5d0012b924d888cecbfc7141a68c5ab02208313bdaebdd8bf78b46ace9"
+    }
+  ],
+  "export": "Existing Sharp:WebP quality92,alphaQuality100,effort6,no resize/crop. Original generated PNGs and light exports preserved."
+}

@@ -1,0 +1,420 @@
+{
+  "capturedAt": "2026-11-21T09:27:46Z",
+  "source": "Live localhost Chrome at 1300 × 1000. Each 868 × 600 scene was captured after the camera and any local animation settled. Temporary capture-only options hid scene controls, disabled the guided tour, and selected the light theme without changing appearance preferences.",
+  "purpose": "Still views for visitors whose browser cannot render the live 3D workshop.",
+  "conversion": "Sharp WebP format conversion at quality 88 with original dimensions and colours.",
+  "supersedes": {
+    "revision": 144,
+    "provenance": ".local/qa/workshop-typography-145/before/world-stills-provenance.json"
+  },
+  "records": [
+    {
+      "source": ".local/qa/workshop-craft-177/stills/dark-board-0.jpg",
+      "target": "public/images/world-stills/dark-board-0.webp",
+      "bytes": 23774,
+      "sha256": "f2f0c1d319fea335776523ca03c3f18773f9674d57ba3f0196368769c27e67d2",
+      "capturedAt": "2026-11-22T13:19:42.660Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/dark-board-1.jpg",
+      "target": "public/images/world-stills/dark-board-1.webp",
+      "bytes": 23840,
+      "sha256": "c1436b9444339de5d77f11e5ca14470036bd8307a3ed84fa4fa7c9d047a8d7f8",
+      "capturedAt": "2026-11-22T13:19:43.835Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/dark-board-2.jpg",
+      "target": "public/images/world-stills/dark-board-2.webp",
+      "bytes": 24380,
+      "sha256": "cf08336bcfe41fbbf2b0d567a9a8721a0cc7e3a03e20f1926e3c15b2459c4eed",
+      "capturedAt": "2026-11-22T13:19:44.995Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/dark-layers.jpg",
+      "target": "public/images/world-stills/dark-layers.webp",
+      "bytes": 39310,
+      "sha256": "3108f0ee99f52dcad830265595e665c2ebe33d0ecae22c0d72615fc22141958b",
+      "capturedAt": "2026-11-22T13:19:39.418Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/dark-object-0.jpg",
+      "target": "public/images/world-stills/dark-object-0.webp",
+      "bytes": 36356,
+      "sha256": "ddab99f3a0a4ea3150d9cd598d05c9e5a3e13237ef1154b2ed37c762cb7931eb",
+      "capturedAt": "2026-11-22T13:19:32.893Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/dark-object-1.jpg",
+      "target": "public/images/world-stills/dark-object-1.webp",
+      "bytes": 28320,
+      "sha256": "48f173fb45865aed4a9d732bfde1668d69f72199467013e4d612392fa19785bc",
+      "capturedAt": "2026-11-22T13:19:34.886Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/dark-object-2.jpg",
+      "target": "public/images/world-stills/dark-object-2.webp",
+      "bytes": 24178,
+      "sha256": "6043d8ceb801651d47cc68e20734a084a03f0b489dcc3b9c912448c50a818f16",
+      "capturedAt": "2026-11-22T13:19:36.601Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/dark-object-3.jpg",
+      "target": "public/images/world-stills/dark-object-3.webp",
+      "bytes": 45172,
+      "sha256": "3690825d7783bb5423e0d575d5c39871a2177d514325aae9fe86113755568956",
+      "capturedAt": "2026-11-22T13:19:37.252Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/dark-object-4.jpg",
+      "target": "public/images/world-stills/dark-object-4.webp",
+      "bytes": 30504,
+      "sha256": "b4bd7e8c2c5da637c94851cce38a34968c87c5347e728a31fecfd993189100cf",
+      "capturedAt": "2026-11-22T13:19:38.660Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/dark-object-5.jpg",
+      "target": "public/images/world-stills/dark-object-5.webp",
+      "bytes": 20342,
+      "sha256": "447dce3875097079b0166a18a59f8501fc3aab97bec6230e1306f4a5efa59f13",
+      "capturedAt": "2026-11-22T13:19:40.268Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/dark-object-7.jpg",
+      "target": "public/images/world-stills/dark-object-7.webp",
+      "bytes": 33504,
+      "sha256": "a7221c58a9bcd0451276506505f4562c178c87b459b78a4214dd56606f82e5ae",
+      "capturedAt": "2026-11-22T13:19:45.644Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/dark-object-8.jpg",
+      "target": "public/images/world-stills/dark-object-8.webp",
+      "bytes": 78518,
+      "sha256": "fb58f6371382c1cb5cefbba2ecb00b31129e2be1b3377666fa697d648495c704",
+      "capturedAt": "2026-11-22T13:19:51.587Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/dark-object-9.jpg",
+      "target": "public/images/world-stills/dark-object-9.webp",
+      "bytes": 29826,
+      "sha256": "e6dc3b080bd1c45091201ff14ab2ea045ddd812a8896747343306fe3b4d3ae49",
+      "capturedAt": "2026-11-22T13:19:46.737Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/dark-overview.jpg",
+      "target": "public/images/world-stills/dark-overview.webp",
+      "bytes": 59926,
+      "sha256": "ac61dcf89dec34bc38d4b6932f1ad63da0eb86c9ca62e0014f4af32819215597",
+      "capturedAt": "2026-11-22T13:19:31.377Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/dark-room-0-cdac.jpg",
+      "target": "public/images/world-stills/dark-room-0-cdac.webp",
+      "bytes": 42206,
+      "sha256": "45917070b163dba202ca1900780fb1938b9441a15110c77c1d2db57dc5a1a588",
+      "capturedAt": "2026-11-22T13:19:34.244Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/dark-room-0.jpg",
+      "target": "public/images/world-stills/dark-room-0.webp",
+      "bytes": 44588,
+      "sha256": "a415699d9745dbd9844830e85772c64ae614754ac70396092e1afa5aa1f934e3",
+      "capturedAt": "2026-11-22T13:19:32.244Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/dark-room-1.jpg",
+      "target": "public/images/world-stills/dark-room-1.webp",
+      "bytes": 47064,
+      "sha256": "bc23d59fc471cc110ecdda222f42e167cd117363b6cfa00879f9ab9c4fc739a0",
+      "capturedAt": "2026-11-22T13:19:35.952Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/dark-room-2.jpg",
+      "target": "public/images/world-stills/dark-room-2.webp",
+      "bytes": 45914,
+      "sha256": "d37c5dab3316e1ea55d0e5b317013d48844c39d56884e911e592914af66a16aa",
+      "capturedAt": "2026-11-22T13:19:38.011Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/dark-room-3.jpg",
+      "target": "public/images/world-stills/dark-room-3.webp",
+      "bytes": 39220,
+      "sha256": "9c92ff59b28efa67f037e2ebe6b57c8b63fc387556ff9d40f3080bfd5fe6ed3b",
+      "capturedAt": "2026-11-22T13:19:41.235Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/dark-table-ai.jpg",
+      "target": "public/images/world-stills/dark-table-ai.webp",
+      "bytes": 34384,
+      "sha256": "a143b2ee4fe1f6bbe635b61ced5d144b02fdea9a3142fc3517f207e44fc2af26",
+      "capturedAt": "2026-11-22T13:19:45.986Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/light-board-0.jpg",
+      "target": "public/images/world-stills/light-board-0.webp",
+      "bytes": 23204,
+      "sha256": "70c46287ba8da28d145de8f6e3c80a3d25d1aea6f4bec4a9afaf55c5f45f6dc2",
+      "capturedAt": "2026-11-22T13:20:10.301Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/light-board-1.jpg",
+      "target": "public/images/world-stills/light-board-1.webp",
+      "bytes": 23216,
+      "sha256": "8e2cfa8dbe063b6f7e675cf4e81376a9039b5c3b41043154a1dacd252c17b15a",
+      "capturedAt": "2026-11-22T13:20:11.476Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/light-board-2.jpg",
+      "target": "public/images/world-stills/light-board-2.webp",
+      "bytes": 23796,
+      "sha256": "c0d281499fc16704415b56076d31cb3cf0b19f69ccf514534664d8e84b63c5e2",
+      "capturedAt": "2026-11-22T13:20:12.651Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/light-layers.jpg",
+      "target": "public/images/world-stills/light-layers.webp",
+      "bytes": 39360,
+      "sha256": "e7116dc2f6e0404e3586553ff2a898154974a3de163152d79537048d5a9a70a8",
+      "capturedAt": "2026-11-22T13:20:07.045Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/light-object-0.jpg",
+      "target": "public/images/world-stills/light-object-0.webp",
+      "bytes": 39000,
+      "sha256": "8dd67c834ffc90581784480cf20ab85349734b5ea28dd9c247ff36496854ed45",
+      "capturedAt": "2026-11-22T13:20:00.501Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/light-object-1.jpg",
+      "target": "public/images/world-stills/light-object-1.webp",
+      "bytes": 30978,
+      "sha256": "161382d5861cd7a57a8d7f9605f3fe20906f43037130db5a16f01a104b771849",
+      "capturedAt": "2026-11-22T13:20:02.511Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/light-object-2.jpg",
+      "target": "public/images/world-stills/light-object-2.webp",
+      "bytes": 23598,
+      "sha256": "20dc473647060caec81ca20cd0ed9a171f68d3c726b19fd464b983cd99dae8e0",
+      "capturedAt": "2026-11-22T13:20:04.235Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/light-object-3.jpg",
+      "target": "public/images/world-stills/light-object-3.webp",
+      "bytes": 41576,
+      "sha256": "0afd17a4cbd2a872061b8e1dcf152e1147dd03a43baa0cb6004b5bdb509685a9",
+      "capturedAt": "2026-11-22T13:20:04.885Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/light-object-4.jpg",
+      "target": "public/images/world-stills/light-object-4.webp",
+      "bytes": 31710,
+      "sha256": "acccd27b713ae8dadd882a2e3c124bd94218f5bf5728621891a9cfc242a87816",
+      "capturedAt": "2026-11-22T13:20:06.293Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/light-object-5.jpg",
+      "target": "public/images/world-stills/light-object-5.webp",
+      "bytes": 20550,
+      "sha256": "749949ee14acf093daaa8e529153079e7d40c846f5dba35de84ac0b16e69b05c",
+      "capturedAt": "2026-11-22T13:20:07.901Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/light-object-7.jpg",
+      "target": "public/images/world-stills/light-object-7.webp",
+      "bytes": 32620,
+      "sha256": "29b69409be5b1201ffd62d6e3c321546bc0097effdd1db360e3eb265e3722223",
+      "capturedAt": "2026-11-22T13:20:13.300Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/light-object-8.jpg",
+      "target": "public/images/world-stills/light-object-8.webp",
+      "bytes": 83194,
+      "sha256": "5b98a57a226dc9d439b2ab0131a13916cad25b38c4b17638bab9dbf86d8b9a24",
+      "capturedAt": "2026-11-22T13:20:19.237Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/light-object-9.jpg",
+      "target": "public/images/world-stills/light-object-9.webp",
+      "bytes": 31728,
+      "sha256": "03c0e3702b913f7f5fa9d4c6d3e15c79b60458cd49dce17d84fb28fba2147c42",
+      "capturedAt": "2026-11-22T13:20:14.394Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/light-overview.jpg",
+      "target": "public/images/world-stills/light-overview.webp",
+      "bytes": 62234,
+      "sha256": "b90557749bf3bf88ea47db6c474f5647460a6353db93a91d07daa2e1c0a30fc3",
+      "capturedAt": "2026-11-22T13:19:58.987Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/light-room-0-cdac.jpg",
+      "target": "public/images/world-stills/light-room-0-cdac.webp",
+      "bytes": 43272,
+      "sha256": "5b48ac9ce2a2218aacb75251fed8269407ba1296b6ab7dc7cd3784f396a7a5ec",
+      "capturedAt": "2026-11-22T13:20:01.845Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/light-room-0.jpg",
+      "target": "public/images/world-stills/light-room-0.webp",
+      "bytes": 50570,
+      "sha256": "2c6ad4ca33aaf0e733abd5ac024a95cd359f16c433b54b2ad9e32ef9a9e289bf",
+      "capturedAt": "2026-11-22T13:19:59.852Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/light-room-1.jpg",
+      "target": "public/images/world-stills/light-room-1.webp",
+      "bytes": 45044,
+      "sha256": "89834c79fd086d32536aedc29e985d1f52edb8e74aaa244252e739d533642f7c",
+      "capturedAt": "2026-11-22T13:20:03.585Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/light-room-2.jpg",
+      "target": "public/images/world-stills/light-room-2.webp",
+      "bytes": 46080,
+      "sha256": "cfb5d390d26dc12a8b490b9b20a261117cdcd23775374220eda85a0259cac505",
+      "capturedAt": "2026-11-22T13:20:05.644Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/light-room-3.jpg",
+      "target": "public/images/world-stills/light-room-3.webp",
+      "bytes": 40020,
+      "sha256": "453eb4eee14c3179e875c8bd8eb5d9a1b698819ab244820bbf28fd1ffe07bfcc",
+      "capturedAt": "2026-11-22T13:20:08.869Z"
+    },
+    {
+      "source": ".local/qa/workshop-craft-177/stills/light-table-ai.jpg",
+      "target": "public/images/world-stills/light-table-ai.webp",
+      "bytes": 33434,
+      "sha256": "bcc656021518f595e3ce91e4e43395f86de28080d28bc765e1a32ed7a0b01283",
+      "capturedAt": "2026-11-22T13:20:13.643Z"
+    }
+  ],
+  "roomCapture": {
+    "revision": 87,
+    "capturedAt": "2026-11-19T04:06:57.189Z",
+    "source": "Five settled room camera views per theme, live Chrome at 1300 × 1000. Captures retain their original 868 × 600 dimensions. Scene pins and the back button were temporarily hidden for capture only.",
+    "retained": "The existing overview and object stills use independent, unchanged camera and lighting setups.",
+    "previous": ".local/qa/room-vibe-87/before/world-stills-provenance.json"
+  },
+  "amendments": [
+    {
+      "revision": 100,
+      "capturedAt": "2026-11-19T17:45:34.843Z",
+      "source": "Live localhost workshop in Chrome, with a 1300 × 1000 viewport. The renderer exported settled 868 × 600 scene views at its supersampled resolution.",
+      "conversion": "Resized to 868 × 600 and converted to WebP at quality 88 with transparency preserved.",
+      "priorProvenance": ".local/qa/college-poster-100/before/world-stills-provenance.json",
+      "targets": [
+        "public/images/world-stills/dark-overview.webp",
+        "public/images/world-stills/dark-room-0.webp",
+        "public/images/world-stills/light-overview.webp",
+        "public/images/world-stills/light-room-0.webp"
+      ]
+    },
+    {
+      "revision": 101,
+      "capturedAt": "2026-11-19T17:49:43.230Z",
+      "source": "Live Chrome localhost staircase close-up at 1300 × 1000 after the final riser reached full opacity. The two mode exports were byte-identical RGBA renderer frames. Both use the same image on their respective page backgrounds.",
+      "conversion": "Resized to 868 × 600 and converted to WebP at quality 88 with transparency preserved.",
+      "priorProvenance": ".local/qa/learning-step-101/before/world-stills-provenance.json",
+      "targets": [
+        "public/images/world-stills/dark-object-8.webp",
+        "public/images/world-stills/light-object-8.webp"
+      ]
+    },
+    {
+      "revision": 169,
+      "capturedAt": "2026-11-21T17:08:44.384094Z",
+      "source": "Live localhost workshop at 1300 × 1000. Native room and exhibit controls opened the AI table. The lower 868 × 600 pixels of the settled canvas exclude the navigation overlay. Both fallbacks use the same frame because the scene lighting is independent of the page theme.",
+      "conversion": "WebP quality 88 at 868 × 600.",
+      "targets": [
+        "public/images/world-stills/dark-table-ai.webp",
+        "public/images/world-stills/light-table-ai.webp"
+      ]
+    },
+    {
+      "revision": 176,
+      "capturedAt": "2026-11-22T13:07:01.120Z",
+      "source": "Actual localhost 3D workshop in the in-app browser at 1300 × 1000. Settled 868 × 600 canvas crops from native room, exhibit and theme controls. Temporary crop framing was removed.",
+      "conversion": "WebP at quality 88 from the existing 868 × 600 scene crop.",
+      "targets": [
+        "public/images/world-stills/dark-object-0.webp",
+        "public/images/world-stills/dark-object-8.webp",
+        "public/images/world-stills/dark-overview.webp",
+        "public/images/world-stills/dark-room-0.webp",
+        "public/images/world-stills/light-object-0.webp",
+        "public/images/world-stills/light-object-8.webp",
+        "public/images/world-stills/light-overview.webp",
+        "public/images/world-stills/light-room-0.webp"
+      ]
+    },
+    {
+      "revision": 177,
+      "capturedAt": "2026-11-22T13:20:19.237Z",
+      "source": "Actual localhost workshop in the in-app browser at 1300 × 1000. Native room, exhibit, and theme controls selected each view. Temporary capture framing and overlay suppression were removed after taking the settled 868 × 600 scene crops.",
+      "conversion": "WebP quality 88 from 868 × 600 browser captures.",
+      "targets": [
+        "public/images/world-stills/dark-board-0.webp",
+        "public/images/world-stills/dark-board-1.webp",
+        "public/images/world-stills/dark-board-2.webp",
+        "public/images/world-stills/dark-layers.webp",
+        "public/images/world-stills/dark-object-0.webp",
+        "public/images/world-stills/dark-object-1.webp",
+        "public/images/world-stills/dark-object-2.webp",
+        "public/images/world-stills/dark-object-3.webp",
+        "public/images/world-stills/dark-object-4.webp",
+        "public/images/world-stills/dark-object-5.webp",
+        "public/images/world-stills/dark-object-7.webp",
+        "public/images/world-stills/dark-object-8.webp",
+        "public/images/world-stills/dark-object-9.webp",
+        "public/images/world-stills/dark-overview.webp",
+        "public/images/world-stills/dark-room-0.webp",
+        "public/images/world-stills/dark-room-0-cdac.webp",
+        "public/images/world-stills/dark-room-1.webp",
+        "public/images/world-stills/dark-room-2.webp",
+        "public/images/world-stills/dark-room-3.webp",
+        "public/images/world-stills/dark-table-ai.webp",
+        "public/images/world-stills/light-board-0.webp",
+        "public/images/world-stills/light-board-1.webp",
+        "public/images/world-stills/light-board-2.webp",
+        "public/images/world-stills/light-layers.webp",
+        "public/images/world-stills/light-object-0.webp",
+        "public/images/world-stills/light-object-1.webp",
+        "public/images/world-stills/light-object-2.webp",
+        "public/images/world-stills/light-object-3.webp",
+        "public/images/world-stills/light-object-4.webp",
+        "public/images/world-stills/light-object-5.webp",
+        "public/images/world-stills/light-object-7.webp",
+        "public/images/world-stills/light-object-8.webp",
+        "public/images/world-stills/light-object-9.webp",
+        "public/images/world-stills/light-overview.webp",
+        "public/images/world-stills/light-room-0.webp",
+        "public/images/world-stills/light-room-0-cdac.webp",
+        "public/images/world-stills/light-room-1.webp",
+        "public/images/world-stills/light-room-2.webp",
+        "public/images/world-stills/light-room-3.webp",
+        "public/images/world-stills/light-table-ai.webp"
+      ]
+    }
+  ],
+  "roadmapUpdate": {
+    "revision": 122,
+    "at": "2026-11-20T20:06:17.511Z",
+    "source": "Local Chrome at 1300 × 1000. Native controls selected each view, then the settled 868 × 600 viewport region was cropped and converted to WebP at quality 88. Capture-only CSS hid UI overlays and was removed.",
+    "views": [
+      "public/images/world-stills/dark-overview.webp",
+      "public/images/world-stills/dark-object-9.webp",
+      "public/images/world-stills/dark-object-4.webp",
+      "public/images/world-stills/dark-layers.webp",
+      "public/images/world-stills/light-overview.webp",
+      "public/images/world-stills/light-object-9.webp",
+      "public/images/world-stills/light-object-4.webp",
+      "public/images/world-stills/light-layers.webp"
+    ]
+  },
+  "staircaseRefresh": {
+    "revision": 146,
+    "capturedAt": "2026-11-21T10:44:31.310Z",
+    "source": "Live Chrome at 1300 × 1000. Both 868 × 600 views show the manual staircase with all labels revealed. Temporary capture-only options hid the scene controls and selected the light theme without saving browser preferences.",
+    "supersedes": ".local/qa/workshop-text-final/before-146/world-stills-provenance.json"
+  }
+}
