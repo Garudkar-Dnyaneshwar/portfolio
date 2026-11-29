@@ -1,7 +1,10 @@
 import { portfolioPath } from '@/lib/portfolio-path';
+import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import { profile } from '@/content/profile';
 import styles from './EngineeringFocus.module.css';
+
+const reflection = 'AI makes coding faster. What matters most is how you think through and solve the problem.';
 
 const toolMarks: Partial<Record<string, string>> = {
   React: 'react.svg',
@@ -67,6 +70,20 @@ export function EngineeringFocus() {
           </div>
         ))}
       </dl>
+      <p className={styles.reflection} data-skills-takeaway>
+        <span className="sr-only">{reflection}</span>
+        <span aria-hidden="true">
+          {Array.from(reflection.matchAll(/\S+| /g), ({ 0: word, index = 0 }) => word === ' ' ? word : (
+            <span key={index} className={styles.reflectionWord}>
+              {Array.from(word, (letter, offset) => (
+                <span key={offset} style={{ '--letter-progress': (index + offset + 1) / reflection.length } as CSSProperties}>
+                  {letter}
+                </span>
+              ))}
+            </span>
+          ))}
+        </span>
+      </p>
     </div>
   );
 }

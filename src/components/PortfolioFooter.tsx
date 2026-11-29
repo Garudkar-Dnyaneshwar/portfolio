@@ -28,7 +28,7 @@ export function PortfolioFooter() {
         </nav>
         <div className={styles.social} data-appear="fade">
           {/* LinkedIn and mail glyphs. See public/lucide-license.txt. */}
-          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" data-portfolio-event="linkedin_click">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
               <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
               <path d="M2 9h4v12H2z" /><circle cx="4" cy="4" r="2" />

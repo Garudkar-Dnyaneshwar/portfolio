@@ -3,9 +3,31 @@
 .timeline { --career-initial-anchor: -2px; }
 .timeline > li { scroll-margin-top: var(--career-anchor-offset, var(--career-initial-anchor)); }
 @media (max-width: 540px) { .timeline { --career-initial-anchor: 14px; } }
-@media screen and (min-height: 560px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+@media screen and (min-height: 480px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   .timeline { --career-card-hold: 40px; }
+  @media (max-width: 900px) {
+    .timeline { --career-card-hold: 104px; --career-rail-marker: 1; }
+  }
 }
+.timeline[data-stacking='false'] { row-gap: var(--career-card-gap); }
+.frame { position: relative; }
+.activeMarker {
+  display: none;
+  position: absolute;
+  top: var(--career-marker-y);
+  left: var(--career-marker-x);
+  z-index: 1;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  translate: -50% -50%;
+  scale: var(--stack-dot-scale);
+  background: var(--accent);
+  box-shadow: 0 0 0 1.5px var(--accent-soft);
+  pointer-events: none;
+}
+.timeline[data-rail-marker] + .activeMarker { display: block; }
+.timeline[data-rail-marker] > li[data-active='true'] :global(.role-year)::before { opacity: 0; }
 /* Before hydration, use the same header-relative offset as the enhanced list.
    A separate 24px desktop default repositions native history returns by 26px. */
 .timeline[data-stacking='true'] { clip-path: inset(0 -24px); }
@@ -44,6 +66,8 @@
   to { transform: scale(var(--stack-dot-scale)); }
 }
 @media (prefers-reduced-motion: reduce), print {
+  .timeline[data-rail-marker] + .activeMarker { display: none; }
+  .timeline[data-rail-marker] > li[data-active='true'] :global(.role-year)::before { opacity: 1; }
   .timeline[data-stacking='true'] { clip-path: none; }
   .timeline[data-stacking='true'] > li { position: static; translate: none; opacity: 1; mask-image: none; }
   .timeline[data-stacking='true'] > li[data-covered='true'] { opacity: 1; }

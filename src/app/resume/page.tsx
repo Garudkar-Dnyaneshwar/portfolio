@@ -10,7 +10,10 @@ export default function Resume() {
     <>
       <div className="resume-navigation"><Header resume /></div>
       <main id="main" tabIndex={-1} className="resume page-width">
-        <div className="resume-controls"><a className="text-link" href={portfolioPath('/')}>Back to portfolio</a><a className="button" href={portfolioPath('/resume/dnyaneshwar-garudkar.pdf')} download>Download PDF</a></div>
+        <div className="resume-controls">
+          <a className="text-link" href={portfolioPath('/')}>Back to portfolio</a>
+          <a className="button" href={portfolioPath('/resume/dnyaneshwar-garudkar.pdf')} data-portfolio-event="resume_download" download>Download PDF</a>
+        </div>
         <article className="resume-document" aria-label="Professional resume">
           <header className="resume-heading">
             <h1>{profile.name}</h1>
@@ -18,7 +21,7 @@ export default function Resume() {
             <p className="resume-location">{profile.employer} / {profile.location}</p>
             <div className="resume-contact">
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
-              <a href={profile.linkedin}>linkedin.com/in/dnyaneshwar-garudkar</a>
+              <a href={profile.linkedin} data-portfolio-event="linkedin_click">linkedin.com/in/dnyaneshwar-garudkar</a>
             </div>
           </header>
           <section className="resume-section" aria-labelledby="resume-profile"><h2 id="resume-profile">Profile</h2><div className="resume-section-body"><p>{profile.summary}</p></div></section>

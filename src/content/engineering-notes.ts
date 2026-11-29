@@ -3,6 +3,7 @@ const titleLead = 'How I doubled an image’s resolution';
 const titleFinish = 'without moving the animation';
 
 export type NotebookEntry = {
+  slug: string;
   href: string;
   title: string;
   titleLead: string;
@@ -17,7 +18,7 @@ function makeEntry(
   finish: string,
   summary: string,
 ): NotebookEntry {
-  return { href: portfolioPath(`/notes/${slug}`), title: `${lead} ${finish}`, titleLead: lead, titleFinish: finish, summary };
+  return { slug, href: portfolioPath(`/notes/${slug}`), title: `${lead} ${finish}`, titleLead: lead, titleFinish: finish, summary };
 }
 
 export const careerChangeNote = makeEntry(
@@ -112,16 +113,22 @@ export const footerImageNote = {
   comparison: footerComparison,
 } as const;
 
-export const engineeringNotes: readonly NotebookEntry[] = [
-  careerChangeNote,
-  handoffNote,
-  gradualMigrationNote,
-  visualStoryNote,
-  cancellationNote,
-  requestTimeoutNote,
-  backupRestoreNote,
-  firestoreSummaryNote,
-  savedChangeNote,
-  autosaveNote,
-  footerImageNote,
+export const notebookTopics: readonly { id: string; title: string; notes: readonly NotebookEntry[] }[] = [
+  {
+    id: 'career-and-teams',
+    title: 'Career & teams',
+    notes: [careerChangeNote, handoffNote, gradualMigrationNote],
+  },
+  {
+    id: 'software-reliability',
+    title: 'Software reliability',
+    notes: [cancellationNote, requestTimeoutNote, backupRestoreNote, firestoreSummaryNote, savedChangeNote, autosaveNote],
+  },
+  {
+    id: 'portfolio-craft',
+    title: 'Portfolio craft',
+    notes: [visualStoryNote, footerImageNote],
+  },
 ];
+
+export const engineeringNotes = notebookTopics.flatMap(({ notes }) => notes);

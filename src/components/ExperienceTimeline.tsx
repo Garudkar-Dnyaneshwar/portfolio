@@ -3,13 +3,17 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import styles from './ExperienceTimeline.module.css';
 
+const dotScale = (index: number) => (12 + index * 2.4) / 9;
+
 /** Native scroll chapters; all narratives remain server-rendered and reachable. */
 export function ExperienceTimeline({ children }: { children: ReactNode }) {
   const list = useRef<HTMLOListElement>(null);
+  const marker = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const element = list.current;
-    if (!element) return;
+    const activeMarker = marker.current;
+    if (!element || !activeMarker) return;
     const rows = Array.from(element.children) as HTMLLIElement[];
     const chapterLinks = Array.from(element.closest('section')?.querySelectorAll<HTMLAnchorElement>('[data-role-link]') ?? []);
     let frame = 0;
@@ -20,6 +24,8 @@ export function ExperienceTimeline({ children }: { children: ReactNode }) {
     let heights: number[] = [];
     let rowGap = 0;
     let cardGap = 0;
+    let useRailMarker = false;
+    let markerAnimation: Animation | undefined;
     let pushed = -1;
     let push = 0;
     let hasInteracted = false;
@@ -38,11 +44,13 @@ export function ExperienceTimeline({ children }: { children: ReactNode }) {
         stackTop = Math.ceil(headerBottom + 24);
         heights = rows.map(row => row.getBoundingClientRect().height);
         const listStyle = getComputedStyle(element);
-        rowGap = parseFloat(listStyle.rowGap) || 0;
-        cardGap = parseFloat(listStyle.getPropertyValue('--career-card-gap')) || rowGap;
+        const hold = parseFloat(listStyle.getPropertyValue('--career-card-hold')) || 0;
+        useRailMarker = listStyle.getPropertyValue('--career-rail-marker').trim() === '1';
         const tallest = Math.max(...heights);
-        stacking = !reducedMotion.matches && tallest + stackTop + 32 <= window.innerHeight;
+        stacking = hold > 0 && !reducedMotion.matches && tallest + stackTop + 32 <= window.innerHeight;
         element.dataset.stacking = String(stacking);
+        rowGap = parseFloat(getComputedStyle(element).rowGap) || 0;
+        cardGap = parseFloat(listStyle.getPropertyValue('--career-card-gap')) || rowGap;
         element.style.setProperty('--career-stack-top', `${stackTop}px`);
         const firstYear = rows[0].querySelector<HTMLElement>('.role-year')!;
         const nextYear = rows[1].querySelector<HTMLElement>('.role-year')!;
@@ -50,7 +58,7 @@ export function ExperienceTimeline({ children }: { children: ReactNode }) {
           - (firstYear.getBoundingClientRect().top - rows[0].getBoundingClientRect().top);
         rows[0].style.setProperty('--first-dot-inset', `${inset}px`);
         rows.forEach((row, index) => {
-          const scale = (12 + index * 2.4) / 9;
+          const scale = dotScale(index);
           row.style.setProperty('--stack-dot-scale', String(scale));
           row.style.setProperty('--stack-dot-peak', String(scale + .25));
         });
@@ -112,20 +120,42 @@ export function ExperienceTimeline({ children }: { children: ReactNode }) {
         row.dataset.joining = String(stacking && front >= 0 && index === front + 1
           && naturalPositions[index] - stackTop < (12 + front * 2.4) / 2 + 6.5);
       });
+      const showRailMarker = useRailMarker && stacking && front >= 0;
+      element.toggleAttribute('data-rail-marker', showRailMarker);
       if (next >= 0) {
         const year = rows[next].querySelector<HTMLElement>('.role-year');
         if (year) {
           const dot = window.getComputedStyle(year, '::before');
-          const progress = year.getBoundingClientRect().top + parseFloat(dot.top) + (parseFloat(dot.marginTop) || 0) + 4.5 - listBounds.top;
+          const yearBounds = year.getBoundingClientRect();
+          const progress = yearBounds.top + parseFloat(dot.top) + (parseFloat(dot.marginTop) || 0) + 4.5 - listBounds.top;
           element.style.setProperty('--career-progress', `${Math.max(0, progress)}px`);
+          if (showRailMarker) {
+            // The outgoing card can travel behind the header while its dot stays at the pin.
+            activeMarker.style.setProperty('--career-marker-x', `${yearBounds.left - listBounds.left + parseFloat(dot.left) + 4.5}px`);
+            activeMarker.style.setProperty('--career-marker-y', `${progress - nextPush}px`);
+            activeMarker.style.setProperty('--stack-dot-scale', String(dotScale(next)));
+          }
         }
       }
       if (next !== active) {
+        const animateDot = next >= 0 && stacking && active >= 0 && hasInteracted;
+        markerAnimation?.cancel();
+        if (showRailMarker && animateDot) {
+          const from = String(dotScale(active));
+          const to = String(dotScale(next));
+          const peak = String(dotScale(next) + .25);
+          markerAnimation = next > active
+            ? activeMarker.animate([
+                { scale: from }, { scale: peak, offset: .22 }, { scale: to, offset: .42 },
+                { scale: peak, offset: .62 }, { scale: to },
+              ], { duration: 720, easing: 'ease-in-out' })
+            : activeMarker.animate([{ scale: from }, { scale: to }], { duration: 240, easing: 'ease-out' });
+        }
         rows.forEach((row, index) => {
           row.dataset.active = String(index === next);
           delete row.dataset.dotMotion;
-          if (index === next && stacking && active >= 0 && hasInteracted) {
-            row.style.setProperty('--stack-dot-from', String((12 + active * 2.4) / 9));
+          if (index === next && !showRailMarker && animateDot) {
+            row.style.setProperty('--stack-dot-from', String(dotScale(active)));
             row.dataset.dotMotion = next > active ? 'merge' : 'split';
           }
         });
@@ -155,6 +185,7 @@ export function ExperienceTimeline({ children }: { children: ReactNode }) {
     layout();
     return () => {
       cancelAnimationFrame(frame);
+      markerAnimation?.cancel();
       resize.disconnect();
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', layout);
@@ -168,11 +199,15 @@ export function ExperienceTimeline({ children }: { children: ReactNode }) {
       });
       chapterLinks.forEach(link => link.removeAttribute('aria-current'));
       delete element.dataset.stacking;
+      delete element.dataset.railMarker;
       element.style.removeProperty('--career-stack-top');
       element.style.removeProperty('--career-progress');
       element.style.removeProperty('--career-anchor-offset');
     };
   }, []);
 
-  return <ol className={`experience-list ${styles.timeline}`} ref={list}>{children}</ol>;
+  return <div className={styles.frame}>
+    <ol className={`experience-list ${styles.timeline}`} ref={list}>{children}</ol>
+    <span ref={marker} className={styles.activeMarker} aria-hidden="true" />
+  </div>;
 }

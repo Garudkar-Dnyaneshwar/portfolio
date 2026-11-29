@@ -1264,3 +1264,31 @@ Local iPhone WebKit emulation checked the entry, the moving dot along the role c
 The Experience introduction explains why Danny stayed at Relfor Labs. The Background introduction explains what drew him from mechanical engineering to software. Both sentences use the existing viewport reveals and paragraph typography.
 
 Typecheck passed. Local Chrome at 1440 × 900 and 320 × 740 and iPhone WebKit emulation at 393 × 668 confirmed both lines settled at 16 px without horizontal overflow or overlap. Each check confirmed the six career roles, three Background milestones, and the Follow my career destination.
+
+## Mobile Experience handoffs — revision 247
+
+The active card holds its position for 104 px of native scrolling on single-column layouts before the next card pushes it up. Stacking activates when the hold applies and the tallest card fits below the header. The active marker tracks the shared timeline independently of the card fade, stays visible through the handoff, and grows as each role becomes active.
+
+Local iPhone WebKit emulation at 393 × 530 and 393 × 668 and desktop Chrome at 1440 × 900 checked all five handoffs in both directions and the 12 px mobile and 16 px desktop gaps. The 2019 marker stayed at the same position as its card moved away, and its diameter increased from 21.6 px to 24 px at the 2018 role. All six career links and the reduced-motion, forced-colors, print, and no-script checks passed. Evidence is in `.local/qa/experience-mobile-handoff-247/`.
+
+## Restored AI takeaway — revision 248
+
+The original AI takeaway returns below the AI-assisted engineering row, centered in italics with the theme accent and the reversible scroll reveal from revision 206. Desktop Chrome and Chrome at 320 px checked partial reveal, full reveal, reverse scrolling, and page width. WebKit showed the complete line with reduced motion and with JavaScript disabled. Typecheck passed.
+
+## Portfolio reading layout — revision 249
+
+On wide screens, Approach and Background pair the existing heading with its explanation on the same grid as the education milestones. Below 960 px, each chapter follows the original single-column reading order. The desktop hero introduction has a larger reading size, and the skills heading now sits above the group labels in the type scale. Content, routes, illustrations and motion are preserved.
+
+Local checks covered 15 content routes and the 404 in desktop Chrome and iPhone WebKit emulation. The responsive review checked 320, 540, 800, 801, 959, 960, 1024, 1440 and 1920 px, including the two-column transition. Browser checks exercised the four courtyard rooms, career links, case-study sample, notebook entry and return, résumé PDF, dark mode and all 13 palette choices. Actual screenshots and verification scripts are in `.local/qa/polish-249/`.
+
+## Notebook reading and navigation — revision 250
+
+The Notebook groups its eleven articles under Career & teams, Software reliability, and Portfolio craft. Topic links jump directly to each group. The road photo opens the article about the footer animation. Each article links to its neighbors in Contents order and returns to its highlighted entry in the index. Phone layouts give the article text more width, and lighter paper rules make the body easier to read.
+
+Local Chrome at 1440 px and iPhone WebKit emulation at 390 px exercised all eleven articles, the three topic links, the road photo, and article navigation. The same links worked in Chrome at 320 px with JavaScript disabled. Index measurements covered eleven widths from 320 to 1440 px, including both sides of the 560 and 760 px breakpoints. Evidence is in `.local/qa/notebook-250/`.
+
+## Portfolio analytics — revision 251
+
+Umami loads after hydration on garudkar.in. Pageviews cover the portfolio and Notebook by route. The two custom events count clicks on the résumé PDF download and LinkedIn links. The click listener leaves the browser in charge of navigation and downloading. The tracker excludes query strings and fragments, including those in referrers, and respects the browser's Do Not Track signal when available.
+
+Local Chrome verified that the normal preview sends no analytics traffic. The same running portfolio under a loopback mapping for garudkar.in loaded the real Umami script and produced four pageviews and the expected five click events. The PDF downloaded by keyboard and all four LinkedIn links reached their destination URL. The gateway requests were captured locally to keep test traffic out of the owner dashboard. The production deployment and dashboard readback are pending. Evidence is in `.local/qa/analytics-251/`.

@@ -164,9 +164,9 @@
     "scripts/verify-freeze.mjs": "d3be2d5d49ee0457278a72df221a4b6d12ca3695b8f92db63c2316610fee3662",
     "src/app/globals.css": "045b0f0b10f22b2173c7b56aaee471e57227ccb0c0b158ddcc770457937b327a",
     "src/app/icon.png/route.tsx": "6fff644657d3e58c5544b8fb66bb489aecb762174c174f3938f2050cbc03095a",
-    "src/app/layout.tsx": "ee49681d6bf2d0f524d8f0002bbe2cac7bf812ac9748aa5062a180c8513c5fca",
+    "src/app/layout.tsx": "8993c95a8cd3f4644b084c2158afc3b0366fa86cef6fc47aad5368c1d1aaad8d",
     "src/app/not-found.tsx": "c618530a228a504fad36aabd54536d462bcc93efc2c109508681b3eb5044968f",
-    "src/app/notes/NotebookArticle.tsx": "c218c5b606c1a5f3d679291ffed4bb2da4f66ee53f51ea0e10d279b559f76ba2",
+    "src/app/notes/NotebookArticle.tsx": "8bae0754da68daffdf738179f9e4b6fec5f41af7200932cd492dd6344b6bdca3",
     "src/app/notes/can-i-restore-this-backup/page.tsx": "f9acb32d7db49e4b56fcfcbc85f1fcfc14d77270ccbe592f472363bc85635762",
     "src/app/notes/checking-a-save-from-the-reader-side/page.tsx": "0aa5e626b02c8c02189f7f1110eedcb1f0fb21c72b360d6d8f25c14f143e573f",
     "src/app/notes/firestore-summary-documents/page.tsx": "442aac982dbce6f3c7e95223498a56cc98ade06d9805fe3f8d7b2ed71a1a1d14",
@@ -174,17 +174,17 @@
     "src/app/notes/give-the-artwork-a-job/page.tsx": "e966d3366673f610419a13fe1bbcc1d2ce618a63617af0c8340cee6d51d65fc3",
     "src/app/notes/layout.tsx": "e86d3495da9f6e48845e6e2617a972ae199ef9715b58687a62cbb333055ffdef",
     "src/app/notes/moving-to-react-one-screen-at-a-time/page.tsx": "b229be3282a2f3f1dd481024d6ca0fa5b57c778cca1484a6b425a1645eaaa0ad",
-    "src/app/notes/notes.module.css": "e68767c74010e2394aaf5f3dfc2d483f0ac37a1f35fc37e23bd7b370ded20763",
-    "src/app/notes/page.tsx": "fc3b4c9f753a298d5c15fce99c2c25f82611affded7897bddd0467195581bc39",
+    "src/app/notes/notes.module.css": "a6c5760e8283ade17264af4546f0d473d3fe6b01af2dffed03d1c69387899f04",
+    "src/app/notes/page.tsx": "0140f44c05e4ff6fcdc93cbdaf931dfc8f8fbf0ea81648c2dd99c06c6be8291e",
     "src/app/notes/start-with-the-handoff/page.tsx": "cb39ce2698277c70a61262eed36b3a8c3f1661c891d83819033bc017f7d63971",
     "src/app/notes/the-request-timed-out/page.tsx": "994c347985d37a6edc3f63b0670b067e8e08fe2431feca2dc7e671498a210b07",
     "src/app/notes/upgrading-an-image-without-moving-the-animation/page.tsx": "ebd59dd38ae39da8c6a22eb2eaadc28d88f1dec620f173457a7b4387756a2281",
     "src/app/notes/uploads-and-autosave/page.tsx": "609a4e22c1084439d201b5449a1b71422827ef2de592938bcb12eed74843532f",
     "src/app/notes/what-happens-after-you-click-cancel/page.tsx": "319e2531f5f0906891258c7d2d063bd568359c1b38eb976aec2680e698d283aa",
     "src/app/opengraph-image.png/route.tsx": "7b0b3eb1b6c7e668c0114ce62d39a047cffeac6e58c6c614520a2f1976e3b3d5",
-    "src/app/page.module.css": "286a0570d44571f386adcde417d7e02e9d879adb16b5d44c3c845bbfe1d39f08",
-    "src/app/page.tsx": "3f6561e46d2759893aff324dac488c72004fd0480a5ec89d9bda912a7b63932c",
-    "src/app/resume/page.tsx": "e2ac457fade0632e0c0890adf18148b36c9171ba26d57964d1d0611dd7a5e034",
+    "src/app/page.module.css": "2c4e7c6950868110fcc7c44c82250994114a208f7daadb17e38ec1b91db5bb38",
+    "src/app/page.tsx": "eea3e07ddda37f8c7081539545138f1cb57d3a79db0889350e33e7b9c3592859",
+    "src/app/resume/page.tsx": "c9d1fa840ee8bf19ac7d09b842e18692681198024b4473cbb8776786a1d9179b",
     "src/app/riso.css": "7515d62af979bfe43b7e84af3ef6bc65ae2923a9a8f051d6327f219afec60232",
     "src/app/themes.css": "d36a9c32f842d27c7bb10db2595610278074e05a4ae0668b049cfbbd9ca6f201",
     "src/app/work/internal-tools/case.module.css": "b5acea6872ce744aa5bc1182ce07da9adacf1494ce232359c1bcaf7564386267",
@@ -195,14 +195,14 @@
     "src/components/CareerVillage.module.css": "8b237b052713f82977c86f3da65af06ade00cadbfd3756d4e5e772f69297f670",
     "src/components/CareerVillage.tsx": "6ca8ea1f104f93bcfec77516ad0c0b840a4ea7c1dc2633e4364ffb43f88c00f6",
     "src/components/ContactSection.module.css": "abd7253445bc16c64c9bfccf8baa5466a550a90cd78f0d41bea9e8e321011205",
-    "src/components/ContactSection.tsx": "c9f8b8c73248d089236d8752a5e52291ccfe6f730d6fbbd2a78252c30c09bd3e",
+    "src/components/ContactSection.tsx": "94d43ee093d02a4763985c1780a43f04afe07ca39fdb2282759795b091ea6da4",
     "src/components/DinosaurCompanion.module.css": "e75908f168794b79cdcab374635bad0093ab24926349424257a61b731e45a31e",
     "src/components/DinosaurCompanion.tsx": "7d5a0a044220f433af8f8fe7da11c2a4da8cea83df2388f5c69ee75f5771634e",
     "src/components/EngineeringDiagrams.tsx": "59057560da3ca22125de5622282b6747bf0066359260052763bcd0e68950981b",
-    "src/components/EngineeringFocus.module.css": "a7f6ce6dd17afd5c69cf943ebad280ffffa1d4cfec8e6ea44563cc2f400b6a12",
-    "src/components/EngineeringFocus.tsx": "505016e8dce1552ba0c40aba88516b483ca28d909044cee77484bf72dadeda3a",
-    "src/components/ExperienceTimeline.module.css": "c0a7335283506e752272423d683a16664cfe20e80dd2828c582044954cf5393b",
-    "src/components/ExperienceTimeline.tsx": "e5f08575a50f501ae30d8684e14bba4af923e432cf3f10ee157189ca57c14cad",
+    "src/components/EngineeringFocus.module.css": "40f8e18d6a1a26025a9970e06e1f527d219d97809cb90d74abd6e45620a02635",
+    "src/components/EngineeringFocus.tsx": "42abc8fde798894b14d2411570570dd00b3cf6fd52d79d465b5fcfabbd429566",
+    "src/components/ExperienceTimeline.module.css": "100f2a1f50e94a77f5411a81c17db8c8b9ad82b4c5a3940e2f4a24978386d9b4",
+    "src/components/ExperienceTimeline.tsx": "e1e2e631ef5a5b26a074174ab71e30dd98902e73b89198b335981536e0fd7432",
     "src/components/Header.tsx": "a565a082b78e3bd1a223399e75ee4692bff8798e7c45132939da27f79583e021",
     "src/components/HeroPortrait.module.css": "9f2e1a16ec80ec7acfb8f240322f603e3a6d1769591abe36bc8f8005e0e58330",
     "src/components/HeroPortrait.tsx": "5e32abc0caea3551f54c0a366446d5cc6fa13a66e7f0b50d8c7c251be7818900",
@@ -213,13 +213,14 @@
     "src/components/ParticleSignature.module.css": "af646f0972929b9b2fc3ff06da413809cd1c942a3a0f8a6fbcf9d239f801a3b6",
     "src/components/ParticleSignature.tsx": "43840c07963a62e0369c27b1e078af3b9bddf5e8342841efbe7c6ee230124e3b",
     "src/components/PortfolioFooter.module.css": "7768f75bce7d386162f85b44f4d64990a35f5f35532995a775b437a927a4097a",
-    "src/components/PortfolioFooter.tsx": "46f29e533fd91fc10f527aa698e6fb500ecf4909629075febb907fb57664f5dd",
+    "src/components/PortfolioAnalytics.tsx": "e322b6603e85942047052266b7e43cc754926f262c28b348a7469d3fcc422965",
+    "src/components/PortfolioFooter.tsx": "fd0e8ca1c3ec5bfb6bed5fda73e299b37aa9260f3a427939ffe0e575c6ea23dd",
     "src/components/SystemStudy.tsx": "7e6b1aac87abeffc815ed13280e93058ed4a2f2e6c5715b5dd89380056e6560c",
     "src/components/VerticalAtelier.module.css": "f2c8e5782f4dcce95454af185e06a722b4316fd5e64a0f8c94cb185e939dff48",
     "src/components/VerticalAtelier.tsx": "bf91c61f96ef6b44f79b844de20a8816fd8d5db7200d9e7b4ff99079ec1b6cdd",
     "src/components/WorkLight.module.css": "be96135b62b205be34329473678f4dff8d51d038831956e4de417e60c73060a1",
     "src/components/WorkLight.tsx": "f8152ad7af2627d26f0c491b8a1204abea8a9d86d379e6b933231230294f718f",
-    "src/content/engineering-notes.ts": "1c2bfb58cff6092cb54e20d4be0b34380e92dd37b7bfd10d23b8e1a655ee0f02",
+    "src/content/engineering-notes.ts": "35e81ae7775b3d7ee0936ac81625beaefefab5d4f7b8b8b921c4a476e1a7f95d",
     "src/content/profile.ts": "ac442a197ca7535f01a4984c34d1ac745304b106adaab48959324c4306e51f83",
     "src/content/systemStudy.ts": "634e2c6170eb53aeaf8d44fbd7b1a5edf2b29d5e5a56bba84f3b1ba25b18e99b",
     "src/content/technology-marks.ts": "37a0ea34181e6babb7287a2057f0744222de3682e8d8833934e9cc8efdd9c390",
@@ -239,7 +240,7 @@
     "src/components/PortfolioMark.tsx": "ac020d31db81557a2e3be3759af83b9c16d21f2b84cf5cff865f75f317ee3094",
     "assets/identity/og-portrait.png": "e4c2c6d2901a65fd5b80aba51c14c979853e8319556880db6278d773e303b09e"
   },
-  "revision": 246,
+  "revision": 251,
   "amendments": [
     {
       "at": "2026-11-13T15:55:59.599550+05:30",
@@ -7899,6 +7900,132 @@
         }
       ],
       "evidence": "docs/design/frozen-baseline.md#career-context--revision-246"
+    },
+    {
+      "revision": 247,
+      "at": "2026-11-29T12:49:40.000Z",
+      "scope": "Restore the mobile reading hold and keep the growing timeline marker visible during card handoffs.",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/components/ExperienceTimeline.module.css",
+          "before": "c0a7335283506e752272423d683a16664cfe20e80dd2828c582044954cf5393b",
+          "after": "100f2a1f50e94a77f5411a81c17db8c8b9ad82b4c5a3940e2f4a24978386d9b4"
+        },
+        {
+          "path": "src/components/ExperienceTimeline.tsx",
+          "before": "e5f08575a50f501ae30d8684e14bba4af923e432cf3f10ee157189ca57c14cad",
+          "after": "e1e2e631ef5a5b26a074174ab71e30dd98902e73b89198b335981536e0fd7432"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#mobile-experience-handoffs--revision-247"
+    },
+    {
+      "revision": 248,
+      "at": "2026-11-29T15:06:22.000Z",
+      "scope": "Restore the original italic AI takeaway below the Skills and tools section.",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/components/EngineeringFocus.module.css",
+          "before": "a7f6ce6dd17afd5c69cf943ebad280ffffa1d4cfec8e6ea44563cc2f400b6a12",
+          "after": "7f91b3374a944131d6df712ae027794826c330d6059e9e226ae548a0e7828451"
+        },
+        {
+          "path": "src/components/EngineeringFocus.tsx",
+          "before": "505016e8dce1552ba0c40aba88516b483ca28d909044cee77484bf72dadeda3a",
+          "after": "42abc8fde798894b14d2411570570dd00b3cf6fd52d79d465b5fcfabbd429566"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#restored-ai-takeaway--revision-248"
+    },
+    {
+      "revision": 249,
+      "at": "2026-11-29T15:32:09.564Z",
+      "scope": "Refine the existing hero typography, chapter introductions and skills hierarchy across responsive layouts.",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/app/page.module.css",
+          "before": "286a0570d44571f386adcde417d7e02e9d879adb16b5d44c3c845bbfe1d39f08",
+          "after": "2c4e7c6950868110fcc7c44c82250994114a208f7daadb17e38ec1b91db5bb38"
+        },
+        {
+          "path": "src/components/EngineeringFocus.module.css",
+          "before": "7f91b3374a944131d6df712ae027794826c330d6059e9e226ae548a0e7828451",
+          "after": "40f8e18d6a1a26025a9970e06e1f527d219d97809cb90d74abd6e45620a02635"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#portfolio-reading-layout--revision-249"
+    },
+    {
+      "revision": 250,
+      "at": "2026-11-29T15:38:49.499Z",
+      "scope": "Organize Notebook contents by topic and improve article reading and navigation.",
+      "changedFiles": 4,
+      "changes": [
+        {
+          "path": "src/app/notes/NotebookArticle.tsx",
+          "before": "c218c5b606c1a5f3d679291ffed4bb2da4f66ee53f51ea0e10d279b559f76ba2",
+          "after": "8bae0754da68daffdf738179f9e4b6fec5f41af7200932cd492dd6344b6bdca3"
+        },
+        {
+          "path": "src/app/notes/notes.module.css",
+          "before": "e68767c74010e2394aaf5f3dfc2d483f0ac37a1f35fc37e23bd7b370ded20763",
+          "after": "a6c5760e8283ade17264af4546f0d473d3fe6b01af2dffed03d1c69387899f04"
+        },
+        {
+          "path": "src/app/notes/page.tsx",
+          "before": "fc3b4c9f753a298d5c15fce99c2c25f82611affded7897bddd0467195581bc39",
+          "after": "0140f44c05e4ff6fcdc93cbdaf931dfc8f8fbf0ea81648c2dd99c06c6be8291e"
+        },
+        {
+          "path": "src/content/engineering-notes.ts",
+          "before": "1c2bfb58cff6092cb54e20d4be0b34380e92dd37b7bfd10d23b8e1a655ee0f02",
+          "after": "35e81ae7775b3d7ee0936ac81625beaefefab5d4f7b8b8b921c4a476e1a7f95d"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#notebook-reading-and-navigation--revision-250"
+    },
+    {
+      "revision": 251,
+      "at": "2026-11-29T15:53:28.637Z",
+      "scope": "Add the owner-provided Umami tracker for garudkar.in pageviews, résumé download clicks and LinkedIn clicks.",
+      "changedFiles": 5,
+      "addedFiles": 1,
+      "changes": [
+        {
+          "path": "src/app/layout.tsx",
+          "before": "ee49681d6bf2d0f524d8f0002bbe2cac7bf812ac9748aa5062a180c8513c5fca",
+          "after": "8993c95a8cd3f4644b084c2158afc3b0366fa86cef6fc47aad5368c1d1aaad8d"
+        },
+        {
+          "path": "src/app/page.tsx",
+          "before": "3f6561e46d2759893aff324dac488c72004fd0480a5ec89d9bda912a7b63932c",
+          "after": "eea3e07ddda37f8c7081539545138f1cb57d3a79db0889350e33e7b9c3592859"
+        },
+        {
+          "path": "src/app/resume/page.tsx",
+          "before": "e2ac457fade0632e0c0890adf18148b36c9171ba26d57964d1d0611dd7a5e034",
+          "after": "c9d1fa840ee8bf19ac7d09b842e18692681198024b4473cbb8776786a1d9179b"
+        },
+        {
+          "path": "src/components/ContactSection.tsx",
+          "before": "c9f8b8c73248d089236d8752a5e52291ccfe6f730d6fbbd2a78252c30c09bd3e",
+          "after": "94d43ee093d02a4763985c1780a43f04afe07ca39fdb2282759795b091ea6da4"
+        },
+        {
+          "path": "src/components/PortfolioAnalytics.tsx",
+          "before": null,
+          "after": "e322b6603e85942047052266b7e43cc754926f262c28b348a7469d3fcc422965"
+        },
+        {
+          "path": "src/components/PortfolioFooter.tsx",
+          "before": "46f29e533fd91fc10f527aa698e6fb500ecf4909629075febb907fb57664f5dd",
+          "after": "fd0e8ca1c3ec5bfb6bed5fda73e299b37aa9260f3a427939ffe0e575c6ea23dd"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#portfolio-analytics--revision-251"
     }
   ],
   "sectionFreezes": {

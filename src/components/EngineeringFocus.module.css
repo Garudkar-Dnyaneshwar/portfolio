@@ -1,12 +1,45 @@
 .strata { display:grid; gap:0; }
 .layer { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); align-items:baseline; gap:36px; padding:28px 0; border-top:1px solid var(--grid-rule,var(--soft-line)); }
 .layer dt { font-size:clamp(20px,2.5vw,32px); line-height:1.2; letter-spacing:-.04em; }
-.layer dd { display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; color:var(--muted); font-size:14px; line-height:1.7; min-width:0; }
+.layer dd { display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; color:var(--muted); font-size:.9375rem; line-height:1.6; min-width:0; }
 .tool { display:inline-flex; align-items:center; gap:7px; min-width:0; }
 .logo { display:block; flex:none; object-fit:contain; }
 :global(html[data-theme='dark']) .logo[data-monochrome] { filter:invert(1); }
 :global(html[data-theme='dark']) .logo[data-lighten] { filter:brightness(1.7); }
 .layer[data-scope-active] dt { color:var(--accent); }
+.reflection {
+  max-width:42ch;
+  margin:clamp(24px, 4vw, 56px) auto 0;
+  padding-inline:.15em;
+  color:var(--accent);
+  font-size:clamp(20px, 2.5vw, 36px);
+  font-style:italic;
+  font-weight:520;
+  line-height:1.35;
+  letter-spacing:-.025em;
+  text-align:center;
+  text-wrap:balance;
+}
+.reflection span { font-style:inherit; }
+.reflectionWord { display:inline-block; white-space:nowrap; }
+
+@supports (animation-timeline: view()) and (animation-range: cover 0% cover 50%) {
+  @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    :global(html[data-page-motion=ready]:not([data-motion=reduced])) .reflection {
+      view-timeline-name:--skills-takeaway;
+    }
+    :global(html[data-page-motion=ready]:not([data-motion=reduced])) .reflectionWord > span {
+      animation:reveal-letter steps(1, end) both;
+      animation-timeline:--skills-takeaway;
+      animation-range:cover 4% cover calc(4% + 40% * var(--letter-progress));
+    }
+  }
+}
+
+@keyframes reveal-letter {
+  from { opacity:0; }
+  to { opacity:1; }
+}
 @media(min-width:801px) { .layer:nth-child(2) { margin-left:4%; } .layer:nth-child(3) { margin-left:8%; } .layer:nth-child(4) { margin-left:12%; } }
 @media(max-width:800px) {
   .layer { grid-template-columns:1fr; gap:12px; padding-block:22px; }

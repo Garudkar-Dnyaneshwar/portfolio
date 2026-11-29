@@ -134,7 +134,7 @@ export default function Home() {
               <nav className="career-index" aria-label="Jump to a career chapter" data-appear-group>
                 {profile.experience.map(job => <a key={job.year} href={`#role-${job.year}`} data-role-link={job.year} aria-label={`${job.year}: ${job.title}`} data-appear="fade" data-draft>{job.year}</a>)}
               </nav>
-              <a className="text-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer" data-appear="fade" data-draft>Career details on LinkedIn<span className="sr-only"> (opens in a new tab)</span></a>
+              <a className="text-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer" data-portfolio-event="linkedin_click" data-appear="fade" data-draft>Career details on LinkedIn<span className="sr-only"> (opens in a new tab)</span></a>
             </div>
             <div className="career-details">
               <ExperienceTimeline>{profile.experience.map((job, i) => <CareerRole key={job.title} job={job} index={i} />)}</ExperienceTimeline>

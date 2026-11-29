@@ -17,7 +17,7 @@ export function ContactSection() {
           </p>
         </div>
         <div className={styles.panel} data-appear-group>
-          <a className={styles.link} href={profile.linkedin} target="_blank" rel="noopener noreferrer" data-appear="fade" data-draft>
+          <a className={styles.link} href={profile.linkedin} target="_blank" rel="noopener noreferrer" data-portfolio-event="linkedin_click" data-appear="fade" data-draft>
             <span className={styles.title}>Connect on LinkedIn</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3" /><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" /></svg>
             <span className="sr-only"> (opens in a new tab)</span>
