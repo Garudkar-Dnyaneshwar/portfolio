@@ -19,8 +19,17 @@ export function ExperienceTimeline({ children }: { children: ReactNode }) {
     let stackTop = 0;
     let heights: number[] = [];
     let rowGap = 0;
+    let cardGap = 0;
+    let pushed = -1;
+    let push = 0;
     let hasInteracted = false;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const clearPush = (row: HTMLLIElement) => {
+      row.style.removeProperty('--career-card-push');
+      row.style.removeProperty('--career-card-opacity');
+      row.style.removeProperty('--career-card-mask');
+    };
 
     const measure = () => {
       frame = 0;
@@ -28,7 +37,9 @@ export function ExperienceTimeline({ children }: { children: ReactNode }) {
       if (layoutDirty) {
         stackTop = Math.ceil(headerBottom + 24);
         heights = rows.map(row => row.getBoundingClientRect().height);
-        rowGap = parseFloat(getComputedStyle(element).rowGap) || 0;
+        const listStyle = getComputedStyle(element);
+        rowGap = parseFloat(listStyle.rowGap) || 0;
+        cardGap = parseFloat(listStyle.getPropertyValue('--career-card-gap')) || rowGap;
         const tallest = Math.max(...heights);
         stacking = !reducedMotion.matches && tallest + stackTop + 32 <= window.innerHeight;
         element.dataset.stacking = String(stacking);
@@ -59,7 +70,7 @@ export function ExperienceTimeline({ children }: { children: ReactNode }) {
         naturalPositions.push(naturalTop);
         // Compensate only fragment alignment, never the scroll position or
         // history entry. A pinned box still links to its original reading slot.
-        const displacement = stacking ? rect.top - naturalTop : 0;
+        const displacement = stacking ? rect.top - (index === pushed ? push : 0) - naturalTop : 0;
         rows[index].style.setProperty('--career-anchor-offset', `${displacement + stackTop - padding}px`);
         if (naturalTop <= stackTop + 1) front = index;
         naturalTop += heights[index] + rowGap;
@@ -75,6 +86,25 @@ export function ExperienceTimeline({ children }: { children: ReactNode }) {
       if (stacking) {
         next = front >= 0 ? front : (listBounds.top < window.innerHeight * .88 ? 0 : -1);
       }
+      // The extra row gap lets a card hold before the incoming card reaches it.
+      // Then move only the painted card, keeping the normal gap and native anchors.
+      const incomingTop = stacking && front >= 0 ? naturalPositions[front + 1] : undefined;
+      const previousPush = front === pushed ? push : 0;
+      const nextPush = incomingTop === undefined ? 0
+        : Math.min(0, incomingTop - cardGap - bounds[front].bottom + previousPush);
+      if (pushed >= 0 && (pushed !== front || nextPush === 0)) clearPush(rows[pushed]);
+      if (nextPush < 0 && incomingTop !== undefined) {
+        const style = rows[front].style;
+        style.setProperty('--career-card-push', `${nextPush}px`);
+        style.setProperty('--career-card-opacity', String(Math.min(1, (incomingTop - stackTop - 1) / Math.max(1, cardGap))));
+        // Soften only the edge passing beneath the navbar, leaving the rest readable.
+        const fadeStart = headerBottom - bounds[front].top + previousPush - nextPush;
+        const fadeEnd = fadeStart + 12;
+        if (fadeEnd > 0) style.setProperty('--career-card-mask', `linear-gradient(transparent ${fadeStart}px, #000 ${fadeEnd}px)`);
+        else style.removeProperty('--career-card-mask');
+      }
+      pushed = nextPush < 0 ? front : -1;
+      push = nextPush;
       rows.forEach((row, index) => {
         row.dataset.covered = String(stacking && index < front);
         // Once the incoming circle touches the accumulated dot, show one
@@ -133,6 +163,7 @@ export function ExperienceTimeline({ children }: { children: ReactNode }) {
       reducedMotion.removeEventListener('change', layout);
       rows.forEach(row => {
         delete row.dataset.active; delete row.dataset.covered; delete row.dataset.joining; delete row.dataset.dotMotion;
+        clearPush(row);
         ['--career-anchor-offset', '--stack-dot-scale', '--stack-dot-peak', '--stack-dot-from', '--first-dot-inset'].forEach(property => row.style.removeProperty(property));
       });
       chapterLinks.forEach(link => link.removeAttribute('aria-current'));

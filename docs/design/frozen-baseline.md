@@ -1240,3 +1240,27 @@ The local Open Graph and X metadata still resolve to the same 1200 × 630 PNG on
 The portfolio uses native touch scrolling and momentum on every route. This supersedes the 40% fixed travel from revision 220. On the previously deployed version, the same 240 px gesture traveled 96 px on ordinary content and 225–313 px when started on a link. The difference came from the page-wide listener, which canceled swipes selectively and replaced them with scripted movement.
 
 Local Chrome touch input and iPhone WebKit emulation checked the homepage, Notebook index and article, Internal Tools, and résumé. Chrome finished the slow swipe at 225 px on all five routes, with native momentum on quicker flicks. WebKit confirmed the absence of canceled page swipes and blocking root touch-move listeners. Its viewport checks also passed for the 75 drafting reveals, the interactive Workshop and all six career links. Typecheck and the 234-file freeze check passed. Evidence is in `.local/qa/native-touch-242/`. Physical iPhone touch feel remains unverified.
+
+## Separated Experience cards — revision 243
+
+Each incoming Experience card pushes the pinned card upward while keeping the normal spacing between them. The outgoing card fades as it leaves the stack. The career anchors use the original layout positions, and the line and dots still respond to the active role. Reduced motion and short viewports display the roles as a regular list.
+
+Local iPhone WebKit emulation at 393 × 668 maintained a 12 px gap through all five handoffs in both directions. Desktop Chrome at 1440 × 900 maintained 16 px. The six year links, the iPhone drafting reveals, reduced motion, short layout, and accessibility fallbacks were checked. Evidence is in `.local/qa/experience-separation-243/`. Physical iPhone behavior remains unverified.
+
+## Experience card reading hold — revision 244
+
+An active career card stays fully readable below the navbar for 40 px of native scrolling before the next card pushes it upward. The card fades along the top edge as it passes under the navbar. The 12 px mobile and 16 px desktop gaps still separate the cards during the handoff.
+
+Local iPhone WebKit emulation and desktop Chrome checked all five transitions in both directions, their active states, and all six year links. All 75 iPhone drafting reveals passed. Reduced motion, print, no-script, and the checked short viewport kept the plain card layout. Typecheck and the 234-file freeze check passed. Evidence is in `.local/qa/experience-hold-244/`. Physical iPhone behavior remains unverified.
+
+## One mobile Experience line — revision 245
+
+On single-column layouts through 900 px, the journey stroke bends into the Experience timeline, runs through the centers of the six role markers, and returns to the page gutter after the last card. The moving dot follows that same path. The local career stroke and parallel gutter guide disappear for the shared stretch. No-script, forced-colors, and print retain the local timeline stroke, while reduced motion uses the static shared SVG path.
+
+Local iPhone WebKit emulation checked the entry, the moving dot along the role centers, the exit toward Background, reverse scrolling, and the footer continuation. Chrome verified resize across 900 and 901 px and alignment at 320, 800, and 900 px. All 75 iPhone drafting reveals, six year links on phone and desktop, the Workshop, and the accessibility fallbacks passed. Evidence is in `.local/qa/mobile-career-thread-245/`. Physical iPhone behavior remains unverified.
+
+## Career context — revision 246
+
+The Experience introduction explains why Danny stayed at Relfor Labs. The Background introduction explains what drew him from mechanical engineering to software. Both sentences use the existing viewport reveals and paragraph typography.
+
+Typecheck passed. Local Chrome at 1440 × 900 and 320 × 740 and iPhone WebKit emulation at 393 × 668 confirmed both lines settled at 16 px without horizontal overflow or overlap. Each check confirmed the six career roles, three Background milestones, and the Follow my career destination.

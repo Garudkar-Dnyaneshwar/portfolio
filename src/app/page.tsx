@@ -119,6 +119,7 @@ export default function Home() {
             <p className="chapter-label folio-note" data-appear="fade" data-draft>Experience</p>
             <h2 id="experience-title" data-appear="heading" data-draft>The scope grew.<br /><span className="accent-phrase">The engineer stayed.</span></h2>
             <p data-appear="copy" data-draft>Six roles, from Software Engineer in 2018 to Engineering Manager today.</p>
+            <p data-appear="copy" data-draft>I stayed at Relfor Labs because each new role gave me a different kind of problem to solve.</p>
           </div>
           <div className="experience-layout">
             <div className="employer" data-appear-group>
@@ -145,6 +146,7 @@ export default function Home() {
           <div className="about-copy" data-appear-group>
             <p className="chapter-label folio-note" data-appear="fade">Background</p>
             <h2 id="about-title" data-appear="heading" data-draft>A different<br />starting point.</h2>
+            <p className={styles.backgroundContext} data-appear="copy" data-draft>I moved from mechanical engineering to software because I liked how quickly I could test an idea and build something people could use.</p>
           </div>
           <ol className="background-path" aria-label="Education and route into software" data-scroll-path="background" data-appear-group>
             {[...profile.education].reverse().map((entry) => (

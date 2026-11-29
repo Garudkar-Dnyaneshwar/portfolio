@@ -162,7 +162,7 @@
     "scripts/generate-resume.mjs": "7a2f2086217126877a91e6a6fcfff1e9a18df5b70754ebf84a394757c366a67d",
     "scripts/generate-resume.py": "1aed54dd9d4d3389003ddf142e4d8c29438a3c0e4f50a307c672fa5bd76cb6a8",
     "scripts/verify-freeze.mjs": "d3be2d5d49ee0457278a72df221a4b6d12ca3695b8f92db63c2316610fee3662",
-    "src/app/globals.css": "da6a9c14d65e49b181456563f6881f791ad05d1efa72b321098d105779c11ea0",
+    "src/app/globals.css": "045b0f0b10f22b2173c7b56aaee471e57227ccb0c0b158ddcc770457937b327a",
     "src/app/icon.png/route.tsx": "6fff644657d3e58c5544b8fb66bb489aecb762174c174f3938f2050cbc03095a",
     "src/app/layout.tsx": "ee49681d6bf2d0f524d8f0002bbe2cac7bf812ac9748aa5062a180c8513c5fca",
     "src/app/not-found.tsx": "c618530a228a504fad36aabd54536d462bcc93efc2c109508681b3eb5044968f",
@@ -182,8 +182,8 @@
     "src/app/notes/uploads-and-autosave/page.tsx": "609a4e22c1084439d201b5449a1b71422827ef2de592938bcb12eed74843532f",
     "src/app/notes/what-happens-after-you-click-cancel/page.tsx": "319e2531f5f0906891258c7d2d063bd568359c1b38eb976aec2680e698d283aa",
     "src/app/opengraph-image.png/route.tsx": "7b0b3eb1b6c7e668c0114ce62d39a047cffeac6e58c6c614520a2f1976e3b3d5",
-    "src/app/page.module.css": "1bd661be6dc90f05427a31d2d22c44c35d042c959a0a78c39abefff95243662e",
-    "src/app/page.tsx": "60284b7a20b421ec06d7f45c711f40dee43c2cb10539837973ddd6d66da2880e",
+    "src/app/page.module.css": "286a0570d44571f386adcde417d7e02e9d879adb16b5d44c3c845bbfe1d39f08",
+    "src/app/page.tsx": "3f6561e46d2759893aff324dac488c72004fd0480a5ec89d9bda912a7b63932c",
     "src/app/resume/page.tsx": "e2ac457fade0632e0c0890adf18148b36c9171ba26d57964d1d0611dd7a5e034",
     "src/app/riso.css": "7515d62af979bfe43b7e84af3ef6bc65ae2923a9a8f051d6327f219afec60232",
     "src/app/themes.css": "d36a9c32f842d27c7bb10db2595610278074e05a4ae0668b049cfbbd9ca6f201",
@@ -201,13 +201,13 @@
     "src/components/EngineeringDiagrams.tsx": "59057560da3ca22125de5622282b6747bf0066359260052763bcd0e68950981b",
     "src/components/EngineeringFocus.module.css": "a7f6ce6dd17afd5c69cf943ebad280ffffa1d4cfec8e6ea44563cc2f400b6a12",
     "src/components/EngineeringFocus.tsx": "505016e8dce1552ba0c40aba88516b483ca28d909044cee77484bf72dadeda3a",
-    "src/components/ExperienceTimeline.module.css": "1f10ed99e86ac8117bc2d26648ef79536ce94931c46da1828b4ab7fc2931b0ae",
-    "src/components/ExperienceTimeline.tsx": "5ca7043fb757475a9614eb2ee3e37b1e8a323a8add3aecc1d8a0b40efc278c51",
+    "src/components/ExperienceTimeline.module.css": "c0a7335283506e752272423d683a16664cfe20e80dd2828c582044954cf5393b",
+    "src/components/ExperienceTimeline.tsx": "e5f08575a50f501ae30d8684e14bba4af923e432cf3f10ee157189ca57c14cad",
     "src/components/Header.tsx": "a565a082b78e3bd1a223399e75ee4692bff8798e7c45132939da27f79583e021",
     "src/components/HeroPortrait.module.css": "9f2e1a16ec80ec7acfb8f240322f603e3a6d1769591abe36bc8f8005e0e58330",
     "src/components/HeroPortrait.tsx": "5e32abc0caea3551f54c0a366446d5cc6fa13a66e7f0b50d8c7c251be7818900",
     "src/components/JourneyThread.module.css": "b4a364f0765447cf89917ea35cbd80350aa310e6d5520766fd95b3e5d4a51fc7",
-    "src/components/JourneyThread.tsx": "cf169dac493deb26f1107ffaadcfaa080071eefabe7e15e9444abec1eeeeab9e",
+    "src/components/JourneyThread.tsx": "3018fd506dda70c3e6b658a3c446a009704a47df038d6c56475d3909c4086452",
     "src/components/LineArrow.tsx": "d11da2dc2fde61e816507c4645e454b327ff02f6281ad27b24a994f0f3d56c61",
     "src/components/PageMotion.tsx": "d48541ad29c761cdee93dd11abb82a9f6381dd0b5066f9b91b8a84777d815ebb",
     "src/components/ParticleSignature.module.css": "af646f0972929b9b2fc3ff06da413809cd1c942a3a0f8a6fbcf9d239f801a3b6",
@@ -239,7 +239,7 @@
     "src/components/PortfolioMark.tsx": "ac020d31db81557a2e3be3759af83b9c16d21f2b84cf5cff865f75f317ee3094",
     "assets/identity/og-portrait.png": "e4c2c6d2901a65fd5b80aba51c14c979853e8319556880db6278d773e303b09e"
   },
-  "revision": 242,
+  "revision": 246,
   "amendments": [
     {
       "at": "2026-11-13T15:55:59.599550+05:30",
@@ -7818,6 +7818,87 @@
         }
       ],
       "evidence": "docs/design/frozen-baseline.md#native-touch-scrolling--revision-242"
+    },
+    {
+      "revision": 243,
+      "at": "2026-11-29T08:02:27.000Z",
+      "scope": "Keep a visible gap between Experience cards during sticky handoffs.",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/components/ExperienceTimeline.module.css",
+          "before": "1f10ed99e86ac8117bc2d26648ef79536ce94931c46da1828b4ab7fc2931b0ae",
+          "after": "a16fbdd18f51b80213b62057ba6f16f9bc2e2b67816759c95ff54630c8158314"
+        },
+        {
+          "path": "src/components/ExperienceTimeline.tsx",
+          "before": "5ca7043fb757475a9614eb2ee3e37b1e8a323a8add3aecc1d8a0b40efc278c51",
+          "after": "1cc34ca2ff1cebb15e8a2c6f68ed978d11d9cb6bf5b690ab7f7837a46740f430"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#separated-experience-cards--revision-243"
+    },
+    {
+      "revision": 244,
+      "at": "2026-11-29T08:30:11.000Z",
+      "scope": "Give each Experience card a short reading hold and soften its exit under the navbar.",
+      "changedFiles": 3,
+      "changes": [
+        {
+          "path": "src/app/globals.css",
+          "before": "da6a9c14d65e49b181456563f6881f791ad05d1efa72b321098d105779c11ea0",
+          "after": "045b0f0b10f22b2173c7b56aaee471e57227ccb0c0b158ddcc770457937b327a"
+        },
+        {
+          "path": "src/components/ExperienceTimeline.module.css",
+          "before": "a16fbdd18f51b80213b62057ba6f16f9bc2e2b67816759c95ff54630c8158314",
+          "after": "c0a7335283506e752272423d683a16664cfe20e80dd2828c582044954cf5393b"
+        },
+        {
+          "path": "src/components/ExperienceTimeline.tsx",
+          "before": "1cc34ca2ff1cebb15e8a2c6f68ed978d11d9cb6bf5b690ab7f7837a46740f430",
+          "after": "e5f08575a50f501ae30d8684e14bba4af923e432cf3f10ee157189ca57c14cad"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#experience-card-reading-hold--revision-244"
+    },
+    {
+      "revision": 245,
+      "at": "2026-11-29T08:41:07.000Z",
+      "scope": "Route the main journey stroke and moving dot through the Experience milestone centers on single-column layouts.",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/app/page.module.css",
+          "before": "1bd661be6dc90f05427a31d2d22c44c35d042c959a0a78c39abefff95243662e",
+          "after": "79e1f98a89fbb5af0f2cf2110352a985989956fb332b433b9587e78632f435e2"
+        },
+        {
+          "path": "src/components/JourneyThread.tsx",
+          "before": "cf169dac493deb26f1107ffaadcfaa080071eefabe7e15e9444abec1eeeeab9e",
+          "after": "3018fd506dda70c3e6b658a3c446a009704a47df038d6c56475d3909c4086452"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#one-mobile-experience-line--revision-245"
+    },
+    {
+      "revision": 246,
+      "at": "2026-11-29T11:18:14.000Z",
+      "scope": "Add one first-person sentence to the Experience introduction and one to Background.",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/app/page.module.css",
+          "before": "79e1f98a89fbb5af0f2cf2110352a985989956fb332b433b9587e78632f435e2",
+          "after": "286a0570d44571f386adcde417d7e02e9d879adb16b5d44c3c845bbfe1d39f08"
+        },
+        {
+          "path": "src/app/page.tsx",
+          "before": "60284b7a20b421ec06d7f45c711f40dee43c2cb10539837973ddd6d66da2880e",
+          "after": "3f6561e46d2759893aff324dac488c72004fd0480a5ec89d9bda912a7b63932c"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#career-context--revision-246"
     }
   ],
   "sectionFreezes": {

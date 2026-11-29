@@ -31,6 +31,7 @@ type Route = {
   path: string;
   guide: string;
   drawings: Drawing[];
+  careerRail: { start: number; end: number } | null;
   start: Point;
   topOnPage: number;
   viewportHeight: number;
@@ -266,6 +267,27 @@ function drawChapterStory(
   ];
 }
 
+function plotCareerRail(chapter: HTMLElement, main: DOMRect, gutter: number, afterDrawing: number) {
+  const list = chapter.querySelector('.experience-list');
+  const year = list?.querySelector('.role-year');
+  if (!list || !year) return null;
+  const bounds = list.getBoundingClientRect();
+  const dot = getComputedStyle(year, '::before');
+  const x = year.getBoundingClientRect().left - main.left + parseFloat(dot.left) + parseFloat(dot.width) / 2;
+  const top = bounds.top - main.top;
+  const end = bounds.bottom - main.top;
+  const bend = 32;
+  const start = top - bend;
+  if (!Number.isFinite(x) || start < afterDrawing || bounds.height <= bend) return null;
+  // The end turn fits within the list's existing 64px runway after the last card.
+  return { start, end, commands: [
+    `V ${start}`,
+    `C ${gutter} ${top - bend / 2} ${x} ${top - bend / 2} ${x} ${top}`,
+    `V ${end - bend}`,
+    `C ${x} ${end - bend / 2} ${gutter} ${end - bend / 2} ${gutter} ${end}`,
+  ] };
+}
+
 function plotRoute(main: HTMLElement, chapters: HTMLElement[], landscape: HTMLImageElement | null): Route | null {
   const bounds = main.getBoundingClientRect();
   const width = main.clientWidth;
@@ -276,10 +298,12 @@ function plotRoute(main: HTMLElement, chapters: HTMLElement[], landscape: HTMLIm
   const edge = opening.left - bounds.left;
   const gutter = Math.max(12, edge - 28);
   const narrow = width <= 800;
+  const singleColumnCareer = window.matchMedia('(max-width: 900px)').matches;
   const start = { x: edge + (narrow ? 18 : 48), y: 10 };
   const path = [`M ${start.x} ${start.y}`, `H ${gutter + 10}`, `Q ${gutter} 10 ${gutter} 20`];
   const guide = [...path];
   const drawings: Drawing[] = [];
+  let careerRail: Route['careerRail'] = null;
   const add = (...commands: string[]) => {
     path.push(...commands);
     guide.push(...commands);
@@ -342,6 +366,14 @@ function plotRoute(main: HTMLElement, chapters: HTMLElement[], landscape: HTMLIm
       path.push(...drawChapterStory(chapter.id, gutter, top, Math.min(chapterBounds.width, 350), milestoneCount));
       recordDrawing(drawingStart, top + 40);
       guide.push(`M ${gutter} ${top + 82}`);
+      if (chapter.id === 'experience' && singleColumnCareer) {
+        const sharedRail = plotCareerRail(chapter, bounds, gutter, top + 82);
+        if (sharedRail) {
+          const { start, end, commands } = sharedRail;
+          add(...commands);
+          careerRail = { start, end };
+        }
+      }
       continue;
     }
 
@@ -355,7 +387,7 @@ function plotRoute(main: HTMLElement, chapters: HTMLElement[], landscape: HTMLIm
   path.push(`V ${height}`);
   const viewportHeight = document.documentElement.clientHeight;
   return {
-    width, height, path: path.join(' '), guide: guide.join(' '), drawings, start,
+    width, height, path: path.join(' '), guide: guide.join(' '), drawings, start, careerRail,
     topOnPage: bounds.top + window.scrollY,
     viewportHeight,
     closing: landscape ? plotClosingRoute(gutter, viewportHeight, bounds.bottom, landscape) : null,
@@ -389,6 +421,13 @@ export function JourneyThread() {
       if (disposed) return;
       const next = plotRoute(main, chapters, landscape);
       if (!next) return;
+      if (next.careerRail) {
+        main.style.setProperty('--career-thread-start', `${next.careerRail.start}px`);
+        main.style.setProperty('--career-thread-end', `${next.careerRail.end}px`);
+      } else {
+        main.style.removeProperty('--career-thread-start');
+        main.style.removeProperty('--career-thread-end');
+      }
       if (rideNote && next.closing) {
         const { captionStartScroll, wheelsEndScroll } = next.closing;
         rideNote.style.setProperty('--ride-caption-start', `${captionStartScroll}px`);
@@ -429,6 +468,8 @@ export function JourneyThread() {
       cancelAnimationFrame(frame);
       rideNote?.style.removeProperty('--ride-caption-start');
       rideNote?.style.removeProperty('--ride-caption-span');
+      main.style.removeProperty('--career-thread-start');
+      main.style.removeProperty('--career-thread-end');
       delete main.dataset.journeyReady;
     };
   }, []);
@@ -558,7 +599,8 @@ export function JourneyThread() {
   const rideRange = closing ? `${closing.rideStartScroll}px ${closing.endScroll}px` : '';
   return (<>
     <svg ref={element} className={styles.thread} viewBox={route ? `0 0 ${route.width} ${route.height}` : undefined}
-      preserveAspectRatio="none" aria-hidden="true" focusable="false" data-journey-thread data-continues={closing ? 'true' : undefined}>
+      preserveAspectRatio="none" aria-hidden="true" focusable="false" data-journey-thread
+      data-continues={closing ? 'true' : undefined} data-joins-career={route?.careerRail ? 'true' : undefined}>
       {route && <>
         <defs><path ref={ruler} /></defs>
         <path className={styles.base} d={route.path} vectorEffect="non-scaling-stroke" />

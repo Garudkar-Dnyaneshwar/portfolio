@@ -184,9 +184,10 @@ h2 { font-size: var(--type-section); line-height: 1.16; letter-spacing: -.025em;
 .experience-list {
   --career-rail-inset: 34px;
   --career-card-inset: clamp(16px, 2vw, 28px);
+  --career-card-gap: 16px;
   position: relative;
   display: grid;
-  gap: 16px;
+  row-gap: calc(var(--career-card-gap) + var(--career-card-hold, 0px));
   border-left: 1px solid var(--line);
   padding-left: var(--career-rail-inset);
 }
@@ -375,7 +376,7 @@ summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
   .employer h3 { font-size: 18px; }
   .employer p { font-size: 16px; margin-top: 4px; }
   .employer .text-link { margin-top: 12px; font-size: 16px; }
-  .experience-list { --career-rail-inset: 18px; --career-card-inset: 16px; gap: 12px; }
+  .experience-list { --career-rail-inset: 18px; --career-card-inset: 16px; --career-card-gap: 12px; }
   .experience-list > li { grid-template-columns: 43px minmax(0, 1fr); column-gap: 12px; }
   .role-year { --year-inset: 5px; font-size: 14px; }
   .experience-list h3 { font-size: 20px; }
