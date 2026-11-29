@@ -164,7 +164,7 @@
     "scripts/verify-freeze.mjs": "d3be2d5d49ee0457278a72df221a4b6d12ca3695b8f92db63c2316610fee3662",
     "src/app/globals.css": "da6a9c14d65e49b181456563f6881f791ad05d1efa72b321098d105779c11ea0",
     "src/app/icon.png/route.tsx": "6fff644657d3e58c5544b8fb66bb489aecb762174c174f3938f2050cbc03095a",
-    "src/app/layout.tsx": "35d0637fc6f3e958a97584f82e57de38cbd135d354c2f4e35d5e0fbf29d55880",
+    "src/app/layout.tsx": "ee49681d6bf2d0f524d8f0002bbe2cac7bf812ac9748aa5062a180c8513c5fca",
     "src/app/not-found.tsx": "c618530a228a504fad36aabd54536d462bcc93efc2c109508681b3eb5044968f",
     "src/app/notes/NotebookArticle.tsx": "c218c5b606c1a5f3d679291ffed4bb2da4f66ee53f51ea0e10d279b559f76ba2",
     "src/app/notes/can-i-restore-this-backup/page.tsx": "f9acb32d7db49e4b56fcfcbc85f1fcfc14d77270ccbe592f472363bc85635762",
@@ -236,11 +236,10 @@
     "tsconfig.json": "335ba3b4dbe95dcca7c22244c0e6559bbf585185953ac53862f4d64a7cae0131",
     "src/components/DraftingMarks.tsx": "4d4961cef690690be9b810086bf807a8e3c74320394e6e5df5b8f84e9c85b3fc",
     "src/components/DraftingMarks.module.css": "4216f3da33cf5af2757f6a011079cab5ba41787d44a0729796406b778f486fdc",
-    "src/components/MobileReadingScroll.tsx": "d1024911193a440a905c0431d20a6f23962f301e738cc2791efd877b2d186345",
     "src/components/PortfolioMark.tsx": "ac020d31db81557a2e3be3759af83b9c16d21f2b84cf5cff865f75f317ee3094",
     "assets/identity/og-portrait.png": "e4c2c6d2901a65fd5b80aba51c14c979853e8319556880db6278d773e303b09e"
   },
-  "revision": 241,
+  "revision": 242,
   "amendments": [
     {
       "at": "2026-11-13T15:55:59.599550+05:30",
@@ -7800,6 +7799,25 @@
         }
       ],
       "evidence": "docs/design/frozen-baseline.md#dotted-sharing-card-portrait-frame--revision-241"
+    },
+    {
+      "revision": 242,
+      "at": "2026-11-29T07:52:07.000Z",
+      "scope": "Restore native touch scrolling across the portfolio after inconsistent iPhone scrolling was reported.",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/app/layout.tsx",
+          "before": "35d0637fc6f3e958a97584f82e57de38cbd135d354c2f4e35d5e0fbf29d55880",
+          "after": "ee49681d6bf2d0f524d8f0002bbe2cac7bf812ac9748aa5062a180c8513c5fca"
+        },
+        {
+          "path": "src/components/MobileReadingScroll.tsx",
+          "before": "d1024911193a440a905c0431d20a6f23962f301e738cc2791efd877b2d186345",
+          "after": null
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#native-touch-scrolling--revision-242"
     }
   ],
   "sectionFreezes": {

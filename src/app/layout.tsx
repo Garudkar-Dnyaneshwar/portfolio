@@ -4,7 +4,6 @@ import Script from 'next/script';
 import './globals.css';
 import './themes.css';
 import './riso.css';
-import { MobileReadingScroll } from '@/components/MobileReadingScroll';
 import { profile } from '@/content/profile';
 import { appearanceInit, defaultPalette } from '@/lib/appearance';
 import { portfolioPath } from '@/lib/portfolio-path';
@@ -46,7 +45,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         {/* Next owns initialization before hydration, including client recovery. */}
         <Script id="portfolio-theme-init" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: appearanceInit }} />
-        <MobileReadingScroll />
         <a className="skip-link" href="#main">Skip to content</a>
         {children}
       </body>

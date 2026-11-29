@@ -1234,3 +1234,9 @@ Chrome and iPhone 13 WebKit verified the offset, settled geometry and arrow timi
 The portrait on the sharing card uses an angled teal backing with fine dots and a tilted outline with four corner marks. The approved portrait retains its colors and fades softly along its lower edge. Image comparison confirmed that all changed pixels are within the portrait area.
 
 The local Open Graph and X metadata still resolve to the same 1200 × 630 PNG on the homepage, Notes, Résumé, Internal Tools and 404. The rendered PNG is 272,372 bytes. Actual 320 px and 360 px previews and a centered 16:9 crop were checked. Typecheck passed. Evidence is in `.local/qa/og-portrait-frame-241/`.
+
+## Native touch scrolling — revision 242
+
+The portfolio uses native touch scrolling and momentum on every route. This supersedes the 40% fixed travel from revision 220. On the previously deployed version, the same 240 px gesture traveled 96 px on ordinary content and 225–313 px when started on a link. The difference came from the page-wide listener, which canceled swipes selectively and replaced them with scripted movement.
+
+Local Chrome touch input and iPhone WebKit emulation checked the homepage, Notebook index and article, Internal Tools, and résumé. Chrome finished the slow swipe at 225 px on all five routes, with native momentum on quicker flicks. WebKit confirmed the absence of canceled page swipes and blocking root touch-move listeners. Its viewport checks also passed for the 75 drafting reveals, the interactive Workshop and all six career links. Typecheck and the 234-file freeze check passed. Evidence is in `.local/qa/native-touch-242/`. Physical iPhone touch feel remains unverified.
