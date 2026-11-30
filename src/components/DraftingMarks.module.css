@@ -35,7 +35,7 @@
   inset: -4px 0 auto;
   transform-origin: right;
 }
-.cursor { inset: 100% auto auto 100%; }
+.cursor { display: none; inset: 100% auto auto 100%; }
 .cursor svg { display: block; transform: translate(-3px, -2px); }
 
 .pointerPaint { position: absolute; pointer-events: none; }
@@ -93,12 +93,13 @@
   .selection { animation: size-selection var(--draft-duration) var(--draft-easing) var(--draft-delay) both; }
   .frame { animation: show-frame var(--draft-duration) linear var(--draft-delay) both; }
   .guide { animation: draw-guide var(--draft-duration) var(--draft-easing) var(--draft-delay) both; }
-  .marks {
-    animation: lift-launch var(--draft-duration) steps(1) var(--draft-delay) both;
+  .marks[data-draft-pointer='active'] {
+    z-index: 21;
   }
-  .cursor {
+  .marks[data-draft-pointer='active'] .cursor {
+    display: block;
     transform-origin: top left;
-    animation: launch-pointer var(--draft-duration) cubic-bezier(.38, 0, .3, 1) var(--draft-delay) both;
+    animation: launch-pointer 550ms cubic-bezier(.38, 0, .3, 1) var(--draft-pointer-delay) both;
   }
 }
 
@@ -121,14 +122,10 @@
   47%, 68% { opacity: .68; transform: scaleX(1); }
   95%, 100% { opacity: 0; transform: scaleX(1); }
 }
-@keyframes lift-launch {
-  0% { z-index: 21; }
-  35%, 100% { z-index: 3; }
-}
 @keyframes launch-pointer {
   0% { opacity: 0; transform: translate(var(--draft-from-x, 0px), var(--draft-from-y, 0px)) scale(.65); }
   4%, 10% { opacity: 1; transform: translate(var(--draft-from-x, 0px), var(--draft-from-y, 0px)) scale(.88); }
-  22% { opacity: 1; transform: translate(calc(var(--draft-from-x, 0px) * .32), calc(var(--draft-from-y, 0px) * .48 - 10px)); }
-  34%, 84% { opacity: 1; transform: translate(0, 0); }
+  40% { opacity: 1; transform: translate(calc(var(--draft-from-x, 0px) * .32), calc(var(--draft-from-y, 0px) * .48 - 10px)); }
+  68%, 84% { opacity: 1; transform: translate(0, 0); }
   100% { opacity: 0; transform: translate(0, 0); }
 }

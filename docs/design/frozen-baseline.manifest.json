@@ -206,10 +206,10 @@
     "src/components/Header.tsx": "a565a082b78e3bd1a223399e75ee4692bff8798e7c45132939da27f79583e021",
     "src/components/HeroPortrait.module.css": "9f2e1a16ec80ec7acfb8f240322f603e3a6d1769591abe36bc8f8005e0e58330",
     "src/components/HeroPortrait.tsx": "5e32abc0caea3551f54c0a366446d5cc6fa13a66e7f0b50d8c7c251be7818900",
-    "src/components/JourneyThread.module.css": "b4a364f0765447cf89917ea35cbd80350aa310e6d5520766fd95b3e5d4a51fc7",
-    "src/components/JourneyThread.tsx": "3018fd506dda70c3e6b658a3c446a009704a47df038d6c56475d3909c4086452",
+    "src/components/JourneyThread.module.css": "a31aa270e92e8ceae64d60b1ddfaef99c68d6fd2868dc1951a4bda035918d04e",
+    "src/components/JourneyThread.tsx": "a59eaed63aaaf081131d213f82e5aa3a658a4e4994a02c26d00953c8bd8b91ac",
     "src/components/LineArrow.tsx": "d11da2dc2fde61e816507c4645e454b327ff02f6281ad27b24a994f0f3d56c61",
-    "src/components/PageMotion.tsx": "d48541ad29c761cdee93dd11abb82a9f6381dd0b5066f9b91b8a84777d815ebb",
+    "src/components/PageMotion.tsx": "87da72793228277ea41756680056e52d785dffba25bbad9ed3891b962221d21e",
     "src/components/ParticleSignature.module.css": "af646f0972929b9b2fc3ff06da413809cd1c942a3a0f8a6fbcf9d239f801a3b6",
     "src/components/ParticleSignature.tsx": "43840c07963a62e0369c27b1e078af3b9bddf5e8342841efbe7c6ee230124e3b",
     "src/components/PortfolioFooter.module.css": "7768f75bce7d386162f85b44f4d64990a35f5f35532995a775b437a927a4097a",
@@ -235,12 +235,12 @@
     "src/lib/portraitMosaic.ts": "817833efd6cf39c54528947fe79ed55017407930107fd427837a60b296e45dc3",
     "src/lib/systemScene.ts": "1d1051e9bd77526fe5da565c51c22643a3c4dad87291993f5e8e128a1d9b4ece",
     "tsconfig.json": "335ba3b4dbe95dcca7c22244c0e6559bbf585185953ac53862f4d64a7cae0131",
-    "src/components/DraftingMarks.tsx": "4d4961cef690690be9b810086bf807a8e3c74320394e6e5df5b8f84e9c85b3fc",
-    "src/components/DraftingMarks.module.css": "4216f3da33cf5af2757f6a011079cab5ba41787d44a0729796406b778f486fdc",
+    "src/components/DraftingMarks.tsx": "7e7c034acdebe5f53777af264f00e9c82a5851996a3b3275817a814255377b4d",
+    "src/components/DraftingMarks.module.css": "ac4a51017d5303dd40167d6a2b33d94e9032958af10b769068a6d7a25ee874fc",
     "src/components/PortfolioMark.tsx": "ac020d31db81557a2e3be3759af83b9c16d21f2b84cf5cff865f75f317ee3094",
     "assets/identity/og-portrait.png": "e4c2c6d2901a65fd5b80aba51c14c979853e8319556880db6278d773e303b09e"
   },
-  "revision": 251,
+  "revision": 253,
   "amendments": [
     {
       "at": "2026-11-13T15:55:59.599550+05:30",
@@ -8026,6 +8026,49 @@
         }
       ],
       "evidence": "docs/design/frozen-baseline.md#portfolio-analytics--revision-251"
+    },
+    {
+      "revision": 252,
+      "at": "2026-11-29T20:23:59.482Z",
+      "scope": "Match the theme accent, opacity and line width across the scroll drawing’s footer join.",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/components/JourneyThread.module.css",
+          "before": "b4a364f0765447cf89917ea35cbd80350aa310e6d5520766fd95b3e5d4a51fc7",
+          "after": "a31aa270e92e8ceae64d60b1ddfaef99c68d6fd2868dc1951a4bda035918d04e"
+        },
+        {
+          "path": "src/components/JourneyThread.tsx",
+          "before": "3018fd506dda70c3e6b658a3c446a009704a47df038d6c56475d3909c4086452",
+          "after": "a59eaed63aaaf081131d213f82e5aa3a658a4e4994a02c26d00953c8bd8b91ac"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#footer-scroll-line-color--revision-252"
+    },
+    {
+      "revision": 253,
+      "at": "2026-11-30T04:05:22.139Z",
+      "scope": "Show one drafting cursor at a time while viewport boxes and content keep revealing.",
+      "changedFiles": 3,
+      "changes": [
+        {
+          "path": "src/components/DraftingMarks.module.css",
+          "before": "4216f3da33cf5af2757f6a011079cab5ba41787d44a0729796406b778f486fdc",
+          "after": "ac4a51017d5303dd40167d6a2b33d94e9032958af10b769068a6d7a25ee874fc"
+        },
+        {
+          "path": "src/components/DraftingMarks.tsx",
+          "before": "4d4961cef690690be9b810086bf807a8e3c74320394e6e5df5b8f84e9c85b3fc",
+          "after": "7e7c034acdebe5f53777af264f00e9c82a5851996a3b3275817a814255377b4d"
+        },
+        {
+          "path": "src/components/PageMotion.tsx",
+          "before": "d48541ad29c761cdee93dd11abb82a9f6381dd0b5066f9b91b8a84777d815ebb",
+          "after": "87da72793228277ea41756680056e52d785dffba25bbad9ed3891b962221d21e"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#single-drafting-arrow--revision-253"
     }
   ],
   "sectionFreezes": {

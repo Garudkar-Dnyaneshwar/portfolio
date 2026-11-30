@@ -1,9 +1,11 @@
+.thread, .closing { --journey-ink-opacity:.86; }
 .thread { position:absolute; inset:0; width:100%; height:100%; z-index:3; pointer-events:none; overflow:visible; fill:none; stroke-linejoin:round; }
 .base, .guide { stroke:var(--grid-rule); stroke-width:1; }
 .guide { display:none; }
 .endpoint { stroke:var(--line); stroke-width:1; }
 .progress, .tip { display:none; stroke:var(--accent); stroke-linecap:round; }
-.progress { stroke-width:2; opacity:.86; }
+.progress, .wheelStroke { stroke-width:2; }
+.progress { opacity:var(--journey-ink-opacity); }
 .tip { stroke-width:6; }
 .dots { display:none; fill:var(--accent); stroke:var(--background); stroke-width:1; }
 .headlightCore { display:none; fill:#fff3d9; }
@@ -17,14 +19,14 @@
   pointer-events:none;
   fill:none;
 }
-.closingStart { stop-color:var(--accent); }
-.closingRoad { stop-color:color-mix(in srgb,var(--accent) 30%,#fff2cb); }
 .wheelStroke, .approachStroke, .roadTrail {
+  stroke:var(--accent);
+  opacity:var(--journey-ink-opacity);
   stroke-linecap:round;
   stroke-linejoin:round;
   stroke-dasharray:1 1;
 }
-.wheelStroke, .approachStroke { stroke-width:2.75; }
+.approachStroke { stroke-width:2.75; }
 .wheelHubs { stroke:var(--accent); stroke-width:5; stroke-linecap:round; }
 .roadTrail { stroke-width:2.25; }
 .motorbike {
@@ -135,17 +137,17 @@
   to { stroke-dashoffset:-.99996; opacity:var(--route-tip-end-opacity,1); }
 }
 @keyframes draw-wheels {
-  from { stroke-dashoffset:1; opacity:.96; }
-  to { stroke-dashoffset:0; opacity:.96; }
+  from { stroke-dashoffset:1; }
+  to { stroke-dashoffset:0; }
 }
-@keyframes reveal-hubs { from { opacity:0; } to { opacity:.96; } }
+@keyframes reveal-hubs { from { opacity:0; } to { opacity:var(--journey-ink-opacity); } }
 @keyframes meet-road {
   0% { stroke-dashoffset:1; opacity:0; }
-  15% { opacity:.96; }
-  86%, 100% { stroke-dashoffset:0; opacity:.96; }
+  15% { opacity:var(--journey-ink-opacity); }
+  86%, 100% { stroke-dashoffset:0; opacity:var(--journey-ink-opacity); }
 }
 @keyframes recede {
-  0%, 22% { opacity:.96; }
+  0%, 22% { opacity:var(--journey-ink-opacity); }
   75%, 100% { opacity:.68; }
 }
 @keyframes ride-road {

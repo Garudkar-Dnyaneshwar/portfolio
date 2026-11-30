@@ -1292,3 +1292,15 @@ Local Chrome at 1440 px and iPhone WebKit emulation at 390 px exercised all elev
 Umami loads after hydration on garudkar.in. Pageviews cover the portfolio and Notebook by route. The two custom events count clicks on the résumé PDF download and LinkedIn links. The click listener leaves the browser in charge of navigation and downloading. The tracker excludes query strings and fragments, including those in referrers, and respects the browser's Do Not Track signal when available.
 
 Local Chrome verified that the normal preview sends no analytics traffic. The same running portfolio under a loopback mapping for garudkar.in loaded the real Umami script and produced four pageviews and the expected five click events. The PDF downloaded by keyboard and all four LinkedIn links reached their destination URL. The gateway requests were captured locally to keep test traffic out of the owner dashboard. The production deployment and dashboard readback are pending. Evidence is in `.local/qa/analytics-251/`.
+
+## Footer scroll line color — revision 252
+
+The scroll drawing uses the active theme accent from the page gutter through the footer wheels and the road. The vertical strokes share the same width and opacity at the join. The approach stroke still recedes once the rider moves, and the headlight keeps its warm glow.
+
+Local iPhone WebKit emulation at 393 × 560 reproduced the pale footer stroke and confirmed the fix. Chrome at 1440 × 900 in dark mode and at 320 × 640 in light mode verified the matching paint and aligned join. Bike and trail progress matched during the ride, reverse scrolling restored the wheel line, and reduced motion kept the footer links available. Evidence is in `.local/qa/footer-ink-252/`.
+
+## Single drafting arrow — revision 253
+
+The DG logo launches one visible arrow at a time. It follows the first box as it opens, then hands off to a box still near the start of its reveal. Each box and its content keep their original timing. Fast scrolling can cut an arrow's flight short when its target leaves the viewport.
+
+The local homepage showed a maximum of one visible arrow in Chrome at 1440 × 900 and iPhone WebKit emulation at 390 × 664, with two measured DG launches in each opening and multiple boxes drawing concurrently. Chrome and WebKit checked Experience navigation and rapid scrolling. Neon at 320 × 640, a direct Glitch Experience link, reduced motion, forced colors and JavaScript-disabled reading also passed. Screenshots and sampled frame evidence are in `.local/qa/drafting-pointer-253/`.

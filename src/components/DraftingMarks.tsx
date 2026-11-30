@@ -46,7 +46,7 @@ export function DraftingMarks() {
               <span className={styles.frame}>
                 <span /><span /><span /><span />
               </span>
-              <span className={styles.cursor}>{pointer}</span>
+              <span className={styles.cursor} data-draft-cursor>{pointer}</span>
             </span>
             <span className={styles.guide} />
           </span>

@@ -76,6 +76,7 @@ export function PageMotion() {
     const draftSource = document.querySelector('[data-draft-source]');
     const draftCanvas = draftSource?.parentElement;
     const activeDrafts = new Map<HTMLElement, HTMLElement>();
+    let activeDraftPointer: HTMLElement | undefined;
     let disposed = false;
     const reduceEntrances = () => motion.matches || forcedColors.matches || document.documentElement.dataset.motion === 'reduced';
     const observer = new IntersectionObserver(entries => {
@@ -87,7 +88,9 @@ export function PageMotion() {
       element.dataset.entry = 'shown';
       animations.get(element)?.cancel();
       animations.delete(element);
-      activeDrafts.get(element)?.remove();
+      const mark = activeDrafts.get(element);
+      if (mark === activeDraftPointer) activeDraftPointer = undefined;
+      mark?.remove();
       activeDrafts.delete(element);
       entrances.unobserve(element);
     };
@@ -254,6 +257,13 @@ export function PageMotion() {
     const backgroundHorizontal = window.matchMedia('(min-width: 801px)');
     let pathFrame = 0;
     const clamp = (value: number) => Math.max(0, Math.min(1, value));
+    const finishDraftPointer = (event: AnimationEvent) => {
+      const cursor = event.target;
+      if (!(cursor instanceof HTMLElement) || !cursor.hasAttribute('data-draft-cursor') || !activeDraftPointer?.contains(cursor)) return;
+      activeDraftPointer.dataset.draftPointer = 'done';
+      activeDraftPointer = undefined;
+      schedulePaths();
+    };
     const measurePaths = () => {
       pathFrame = 0;
       if (document.hidden) return;
@@ -300,6 +310,19 @@ export function PageMotion() {
           mark.style.height = `${Math.min(viewportHeight, bounds.bottom + 24) - top}px`;
           mark.style.visibility = 'visible';
         });
+        if (!activeDraftPointer && originBounds) {
+          for (const { element, mark } of draftBounds) {
+            const animation = animations.get(element);
+            if (!animation || mark.dataset.draftPointer || typeof animation.currentTime !== 'number') continue;
+            const elapsed = animation.currentTime - (animation.effect?.getTiming().delay ?? 0);
+            // Pass over frames that are already drawing so the cursor can still start at DG.
+            if (elapsed > 230) continue;
+            mark.style.setProperty('--draft-pointer-delay', `${Math.max(0, -elapsed)}ms`);
+            mark.dataset.draftPointer = 'active';
+            activeDraftPointer = mark;
+            break;
+          }
+        }
       }
       paths.forEach(({ element, steps }, pathIndex) => {
         const progress = readings[pathIndex];
@@ -325,6 +348,7 @@ export function PageMotion() {
     // A reveal can translate a path without resizing it; settle its reading
     // after that transition as well as after native scroll/resize events.
     document.addEventListener('transitionend', schedulePaths);
+    draftCanvas?.addEventListener('animationend', finishDraftPointer);
     measurePaths();
 
     const resets: Array<() => void> = [];
@@ -423,6 +447,7 @@ export function PageMotion() {
       cancelAnimationFrame(pathFrame);
       pathResize.disconnect();
       document.removeEventListener('transitionend', schedulePaths);
+      draftCanvas?.removeEventListener('animationend', finishDraftPointer);
       paths.forEach(({ element, steps }) => {
         element.style.removeProperty('--path-progress');
         steps.forEach(step => {

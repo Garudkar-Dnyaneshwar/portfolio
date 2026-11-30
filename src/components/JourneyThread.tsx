@@ -17,8 +17,6 @@ type ClosingRoute = {
   approach: string;
   road: string;
   roadOcclusion: string;
-  roadStart: number;
-  roadEnd: number;
   startScroll: number;
   captionStartScroll: number;
   wheelsEndScroll: number;
@@ -148,8 +146,6 @@ function plotClosingRoute(gutter: number, viewport: number, mainBottom: number, 
       silhouette([[1060, 372], [1122, 372], [1124, 391], [1126, 396], [1129, 401], [1134, 405], [1139, 408], [1060, 408]]),
       silhouette([[1084, 429], [1098, 432], [1107, 434], [1110, 434], [1116, 432], [1122, 435], [1126, 440], [1124, 443], [1121, 446], [1119, 449], [1124, 454], [1084, 456]]),
     ].join(' '),
-    roadStart,
-    roadEnd,
     startScroll,
     captionStartScroll,
     wheelsEndScroll,
@@ -623,12 +619,6 @@ export function JourneyThread() {
         } as CSSProperties}
         aria-hidden="true" focusable="false" data-journey-closing>
         <defs>
-          <linearGradient id={closingInk} gradientUnits="userSpaceOnUse" x1={0} y1={0} x2={0} y2={closing.roadEnd}>
-            <stop offset={0} className={styles.closingStart} />
-            <stop offset={Math.min(.60, closing.roadStart / closing.roadEnd)} className={styles.closingStart} />
-            <stop offset={closing.roadStart / closing.roadEnd} className={styles.closingRoad} />
-            <stop offset={1} className={styles.closingRoad} stopOpacity={.72} />
-          </linearGradient>
           <radialGradient id={`${closingInk}-headlight`} cx=".25" cy=".5" r=".65">
             <stop stopColor="#fff2d2" stopOpacity=".62" />
             <stop offset=".48" stopColor="#fff2d2" stopOpacity=".24" />
@@ -644,17 +634,17 @@ export function JourneyThread() {
             <path d={`M 0 0 H ${route.width} V ${closing.height} H 0 Z ${closing.roadOcclusion}`} clipRule="evenodd" />
           </clipPath>
         </defs>
-        <path ref={wheelPath} className={styles.wheelStroke} d={closing.wheels} stroke={`url(#${closingInk})`}
+        <path ref={wheelPath} className={styles.wheelStroke} d={closing.wheels}
           style={{ animationRange: `${closing.startScroll}px ${closing.wheelsEndScroll}px, ${rideRange}` }}
           pathLength={1} vectorEffect="non-scaling-stroke" data-ride-wheels />
         <path className={styles.wheelHubs} d={closing.wheelHubs}
           style={{ animationRange: `${closing.captionStartScroll}px ${closing.wheelsEndScroll}px, ${rideRange}` }}
           vectorEffect="non-scaling-stroke" />
-        <path ref={approachPath} className={styles.approachStroke} d={closing.approach} stroke={`url(#${closingInk})`}
+        <path ref={approachPath} className={styles.approachStroke} d={closing.approach}
           style={{ animationRange: `${closing.wheelsEndScroll}px ${closing.rideStartScroll}px, ${rideRange}` }}
           pathLength={1} vectorEffect="non-scaling-stroke" />
         <g clipPath={`url(#${closingInk}-visible-road)`}>
-          <path className={styles.roadTrail} d={closing.road} stroke={`url(#${closingInk})`} pathLength={1} vectorEffect="non-scaling-stroke" data-road-trail />
+          <path className={styles.roadTrail} d={closing.road} pathLength={1} vectorEffect="non-scaling-stroke" data-road-trail />
           <g className={styles.motorbike} style={{ offsetPath: `path("${closing.road}")` }} data-road-bike>
             <g className={styles.motorbikePerspective}>
               <use href={`#${closingInk}-rider`} className={styles.riderRight} data-road-rider="right" />
