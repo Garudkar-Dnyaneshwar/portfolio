@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { defaultPalette, isPalette, palettes, rememberSettledPalette, tabPaletteKey, type Palette } from '@/lib/appearance';
+import { hapticPreference, supportsHaptics } from '@/lib/haptics';
+import { playHomepageOpening } from '@/lib/homepageOpening';
 import { DinosaurArtwork, DinosaurCompanion } from './DinosaurCompanion';
 import styles from './AppearanceControls.module.css';
 
@@ -9,9 +11,11 @@ export function AppearanceControls({ companion = false }: { companion?: boolean 
   const [light, setLight] = useState(false);
   const [paused, setPaused] = useState(false);
   const [ready, setReady] = useState(false);
+  const [replayAvailable, setReplayAvailable] = useState(false);
   const [palette, setPalette] = useState<Palette>(defaultPalette);
   const picker = useRef<HTMLDetailsElement>(null);
   const trigger = useRef<HTMLElement>(null);
+  const stopReplay = useRef<(() => void) | undefined>(undefined);
 
   useEffect(() => {
     const media = matchMedia('(prefers-color-scheme: light)');
@@ -54,6 +58,25 @@ export function AppearanceControls({ companion = false }: { companion?: boolean 
     };
   }, []);
 
+  useEffect(() => {
+    if (!companion) return;
+    const media = hapticPreference();
+    const sync = () => setReplayAvailable(supportsHaptics());
+    sync();
+    media.addEventListener('change', sync);
+    return () => {
+      media.removeEventListener('change', sync);
+      stopReplay.current?.();
+    };
+  }, [companion]);
+
+  const replayOpening = () => {
+    if (!supportsHaptics() || stopReplay.current) return;
+    if (picker.current) picker.current.open = false;
+    trigger.current?.focus({ preventScroll: true });
+    stopReplay.current = playHomepageOpening(() => { stopReplay.current = undefined; }, true);
+  };
+
   const choosePalette = (choice: Palette) => {
     const root = document.documentElement;
     if (root.dataset.palette !== choice) root.dataset.palette = choice;
@@ -90,7 +113,7 @@ export function AppearanceControls({ companion = false }: { companion?: boolean 
           const direction = event.key === 'ArrowUp' || event.key === 'ArrowLeft' ? -1
             : event.key === 'ArrowDown' || event.key === 'ArrowRight' ? 1 : 0;
           if (!direction) return;
-          const options = Array.from(event.currentTarget.querySelectorAll('button'));
+          const options = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('button[aria-pressed]'));
           const current = options.findIndex(option => option === event.target);
           if (current < 0) return;
           event.preventDefault();
@@ -98,6 +121,8 @@ export function AppearanceControls({ companion = false }: { companion?: boolean 
           next.focus();
           next.click();
         }}>
+          {replayAvailable && <button type="button" className={styles.replayOpening}
+            onClick={event => { if (event.nativeEvent.isTrusted) replayOpening(); }}>Replay opening</button>}
           {palettes.map(option => <button type="button" className={styles.paletteOption} key={option.id}
             disabled={!ready} aria-pressed={palette === option.id} onClick={() => choosePalette(option.id)}>
             <span className={styles.swatch} data-swatch={option.id} aria-hidden="true" />

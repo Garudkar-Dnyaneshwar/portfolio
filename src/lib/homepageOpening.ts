@@ -1,4 +1,5 @@
 import { rememberSettledPalette } from './appearance';
+import { playHaptic } from './haptics';
 import { scrollLineDotRadius } from './journeyDots';
 import {
   rippleSpringDamping, rippleSpringStiffness, sampleTapRipple, tapRippleDuration, tapRippleSpeed,
@@ -52,7 +53,7 @@ export const homepageOpeningInit = `(() => {
 })()`;
 
 /** Join the temporary opening dot to the real start of the scroll drawing. */
-export function playHomepageOpening(onReady: () => void) {
+export function playHomepageOpening(onReady: () => void, replay = false) {
   const root = document.documentElement;
   const veil = document.querySelector<HTMLElement>('[data-opening-veil]');
   const backdrop = veil?.querySelector('[data-opening-backdrop]');
@@ -63,7 +64,16 @@ export function playHomepageOpening(onReady: () => void) {
   const surface = dot?.querySelector('[data-opening-surface]');
   const route = document.querySelector('[data-journey-thread]');
   const motion = window.matchMedia(openingMotion);
-  const openingRequestedAt = root.dataset.homepageOpening;
+  if (replay) {
+    if (!veil || !dot || !route || !motion.matches || root.dataset.motion === 'reduced'
+      || document.hidden || root.dataset.pageMotion !== 'ready' || root.hasAttribute('data-homepage-opening')) return;
+    if (window.scrollY > 12 && location.hash !== '#main') {
+      history.pushState(history.state, '', '#main');
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    root.dataset.homepageOpening = 'replaying';
+  }
+  const openingRequestedAt = replay ? String(performance.now()) : root.dataset.homepageOpening;
   const startDeadline = Number(openingRequestedAt) + openingStartBudget;
   const remaining = startDeadline - performance.now();
   if (!veil || !backdrop || !dot || !route || !motion.matches || root.dataset.motion === 'reduced'
@@ -113,7 +123,7 @@ export function playHomepageOpening(onReady: () => void) {
     observer.disconnect();
     window.clearTimeout(deadline);
     // The bootstrap timeout only releases an opening that never started.
-    root.dataset.homepageOpening = 'playing';
+    root.dataset.homepageOpening = replay ? 'replaying' : 'playing';
     deadline = window.setTimeout(finish, openingDuration + 120);
 
     const at = (time: number) => time / openingDuration;
@@ -268,6 +278,7 @@ export function playHomepageOpening(onReady: () => void) {
       const paintRipple = () => {
         const age = Number(droplet?.currentTime) - impact * openingDuration;
         if (age > lastAge) {
+          if (!lastAge && age < 80) playHaptic('impact');
           ctx.clearRect(0, 0, width, height);
           if (age >= tapRippleDuration + 120) return;
 
@@ -329,10 +340,12 @@ export function playHomepageOpening(onReady: () => void) {
   motion.addEventListener('change', finish, { signal });
   observer.observe(route, { childList: true });
   startOpening();
+  if (signal.aborted) return;
   return () => {
     cleanup();
     // React can restart this effect in development while the viewport is still eligible.
-    if (root.dataset.homepageOpening === 'playing') {
+    if (replay) delete root.dataset.homepageOpening;
+    else if (root.dataset.homepageOpening === 'playing') {
       if (openingRequestedAt && performance.now() < startDeadline) root.dataset.homepageOpening = openingRequestedAt;
       else delete root.dataset.homepageOpening;
     }

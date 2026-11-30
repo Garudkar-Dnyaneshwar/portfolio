@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { pulseForTouch } from '@/lib/haptics';
 import {
   rippleSpringDamping, rippleSpringStiffness, sampleRippleWave, sampleTapRipple, tapRippleDuration,
 } from '@/lib/rippleWave';
@@ -220,6 +221,7 @@ export function ParticleSignature({ name, variant = 'footer', id }: { name: stri
     const up = (event: PointerEvent) => {
       if (touchStart?.id === event.pointerId && Math.hypot(event.clientX - touchStart.x, event.clientY - touchStart.y) < 10) {
         ripple = { ...position(event), start: performance.now() }; requestDraw();
+        pulseForTouch(event);
       }
       touchStart = null;
       // A drag that ends without a tap should still resume idle motion.

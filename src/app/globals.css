@@ -64,7 +64,7 @@ ol, ul { padding: 0; list-style: none; }
 .wordmark:focus-visible { outline-offset: 2px; }
 @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   html[data-homepage-opening] { --opening-fallback-duration: 1480ms; }
-  html[data-homepage-opening='playing'] { --opening-fallback-duration: 3400ms; }
+  html:is([data-homepage-opening='playing'], [data-homepage-opening='replaying']) { --opening-fallback-duration: 3400ms; }
   html:not([data-page-motion='ready'], [data-motion='reduced']) [data-angle-scene='opening'] [data-draft]:not(:focus-within) {
     animation: opening-static-fallback var(--opening-fallback-duration, 1100ms) step-end both;
   }
@@ -72,8 +72,8 @@ ol, ul { padding: 0; list-style: none; }
   /* Accent paths move in SVG viewBox units. This travels about 8px at header size. */
   .site-header .wordmark [data-mark-accent='rounded'] { --accent-offset: -215px; --accent-delay: 0ms; }
   .site-header .wordmark [data-mark-accent='square'] { --accent-offset: 215px; --accent-delay: 140ms; }
-  html[data-homepage-opening]:not([data-motion='reduced']) .site-header .wordmark [data-mark-accent] { opacity: 0; }
-  html:not([data-motion='reduced'], [data-homepage-opening]) .site-header .wordmark [data-mark-accent] {
+  html[data-homepage-opening]:not([data-motion='reduced'], [data-homepage-opening='replaying']) .site-header .wordmark [data-mark-accent] { opacity: 0; }
+  html:not([data-motion='reduced']):is(:not([data-homepage-opening]), [data-homepage-opening='replaying']) .site-header .wordmark [data-mark-accent] {
     animation: assemble-mark-accent 1000ms linear var(--accent-delay) both;
   }
 }

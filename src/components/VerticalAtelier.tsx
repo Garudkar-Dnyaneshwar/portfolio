@@ -1,6 +1,7 @@
 'use client';
 
 import { LineArrow } from '@/components/LineArrow';
+import { pulseForTouch } from '@/lib/haptics';
 import { portfolioPath } from '@/lib/portfolio-path';
 import { type CSSProperties, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { profile } from '@/content/profile';
@@ -245,7 +246,7 @@ export function VerticalAtelier() {
     });
   }, []);
   useEffect(() => () => cancelAnimationFrame(revealFrame.current), []);
-  const choose = useCallback((index: number, reveal = false, area?: EducationArea, guided = false) => {
+  const choose = useCallback((index: number, reveal = false, area?: EducationArea, guided = false, tap?: Event) => {
     if (!guided) pauseTour();
     scrollReturnUntil.current = 0;
     const current = selectionRef.current;
@@ -254,6 +255,7 @@ export function VerticalAtelier() {
       if (reveal) revealScene('rooms');
       return;
     }
+    if (tap) pulseForTouch(tap);
     const next: WorldSelection = { room: index, object: -1, revealed: false, tablePage: 0, educationArea: nextArea };
     const remembered = savedViews.current.get(viewKey(next));
     selectionRef.current = next;
@@ -405,12 +407,13 @@ export function VerticalAtelier() {
       window.removeEventListener('popstate', clearIntent);
     };
   }, [choose]);
-  const inspect = useCallback((index: number, reveal = true) => {
+  const inspect = useCallback((index: number, reveal = true, tap?: Event) => {
     const room = objects[index]?.room;
     if (room === undefined) return;
     pauseTour();
     const previousRoom = selectionRef.current.room;
     const alreadyInspected = selectionRef.current.object === index;
+    if (tap && !alreadyInspected) pulseForTouch(tap);
     const nextArea = index === 1 || (index === staircaseObject && previousRoom === 0 && selectionRef.current.educationArea === 'cdac') ? 'cdac' : 'college';
     const next: WorldSelection = { room, object: index, revealed: false, tablePage: 0, educationArea: nextArea };
     const remembered = savedViews.current.get(viewKey(next));
@@ -600,7 +603,7 @@ export function VerticalAtelier() {
     ? `#role-${['2018', '2019', '2022', '2021'][inspected - 2]}` : chapter?.link ?? '#experience');
   const storyAction = caseLink?.action ?? (futureView ? 'Let’s connect' : chapter?.action ?? 'Read my experience');
   const boardControls = <div className={styles.boardStory}>
-    <div role="group" aria-label="Requirements workflow stages">{boardSteps.map((step, i) => <button type="button" key={step.label} aria-pressed={boardStep === i} onClick={event => { updateBoardStep(i); engine.current?.setBoardStep(i); if (event.detail > 0) revealScene(); }}>{step.label}</button>)}</div>
+    <div role="group" aria-label="Requirements workflow stages">{boardSteps.map((step, i) => <button type="button" key={step.label} aria-pressed={boardStep === i} onClick={event => { if (boardStep !== i) pulseForTouch(event.nativeEvent); updateBoardStep(i); engine.current?.setBoardStep(i); if (event.detail > 0) revealScene(); }}>{step.label}</button>)}</div>
     <p>{boardSteps[boardStep].text}</p>
   </div>;
   return (
@@ -615,7 +618,7 @@ export function VerticalAtelier() {
       </header>
       <div ref={worldEntry} className={styles.world}>
         <div className={styles.chapters} role="group" aria-label="Explore the rooms in my world" data-appear="fade" data-draft>
-          {['Overview', ...chapters.map(c => c.nav)].map((label, i) => <button key={label} ref={el => { buttons.current[i] = el; }} type="button" aria-pressed={selected === i - 1} aria-controls="atelier-story" onMouseEnter={() => engine.current?.preview(i - 1)} onMouseLeave={() => engine.current?.preview(-1)} onFocus={() => engine.current?.preview(i - 1)} onBlur={() => engine.current?.preview(-1)} onClick={() => choose(i - 1, true)} onKeyDown={event => {
+          {['Overview', ...chapters.map(c => c.nav)].map((label, i) => <button key={label} ref={el => { buttons.current[i] = el; }} type="button" aria-pressed={selected === i - 1} aria-controls="atelier-story" onMouseEnter={() => engine.current?.preview(i - 1)} onMouseLeave={() => engine.current?.preview(-1)} onFocus={() => engine.current?.preview(i - 1)} onBlur={() => engine.current?.preview(-1)} onClick={event => choose(i - 1, true, undefined, false, event.nativeEvent)} onKeyDown={event => {
             if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
             event.preventDefault(); const count = chapters.length + 1; const next = event.key === 'Home' ? 0 : event.key === 'End' ? count - 1 : (i + (event.key === 'ArrowRight' ? 1 : count - 1)) % count;
             choose(next - 1); buttons.current[next]?.focus({ preventScroll: true });
@@ -632,8 +635,8 @@ export function VerticalAtelier() {
           {chapter && <><span aria-hidden="true" data-education-crumb={Boolean(educationRoom) && inspected < 0}>/</span><button type="button" data-education-crumb={Boolean(educationRoom) && inspected < 0} aria-current={inspected < 0 ? 'location' : undefined} onClick={() => choose(selected)}>{chapter.nav}</button></>}
           {inspected >= 0 && <><span aria-hidden="true">/</span><span aria-current="location">{objects[inspected].label}</span></>}
           {educationRoom && <div className={styles.educationRooms} role="group" aria-label="Education rooms">
-            <button type="button" aria-pressed={educationArea === 'college' && inspected < 0} onClick={() => choose(0, true, 'college')}>College room</button>
-            <button type="button" aria-pressed={educationArea === 'cdac' && inspected < 0} onClick={() => choose(0, true, 'cdac')}>CDAC study</button>
+            <button type="button" aria-pressed={educationArea === 'college' && inspected < 0} onClick={event => choose(0, true, 'college', false, event.nativeEvent)}>College room</button>
+            <button type="button" aria-pressed={educationArea === 'cdac' && inspected < 0} onClick={event => choose(0, true, 'cdac', false, event.nativeEvent)}>CDAC study</button>
           </div>}
         </nav>
           <nav className={styles.journey} aria-label="Workshop journey">
@@ -660,10 +663,10 @@ export function VerticalAtelier() {
               <span>You can already explore the rooms below.</span>
             </div>}
             <div className={styles.markers} hidden={status !== 'ready'}>
-              {chapters.map((c, i) => <button key={c.label} ref={el => { markers.current[i] = el; }} type="button" aria-label={`Explore ${c.label.toLowerCase()} room`} aria-pressed={selected === i} onMouseEnter={() => engine.current?.preview(i)} onMouseLeave={() => engine.current?.preview(-1)} onFocus={() => engine.current?.preview(i)} onBlur={() => engine.current?.preview(-1)} onClick={() => { choose(i); buttons.current[i + 1]?.focus({ preventScroll: true }); }}><span>{c.number}</span><strong>{c.label}</strong></button>)}
+              {chapters.map((c, i) => <button key={c.label} ref={el => { markers.current[i] = el; }} type="button" aria-label={`Explore ${c.label.toLowerCase()} room`} aria-pressed={selected === i} onMouseEnter={() => engine.current?.preview(i)} onMouseLeave={() => engine.current?.preview(-1)} onFocus={() => engine.current?.preview(i)} onBlur={() => engine.current?.preview(-1)} onClick={event => { choose(i, false, undefined, false, event.nativeEvent); buttons.current[i + 1]?.focus({ preventScroll: true }); }}><span>{c.number}</span><strong>{c.label}</strong></button>)}
             </div>
             <div className={styles.objectMarkers} data-discover={cueRoom === selected && selected >= 0} hidden={status !== 'ready' || inspected >= 0 || futureView}>
-              {objects.map((object, i) => <button key={object.label} ref={el => { objectMarkers.current[i] = el; }} hidden={educationRoom ? i !== educationRoom.object : object.room !== selected && !(selected === -1 && (i === staircaseObject || i === futureObject))} data-outlook={i === futureObject || undefined} type="button" aria-label={`Look closer: ${object.label}`} onMouseEnter={() => engine.current?.preview(selected, i)} onMouseLeave={() => engine.current?.preview(-1)} onFocus={() => engine.current?.preview(selected, i)} onBlur={() => engine.current?.preview(-1)} onClick={() => inspect(i)}><span aria-hidden="true">{i === futureObject ? <LineArrow /> : '+'}</span><strong>{object.label}</strong></button>)}
+              {objects.map((object, i) => <button key={object.label} ref={el => { objectMarkers.current[i] = el; }} hidden={educationRoom ? i !== educationRoom.object : object.room !== selected && !(selected === -1 && (i === staircaseObject || i === futureObject))} data-outlook={i === futureObject || undefined} type="button" aria-label={`Look closer: ${object.label}`} onMouseEnter={() => engine.current?.preview(selected, i)} onMouseLeave={() => engine.current?.preview(-1)} onFocus={() => engine.current?.preview(selected, i)} onBlur={() => engine.current?.preview(-1)} onClick={event => inspect(i, true, event.nativeEvent)}><span aria-hidden="true">{i === futureObject ? <LineArrow /> : '+'}</span><strong>{object.label}</strong></button>)}
             </div>
             {selected !== -1 && <button ref={sceneBack} className={styles.reset} type="button" onClick={returnToParent}>{inspected >= 0 ? '← Back to room' : '← Overview'}</button>}
           </div>
@@ -711,7 +714,7 @@ export function VerticalAtelier() {
           <div key={storyKey} className={styles.storyHeading}>{storyKicker && <p>{storyKicker}</p>}<h3>{storyTitle}</h3></div>
           <div className={styles.storyBody}>
             {storyIntro && <p key={storyKey}>{storyIntro}</p>}
-            {!chapter && <button type="button" className={styles.futureEntry} onClick={() => inspect(futureObject)}><span><small>Future goals</small><strong>{futureTitle}</strong></span><span aria-hidden="true"><LineArrow /></span></button>}
+            {!chapter && <button type="button" className={styles.futureEntry} onClick={event => inspect(futureObject, true, event.nativeEvent)}><span><small>Future goals</small><strong>{futureTitle}</strong></span><span aria-hidden="true"><LineArrow /></span></button>}
             {futureView && <ul className={styles.futureGoals} aria-label="Future goals">{futureGoals.map(({ title, detail }) => <li key={title}><strong>{title}</strong><p>{detail}</p></li>)}</ul>}
             {!chapter && <dl className={styles.floorGuide}><div><dt>2013–2017</dt><dd>Mechanical Engineering</dd></div><div><dt>2018</dt><dd>Advanced Computing · SunBeam</dd></div><div><dt>2018–present</dt><dd>Six roles at Relfor Labs</dd></div></dl>}
             {inspected < 0 && selected === 0 && <ul className={styles.roles}>{[...profile.education].reverse().map(item => <li key={item.subject}><span>{item.period}</span><strong>{item.subject}</strong></li>)}</ul>}
@@ -727,10 +730,10 @@ export function VerticalAtelier() {
           </div>}
             {inspected === 6 && boardControls}
             {inspected === 7 && <div className={styles.tableStory}>
-              <div role="group" aria-label="Table pages">{tablePages.map((page, i) => <button key={page.label} type="button" aria-pressed={tablePage === i} onClick={event => { setTablePage(i); selectionRef.current.tablePage = i; engine.current?.setTablePage(i); if (event.detail > 0) revealScene(); }}>{page.label}</button>)}</div>
+              <div role="group" aria-label="Table pages">{tablePages.map((page, i) => <button key={page.label} type="button" aria-pressed={tablePage === i} onClick={event => { if (tablePage !== i) pulseForTouch(event.nativeEvent); setTablePage(i); selectionRef.current.tablePage = i; engine.current?.setTablePage(i); if (event.detail > 0) revealScene(); }}>{page.label}</button>)}</div>
               <div className={styles.tablePages}>{tablePages.map((page, i) => <div key={page.label} aria-hidden={tablePage !== i} className={tablePage === i ? styles.activePage : undefined}><p>{page.text}</p><p className={styles.objectDetail}>{page.detail}</p></div>)}</div>
             </div>}
-            {!futureView && <div className={styles.objectChoices} role="group" aria-label="Explore objects in this room">{visibleObjects.map((object) => <button type="button" key={object.label} aria-pressed={inspected === object.index} data-preview={previewObject === object.index && inspected < 0} onMouseEnter={() => engine.current?.preview(selected, object.index)} onMouseLeave={() => engine.current?.preview(-1)} onFocus={() => engine.current?.preview(selected, object.index)} onBlur={() => engine.current?.preview(-1)} onClick={() => inspect(object.index)}><span aria-hidden="true">{inspected === object.index ? '●' : '+'}</span>{object.label}</button>)}</div>}
+            {!futureView && <div className={styles.objectChoices} role="group" aria-label="Explore objects in this room">{visibleObjects.map((object) => <button type="button" key={object.label} aria-pressed={inspected === object.index} data-preview={previewObject === object.index && inspected < 0} onMouseEnter={() => engine.current?.preview(selected, object.index)} onMouseLeave={() => engine.current?.preview(-1)} onFocus={() => engine.current?.preview(selected, object.index)} onBlur={() => engine.current?.preview(-1)} onClick={event => inspect(object.index, true, event.nativeEvent)}><span aria-hidden="true">{inspected === object.index ? '●' : '+'}</span>{object.label}</button>)}</div>}
             <div className={styles.storyActions}>
             {(!futureView || inspected >= 0) && <button className={styles.nextChapter} data-course-next={inspected === staircaseObject || undefined} type="button" onClick={exploreObject}>
               <span>{exploreLabel}</span><span aria-hidden="true">{selected >= 0 && !nextObject ? <LineArrow direction="up-left" /> : '→'}</span>

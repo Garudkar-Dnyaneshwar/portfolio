@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { workshopLearning, workshopLearningLanding } from '@/content/workshopLearning';
+import { pulseForTouch } from '@/lib/haptics';
 import { journeyDotRadius } from '@/lib/journeyDots';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -1415,12 +1416,12 @@ export function createAtelierScene(host: HTMLElement, onSelect: (floor: number, 
     lastPlainTap = undefined;
     if (moved || travel) return;
     if (tour) onManualView();
-    if (boardAtPointer()) { boardManual = true; showBoardStep((boardStep + 1) % boardMaps.length); schedule(); return; }
-    if (tableAtPointer()) { showTablePage((tablePage + 1) % agendaMaps.length); inspectionAge = 0; schedule(); return; }
+    if (boardAtPointer()) { pulseForTouch(e); boardManual = true; showBoardStep((boardStep + 1) % boardMaps.length); schedule(); return; }
+    if (tableAtPointer()) { pulseForTouch(e); showTablePage((tablePage + 1) % agendaMaps.length); inspectionAge = 0; schedule(); return; }
     const object = objectAt();
-    if (object >= 0) { onInspect(object); return; }
+    if (object >= 0) { pulseForTouch(e); onInspect(object); return; }
     if (room.background && selected >= 0) { onBack(); return; }
-    if (room.floor >= 0 && room.floor !== selected) { onSelect(room.floor, room.area); return; }
+    if (room.floor >= 0 && room.floor !== selected) { pulseForTouch(e); onSelect(room.floor, room.area); return; }
     if (selected < 0) return;
     // Tight close-ups can fill the canvas. Two taps on non-interactive
     // scenery still back out once, without taking over any exhibit action.

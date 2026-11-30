@@ -162,7 +162,7 @@
     "scripts/generate-resume.mjs": "7a2f2086217126877a91e6a6fcfff1e9a18df5b70754ebf84a394757c366a67d",
     "scripts/generate-resume.py": "1aed54dd9d4d3389003ddf142e4d8c29438a3c0e4f50a307c672fa5bd76cb6a8",
     "scripts/verify-freeze.mjs": "d3be2d5d49ee0457278a72df221a4b6d12ca3695b8f92db63c2316610fee3662",
-    "src/app/globals.css": "e52ba3f38a86074c870c877c0afaf2d78aba70edb692b181a51c4fef41352fc3",
+    "src/app/globals.css": "113d276187c04de0962b79d33dc490c39d89e6c5eafe09fd7612e11bbc1e0657",
     "src/app/icon.png/route.tsx": "6fff644657d3e58c5544b8fb66bb489aecb762174c174f3938f2050cbc03095a",
     "src/app/layout.tsx": "8993c95a8cd3f4644b084c2158afc3b0366fa86cef6fc47aad5368c1d1aaad8d",
     "src/app/not-found.tsx": "c618530a228a504fad36aabd54536d462bcc93efc2c109508681b3eb5044968f",
@@ -189,8 +189,8 @@
     "src/app/themes.css": "d36a9c32f842d27c7bb10db2595610278074e05a4ae0668b049cfbbd9ca6f201",
     "src/app/work/internal-tools/case.module.css": "b5acea6872ce744aa5bc1182ce07da9adacf1494ce232359c1bcaf7564386267",
     "src/app/work/internal-tools/page.tsx": "f39954e9e054055b34ecc03ac8211b9a26ac0884cb03b23b8f3ee466f0704aa1",
-    "src/components/AppearanceControls.module.css": "8226ffc9c9a561b5939d8a93aa6a5ca00e4461e118edc07aaf348760c8846113",
-    "src/components/AppearanceControls.tsx": "23d125090a88dced5327e358bbf656dc8f68447f8c3c82da516f7fd05a7ad6ba",
+    "src/components/AppearanceControls.module.css": "88b8bdf8cd8997a06b945cefdd1b30f0f30414593a8dd427305a20eec76d4fcb",
+    "src/components/AppearanceControls.tsx": "bf292dcc0fdfc5381432b9e49bc35e8d7da03a8c8743dba29d118c431ec5bbf3",
     "src/components/CapabilityExplorer.tsx": "cc8c49d828cab1a0532a549185ea8de3277514373bff21a808e19dfce4428677",
     "src/components/CareerVillage.module.css": "8b237b052713f82977c86f3da65af06ade00cadbfd3756d4e5e772f69297f670",
     "src/components/CareerVillage.tsx": "6ca8ea1f104f93bcfec77516ad0c0b840a4ea7c1dc2633e4364ffb43f88c00f6",
@@ -211,13 +211,13 @@
     "src/components/LineArrow.tsx": "d11da2dc2fde61e816507c4645e454b327ff02f6281ad27b24a994f0f3d56c61",
     "src/components/PageMotion.tsx": "0ff97ae9a04188e880154860416b124e5f2b755231390e63c99eebf1c2c4527a",
     "src/components/ParticleSignature.module.css": "af646f0972929b9b2fc3ff06da413809cd1c942a3a0f8a6fbcf9d239f801a3b6",
-    "src/components/ParticleSignature.tsx": "ac12f20e04386c665ac09a22cd19da351e3c4caf640f5c4cd600bd4a51e38c75",
+    "src/components/ParticleSignature.tsx": "81f00c42a0689557486ac8fec73e7b772b9243dbc178c1aaa741361c6d1691af",
     "src/components/PortfolioFooter.module.css": "7768f75bce7d386162f85b44f4d64990a35f5f35532995a775b437a927a4097a",
     "src/components/PortfolioAnalytics.tsx": "e322b6603e85942047052266b7e43cc754926f262c28b348a7469d3fcc422965",
     "src/components/PortfolioFooter.tsx": "774d5d0a9fb561be2b73d23d24c69083873c11ffc888f6d97f6a409af33c04aa",
     "src/components/SystemStudy.tsx": "7e6b1aac87abeffc815ed13280e93058ed4a2f2e6c5715b5dd89380056e6560c",
     "src/components/VerticalAtelier.module.css": "c1197e0d6c66d4016c9503fb2d9582b17e38765195b956b42549ee089b7466bb",
-    "src/components/VerticalAtelier.tsx": "492b4ec3fad066b4368036c2315e46aa03165ebd2aeb9aa940cb39fe68253b1c",
+    "src/components/VerticalAtelier.tsx": "bc6508dd9948b94efe3981dc9531f7c0d55c0f2793fa8a426b78ce52e743eb19",
     "src/components/WorkLight.module.css": "be96135b62b205be34329473678f4dff8d51d038831956e4de417e60c73060a1",
     "src/components/WorkLight.tsx": "f8152ad7af2627d26f0c491b8a1204abea8a9d86d379e6b933231230294f718f",
     "src/content/engineering-notes.ts": "35e81ae7775b3d7ee0936ac81625beaefefab5d4f7b8b8b921c4a476e1a7f95d",
@@ -226,7 +226,7 @@
     "src/content/technology-marks.ts": "37a0ea34181e6babb7287a2057f0744222de3682e8d8833934e9cc8efdd9c390",
     "src/content/workshopLearning.ts": "7d2ba224fae7c7619b1c40cdda8c559a890fc7438b35429d48077b601a674b7b",
     "src/lib/appearance.ts": "33086b4e2c97461429c6e09ee9f1d5f8d12a22128ced552766aef77c2aa1d2d7",
-    "src/lib/atelierScene.ts": "57cdea2cdf191b7db04f4c534a705ef95dc5dc283cd64c8788ab849dec50a132",
+    "src/lib/atelierScene.ts": "fc2fd13fc2aa7de70fe8d9c62d1a3f707f5cc1876d976b92af2818ca7d940706",
     "src/lib/careerVillageScene.ts": "ea94381ddbfe5a371a5b37a73d2ad983c808eada9af0f11f424190aae5d3a693",
     "src/lib/identity-font.ts": "15d4384c1255ac2873c9d15f8d38738f5cf4450f1c22df9c25d0bd1ce62411e7",
     "src/lib/journeyDots.ts": "d503df1812babb73c5f3cb21cc3540f0342091e77b46c03b9b4b7b8bbf451551",
@@ -239,10 +239,11 @@
     "src/components/DraftingMarks.module.css": "49c15736d975c921a996efcd6ce59eb52121b12373e0fe55bcc2f16852c76f3d",
     "src/components/PortfolioMark.tsx": "99a56c918dcbd80d865a25ec7ab86d0795e27f68e3de973cfb15a5151221ac39",
     "assets/identity/og-portrait.png": "e4c2c6d2901a65fd5b80aba51c14c979853e8319556880db6278d773e303b09e",
-    "src/lib/homepageOpening.ts": "5f4685312a38040ec2d96cdd0d6fc04f44c0f999dd64863429220c525254f553",
+    "src/lib/haptics.ts": "f97f3c480223640ef0e66fe7e972418efb04d54ab04acec59f86e694dfa92f39",
+    "src/lib/homepageOpening.ts": "da07f96c796e3967963044b727195713272226c2dfedcd6f25a9075f5df40014",
     "src/lib/rippleWave.ts": "27c17dda5cd0f0c4b6faa4d59fd702888797742752dd1e55fa3b9ce13d7159f2"
   },
-  "revision": 287,
+  "revision": 288,
   "amendments": [
     {
       "at": "2026-11-13T15:55:59.599550+05:30",
@@ -8832,6 +8833,56 @@
         }
       ],
       "evidence": "docs/design/frozen-baseline.md#glitch-opening-refinement--revision-287"
+    },
+    {
+      "revision": 288,
+      "at": "2026-11-30T16:15:40.771Z",
+      "scope": "Add tactile feedback at drop impact and deliberate Workshop and signature taps",
+      "changedFiles": 7,
+      "addedFiles": 1,
+      "changes": [
+        {
+          "path": "src/app/globals.css",
+          "before": "e52ba3f38a86074c870c877c0afaf2d78aba70edb692b181a51c4fef41352fc3",
+          "after": "113d276187c04de0962b79d33dc490c39d89e6c5eafe09fd7612e11bbc1e0657"
+        },
+        {
+          "path": "src/components/AppearanceControls.module.css",
+          "before": "8226ffc9c9a561b5939d8a93aa6a5ca00e4461e118edc07aaf348760c8846113",
+          "after": "88b8bdf8cd8997a06b945cefdd1b30f0f30414593a8dd427305a20eec76d4fcb"
+        },
+        {
+          "path": "src/components/AppearanceControls.tsx",
+          "before": "23d125090a88dced5327e358bbf656dc8f68447f8c3c82da516f7fd05a7ad6ba",
+          "after": "bf292dcc0fdfc5381432b9e49bc35e8d7da03a8c8743dba29d118c431ec5bbf3"
+        },
+        {
+          "path": "src/components/ParticleSignature.tsx",
+          "before": "ac12f20e04386c665ac09a22cd19da351e3c4caf640f5c4cd600bd4a51e38c75",
+          "after": "81f00c42a0689557486ac8fec73e7b772b9243dbc178c1aaa741361c6d1691af"
+        },
+        {
+          "path": "src/components/VerticalAtelier.tsx",
+          "before": "492b4ec3fad066b4368036c2315e46aa03165ebd2aeb9aa940cb39fe68253b1c",
+          "after": "bc6508dd9948b94efe3981dc9531f7c0d55c0f2793fa8a426b78ce52e743eb19"
+        },
+        {
+          "path": "src/lib/atelierScene.ts",
+          "before": "57cdea2cdf191b7db04f4c534a705ef95dc5dc283cd64c8788ab849dec50a132",
+          "after": "fc2fd13fc2aa7de70fe8d9c62d1a3f707f5cc1876d976b92af2818ca7d940706"
+        },
+        {
+          "path": "src/lib/haptics.ts",
+          "before": null,
+          "after": "f97f3c480223640ef0e66fe7e972418efb04d54ab04acec59f86e694dfa92f39"
+        },
+        {
+          "path": "src/lib/homepageOpening.ts",
+          "before": "5f4685312a38040ec2d96cdd0d6fc04f44c0f999dd64863429220c525254f553",
+          "after": "da07f96c796e3967963044b727195713272226c2dfedcd6f25a9075f5df40014"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#touch-feedback--revision-288"
     }
   ],
   "sectionFreezes": {
