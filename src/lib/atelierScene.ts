@@ -1062,12 +1062,15 @@ export function createAtelierScene(host: HTMLElement, onSelect: (floor: number, 
   }
   // Marker layout must stay responsive even while offscreen rendering is paused.
   function positionMarkers() {
-    markers.forEach((marker, index) => {
+    const roomMarkers = markers.map((marker, index) => {
       if (!marker) return;
       const point = markerPoints[index].clone().applyMatrix4(world.matrixWorld).project(camera);
+      const left = THREE.MathUtils.clamp((point.x + 1) / 2 * width, 36, width - 28);
+      const top = (1 - point.y) / 2 * height;
       marker.dataset.labelSide = (point.x + 1) / 2 > .62 ? 'left' : 'right';
-      marker.style.left = `${THREE.MathUtils.clamp((point.x + 1) / 2 * width, 36, width - 28)}px`;
-      marker.style.top = `${(1 - point.y) / 2 * height}px`;
+      marker.style.left = `${left}px`;
+      marker.style.top = `${top}px`;
+      return { left, top };
     });
     objectMarkers.forEach((marker, index) => {
       if (!marker) return;
@@ -1077,8 +1080,18 @@ export function createAtelierScene(host: HTMLElement, onSelect: (floor: number, 
       const point = labelPoint.applyMatrix4(world.matrixWorld).project(camera);
       marker.dataset.offstage = String(selected >= 0 && (Math.abs(point.x) >= 1 || Math.abs(point.y) >= 1));
       marker.dataset.labelSide = (point.x + 1) / 2 > .62 ? 'left' : 'right';
-      marker.style.left = `${THREE.MathUtils.clamp((point.x + 1) / 2 * width, 30, width - 45)}px`;
-      marker.style.top = `${THREE.MathUtils.clamp((1 - point.y) / 2 * height, 65, height - 30)}px`;
+      const left = THREE.MathUtils.clamp((point.x + 1) / 2 * width, 30, width - 45);
+      let top = THREE.MathUtils.clamp((1 - point.y) / 2 * height, 65, height - 30);
+      const roomMarker = roomMarkers[objectRooms[index]];
+      // In overview, keep a 4px gap between the two 44px tap targets.
+      const markerSpacing = 48;
+      if (selected === -1 && marker.dataset.outlook === 'true' && roomMarker
+        && Math.abs(left - roomMarker.left) < markerSpacing && Math.abs(top - roomMarker.top) < markerSpacing) {
+        const above = roomMarker.top - markerSpacing;
+        top = above >= 22 ? above : roomMarker.top + markerSpacing;
+      }
+      marker.style.left = `${left}px`;
+      marker.style.top = `${top}px`;
     });
   }
   const resizeObserver = new ResizeObserver(resize); resizeObserver.observe(host);

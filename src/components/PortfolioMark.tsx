@@ -30,6 +30,7 @@ export function PortfolioMark({
           C966 418 861 529 721 529 C574 529 452 413 452 263
           C452 114 570 1 714 1 Z
         " />
+        <circle data-draft-join cx="459" cy="262.5" r="1" fill="none" />
         <path data-mark-accent="rounded" fill={accent} d="
           M0 334 C0 438 102 523 224 523 H225 V456 H224
           C145 456 62 403 62 334 Z

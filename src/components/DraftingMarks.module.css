@@ -1,6 +1,6 @@
 .marks {
   --draft-easing: cubic-bezier(.3, .7, .25, 1);
-  position: absolute;
+  position: fixed;
   display: none;
   visibility: hidden;
   z-index: 3;
@@ -123,8 +123,11 @@
   95%, 100% { opacity: 0; transform: scaleX(1); }
 }
 @keyframes launch-pointer {
+  /* Hold at the logo even if the selection has already started to grow. */
+  0%, 4%, 10% { top: 0; left: calc(0px - var(--draft-cursor-inset, 0px)); }
   0% { opacity: 0; transform: translate(var(--draft-from-x, 0px), var(--draft-from-y, 0px)) scale(.65); }
   4%, 10% { opacity: 1; transform: translate(var(--draft-from-x, 0px), var(--draft-from-y, 0px)) scale(.88); }
+  40%, 100% { top: 100%; left: calc(100% - var(--draft-cursor-inset, 0px)); }
   40% { opacity: 1; transform: translate(calc(var(--draft-from-x, 0px) * .32), calc(var(--draft-from-y, 0px) * .48 - 10px)); }
   68%, 84% { opacity: 1; transform: translate(0, 0); }
   100% { opacity: 0; transform: translate(0, 0); }

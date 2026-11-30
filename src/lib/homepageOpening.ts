@@ -1,5 +1,5 @@
 import { rememberSettledPalette } from './appearance';
-import { journeyDotRadius } from './journeyDots';
+import { scrollLineDotRadius } from './journeyDots';
 import { sampleRippleWave } from './rippleWave';
 
 const openingMotion = '(prefers-reduced-motion: no-preference) and (forced-colors: none)';
@@ -108,7 +108,7 @@ export function playHomepageOpening(onReady: () => void) {
     const depart = at(905);
     const arrival = at(1640);
     const dropY = -(veil.clientHeight / 2 + initial.width);
-    const dockedScale = (journeyDotRadius * 2 + 1) / initial.width;
+    const dockedScale = (scrollLineDotRadius * 2 + 1) / initial.width;
     const pose = (x: number, y: number, width: number, height = width) => (
       `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) scale(${width}, ${height})`
     );

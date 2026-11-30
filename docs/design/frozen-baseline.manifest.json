@@ -195,7 +195,7 @@
     "src/components/CareerVillage.module.css": "8b237b052713f82977c86f3da65af06ade00cadbfd3756d4e5e772f69297f670",
     "src/components/CareerVillage.tsx": "6ca8ea1f104f93bcfec77516ad0c0b840a4ea7c1dc2633e4364ffb43f88c00f6",
     "src/components/ContactSection.module.css": "abd7253445bc16c64c9bfccf8baa5466a550a90cd78f0d41bea9e8e321011205",
-    "src/components/ContactSection.tsx": "10fecedff8923f01d20e8b856d8f8cff6ed84fac8c6872fc0727921f8e7825af",
+    "src/components/ContactSection.tsx": "477f78d9fed872ecf1a37519c46f50e23b610e376edf9bcaad17b8775f0d0f4b",
     "src/components/DinosaurCompanion.module.css": "e75908f168794b79cdcab374635bad0093ab24926349424257a61b731e45a31e",
     "src/components/DinosaurCompanion.tsx": "7d5a0a044220f433af8f8fe7da11c2a4da8cea83df2388f5c69ee75f5771634e",
     "src/components/EngineeringDiagrams.tsx": "59057560da3ca22125de5622282b6747bf0066359260052763bcd0e68950981b",
@@ -203,21 +203,21 @@
     "src/components/EngineeringFocus.tsx": "3d03dae94c34bbf72f55c6c5bddb026164b0a5c46bb889b7d26aee7ed69c603c",
     "src/components/ExperienceTimeline.module.css": "3e8d7fe4dc711e6b62615a29b2c73328bb7db7878c0899f96a9ec55d93928d77",
     "src/components/ExperienceTimeline.tsx": "8c46d950d3c4ba658ad1ece54e2459a91d250e235a9f96c8bf4aea230e45a640",
-    "src/components/Header.tsx": "a565a082b78e3bd1a223399e75ee4692bff8798e7c45132939da27f79583e021",
+    "src/components/Header.tsx": "086ae5b30229686ef2dd4e4f24fcb061eaaa7dcc5c1cebe13169e45c56d707e0",
     "src/components/HeroPortrait.module.css": "9f2e1a16ec80ec7acfb8f240322f603e3a6d1769591abe36bc8f8005e0e58330",
     "src/components/HeroPortrait.tsx": "5e32abc0caea3551f54c0a366446d5cc6fa13a66e7f0b50d8c7c251be7818900",
     "src/components/JourneyThread.module.css": "a31aa270e92e8ceae64d60b1ddfaef99c68d6fd2868dc1951a4bda035918d04e",
-    "src/components/JourneyThread.tsx": "5a1db6d9f6e841eb32b8a6f6d07129806c2b76198b70eab29fff175d7fbd3f6e",
+    "src/components/JourneyThread.tsx": "65c387de70fd600a1dc4daee3ca7d1c600bf11e78d50317581b9a88fc38bc5ff",
     "src/components/LineArrow.tsx": "d11da2dc2fde61e816507c4645e454b327ff02f6281ad27b24a994f0f3d56c61",
-    "src/components/PageMotion.tsx": "09cefcdcedb68b54d496ad6803e6db3641f600b7838b262349afa0d8924523ca",
+    "src/components/PageMotion.tsx": "0ff97ae9a04188e880154860416b124e5f2b755231390e63c99eebf1c2c4527a",
     "src/components/ParticleSignature.module.css": "af646f0972929b9b2fc3ff06da413809cd1c942a3a0f8a6fbcf9d239f801a3b6",
     "src/components/ParticleSignature.tsx": "8087e5285b9f32836ee2f51689e332e494713c78a52d8ec8ffbb16d88a0b6556",
     "src/components/PortfolioFooter.module.css": "7768f75bce7d386162f85b44f4d64990a35f5f35532995a775b437a927a4097a",
     "src/components/PortfolioAnalytics.tsx": "e322b6603e85942047052266b7e43cc754926f262c28b348a7469d3fcc422965",
-    "src/components/PortfolioFooter.tsx": "ba4d80859576c72c0796f0a704531a8fb5a2f818be3c735726699cd1b50e813f",
+    "src/components/PortfolioFooter.tsx": "774d5d0a9fb561be2b73d23d24c69083873c11ffc888f6d97f6a409af33c04aa",
     "src/components/SystemStudy.tsx": "7e6b1aac87abeffc815ed13280e93058ed4a2f2e6c5715b5dd89380056e6560c",
-    "src/components/VerticalAtelier.module.css": "f245b60b55539c177a700bd67dfcb19ee63e14a3531c97baa58c702d96f59d74",
-    "src/components/VerticalAtelier.tsx": "f9d12590d81cba8214668781289ed1af08ad76b71ec47c416a48d348fb17c6a4",
+    "src/components/VerticalAtelier.module.css": "c1197e0d6c66d4016c9503fb2d9582b17e38765195b956b42549ee089b7466bb",
+    "src/components/VerticalAtelier.tsx": "492b4ec3fad066b4368036c2315e46aa03165ebd2aeb9aa940cb39fe68253b1c",
     "src/components/WorkLight.module.css": "be96135b62b205be34329473678f4dff8d51d038831956e4de417e60c73060a1",
     "src/components/WorkLight.tsx": "f8152ad7af2627d26f0c491b8a1204abea8a9d86d379e6b933231230294f718f",
     "src/content/engineering-notes.ts": "35e81ae7775b3d7ee0936ac81625beaefefab5d4f7b8b8b921c4a476e1a7f95d",
@@ -226,23 +226,23 @@
     "src/content/technology-marks.ts": "37a0ea34181e6babb7287a2057f0744222de3682e8d8833934e9cc8efdd9c390",
     "src/content/workshopLearning.ts": "7d2ba224fae7c7619b1c40cdda8c559a890fc7438b35429d48077b601a674b7b",
     "src/lib/appearance.ts": "33086b4e2c97461429c6e09ee9f1d5f8d12a22128ced552766aef77c2aa1d2d7",
-    "src/lib/atelierScene.ts": "93aabc2c65a8c1ee2d77c34110eca53323ca9570cd8cdb9f57b40d47ea104d33",
+    "src/lib/atelierScene.ts": "57cdea2cdf191b7db04f4c534a705ef95dc5dc283cd64c8788ab849dec50a132",
     "src/lib/careerVillageScene.ts": "ea94381ddbfe5a371a5b37a73d2ad983c808eada9af0f11f424190aae5d3a693",
     "src/lib/identity-font.ts": "15d4384c1255ac2873c9d15f8d38738f5cf4450f1c22df9c25d0bd1ce62411e7",
-    "src/lib/journeyDots.ts": "249cd19aba22d12177510ed82091327b860c5275d838bd75ac168bb1d9d28401",
+    "src/lib/journeyDots.ts": "d503df1812babb73c5f3cb21cc3540f0342091e77b46c03b9b4b7b8bbf451551",
     "src/lib/portfolio-path.ts": "5b372da930069ebcb4be02500c7a122e17d2d44a6a1a4848d056dc29aa6d749f",
     "src/lib/portraitFlight.ts": "83dd1f561beb6dad8d349aaddad092a1af012dd666550c595708552f9e4fa4ba",
     "src/lib/portraitMosaic.ts": "817833efd6cf39c54528947fe79ed55017407930107fd427837a60b296e45dc3",
     "src/lib/systemScene.ts": "1d1051e9bd77526fe5da565c51c22643a3c4dad87291993f5e8e128a1d9b4ece",
     "tsconfig.json": "335ba3b4dbe95dcca7c22244c0e6559bbf585185953ac53862f4d64a7cae0131",
     "src/components/DraftingMarks.tsx": "7e7c034acdebe5f53777af264f00e9c82a5851996a3b3275817a814255377b4d",
-    "src/components/DraftingMarks.module.css": "cf1708beca6181916e429a74be520fad486c5ad94b72d958ef4b9b4fd09cedf6",
-    "src/components/PortfolioMark.tsx": "ac020d31db81557a2e3be3759af83b9c16d21f2b84cf5cff865f75f317ee3094",
+    "src/components/DraftingMarks.module.css": "49c15736d975c921a996efcd6ce59eb52121b12373e0fe55bcc2f16852c76f3d",
+    "src/components/PortfolioMark.tsx": "99a56c918dcbd80d865a25ec7ab86d0795e27f68e3de973cfb15a5151221ac39",
     "assets/identity/og-portrait.png": "e4c2c6d2901a65fd5b80aba51c14c979853e8319556880db6278d773e303b09e",
-    "src/lib/homepageOpening.ts": "3365e9d61f7d064ccbcf905240d87a6bea35e571973702d4524ac4a87f9e3b3d",
+    "src/lib/homepageOpening.ts": "6f7fa06760646d1ff4d6656f00f890e22b5d52eef976ae8b832e0106ed2fd404",
     "src/lib/rippleWave.ts": "2fc1b8dc21314e5cfe8513d31185e5c656203e9d4aad4ebe5c3e57c98e7360d9"
   },
-  "revision": 280,
+  "revision": 283,
   "amendments": [
     {
       "at": "2026-11-13T15:55:59.599550+05:30",
@@ -8669,6 +8669,93 @@
         }
       ],
       "evidence": "docs/design/frozen-baseline.md#opening-timing-on-slower-startup--revision-280"
+    },
+    {
+      "revision": 281,
+      "at": "2026-11-30T08:49:40.687Z",
+      "scope": "Increase the scroll-line dot diameter and match the opening landing",
+      "changedFiles": 3,
+      "changes": [
+        {
+          "path": "src/components/JourneyThread.tsx",
+          "before": "5a1db6d9f6e841eb32b8a6f6d07129806c2b76198b70eab29fff175d7fbd3f6e",
+          "after": "65c387de70fd600a1dc4daee3ca7d1c600bf11e78d50317581b9a88fc38bc5ff"
+        },
+        {
+          "path": "src/lib/homepageOpening.ts",
+          "before": "3365e9d61f7d064ccbcf905240d87a6bea35e571973702d4524ac4a87f9e3b3d",
+          "after": "6f7fa06760646d1ff4d6656f00f890e22b5d52eef976ae8b832e0106ed2fd404"
+        },
+        {
+          "path": "src/lib/journeyDots.ts",
+          "before": "249cd19aba22d12177510ed82091327b860c5275d838bd75ac168bb1d9d28401",
+          "after": "d503df1812babb73c5f3cb21cc3540f0342091e77b46c03b9b4b7b8bbf451551"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#scroll-line-dot-size--revision-281"
+    },
+    {
+      "revision": 282,
+      "at": "2026-11-30T08:54:42.609Z",
+      "scope": "Launch the drafting arrow from the DG stroke join in viewport coordinates",
+      "changedFiles": 3,
+      "changes": [
+        {
+          "path": "src/components/DraftingMarks.module.css",
+          "before": "cf1708beca6181916e429a74be520fad486c5ad94b72d958ef4b9b4fd09cedf6",
+          "after": "49c15736d975c921a996efcd6ce59eb52121b12373e0fe55bcc2f16852c76f3d"
+        },
+        {
+          "path": "src/components/PageMotion.tsx",
+          "before": "09cefcdcedb68b54d496ad6803e6db3641f600b7838b262349afa0d8924523ca",
+          "after": "0ff97ae9a04188e880154860416b124e5f2b755231390e63c99eebf1c2c4527a"
+        },
+        {
+          "path": "src/components/PortfolioMark.tsx",
+          "before": "ac020d31db81557a2e3be3759af83b9c16d21f2b84cf5cff865f75f317ee3094",
+          "after": "99a56c918dcbd80d865a25ec7ab86d0795e27f68e3de973cfb15a5151221ac39"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#drafting-arrow-at-the-dg-join--revision-282"
+    },
+    {
+      "revision": 283,
+      "at": "2026-11-30T09:10:55.240Z",
+      "scope": "Separate overlapping Workshop controls, sync the scene reveal, and standardize résumé labels",
+      "changedFiles": 6,
+      "changes": [
+        {
+          "path": "src/components/ContactSection.tsx",
+          "before": "10fecedff8923f01d20e8b856d8f8cff6ed84fac8c6872fc0727921f8e7825af",
+          "after": "477f78d9fed872ecf1a37519c46f50e23b610e376edf9bcaad17b8775f0d0f4b"
+        },
+        {
+          "path": "src/components/Header.tsx",
+          "before": "a565a082b78e3bd1a223399e75ee4692bff8798e7c45132939da27f79583e021",
+          "after": "086ae5b30229686ef2dd4e4f24fcb061eaaa7dcc5c1cebe13169e45c56d707e0"
+        },
+        {
+          "path": "src/components/PortfolioFooter.tsx",
+          "before": "ba4d80859576c72c0796f0a704531a8fb5a2f818be3c735726699cd1b50e813f",
+          "after": "774d5d0a9fb561be2b73d23d24c69083873c11ffc888f6d97f6a409af33c04aa"
+        },
+        {
+          "path": "src/components/VerticalAtelier.module.css",
+          "before": "f245b60b55539c177a700bd67dfcb19ee63e14a3531c97baa58c702d96f59d74",
+          "after": "c1197e0d6c66d4016c9503fb2d9582b17e38765195b956b42549ee089b7466bb"
+        },
+        {
+          "path": "src/components/VerticalAtelier.tsx",
+          "before": "f9d12590d81cba8214668781289ed1af08ad76b71ec47c416a48d348fb17c6a4",
+          "after": "492b4ec3fad066b4368036c2315e46aa03165ebd2aeb9aa940cb39fe68253b1c"
+        },
+        {
+          "path": "src/lib/atelierScene.ts",
+          "before": "93aabc2c65a8c1ee2d77c34110eca53323ca9570cd8cdb9f57b40d47ea104d33",
+          "after": "57cdea2cdf191b7db04f4c534a705ef95dc5dc283cd64c8788ab849dec50a132"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#courtyard-control-spacing-and-résumé-labels--revision-283"
     }
   ],
   "sectionFreezes": {

@@ -35,6 +35,7 @@
 }
 .sceneWrap { position: relative; isolation: isolate; scroll-margin-top: 100px; }
 .sceneWrap::before { content: ''; position: absolute; z-index: -1; inset: 0 0 80px; background: radial-gradient(ellipse at 50% 65%, #54787b18, transparent 68%); pointer-events: none; }
+.sceneStage { position: relative; }
 .scene { height: clamp(300px, 88vw, 390px); width: 100%; }
 .scene[data-mode=ready] { touch-action: pan-y; cursor: grab; }
 .scene[data-mode=ready]:active { cursor: grabbing; }

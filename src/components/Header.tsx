@@ -164,7 +164,7 @@ export function Header({ resume = false, caseStudy = false }: { resume?: boolean
           <a data-nav-id="contact" href={`${prefix}#contact`} aria-current={active === 'contact' ? 'location' : undefined}>Contact</a>
         </nav>
         <div className="header-actions">
-          {!resume && <a className="header-resume" href={portfolioPath('/resume')}>Resume</a>}
+          {!resume && <a className="header-resume" href={portfolioPath('/resume')}>Résumé</a>}
           <AppearanceControls companion={!standalone} />
         </div>
       </div>

@@ -645,26 +645,28 @@ export function VerticalAtelier() {
         </div>
         <div ref={tourTrack} className={styles.tourTrack}>
         <div ref={tourStage} className={styles.sceneWrap} data-focused={selected !== -1} data-inspected={inspected >= 0} data-camera-expanded={cameraExpanded}>
-          <div ref={host} className={styles.scene} data-mode={status} data-appear="fade" data-draft aria-label={status === 'fallback' ? `Still view of ${stillLabel}. Use the room and object controls to explore.` : 'Interactive two-level courtyard representing my education and career. Mechanical foundations on the ground floor; the 2018 Advanced Computing staircase leads to three connected career rooms at Relfor Labs upstairs. Select a room using the controls above.'} role="img">
-            {status === 'fallback' && <div className={styles.stillViews}>
-              {/* Captured from this exact courtyard, not a substitute 3D renderer. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className={styles.darkStill} src={portfolioPath(`/images/world-stills/dark-${still}.webp`)} width="868" height="600" alt="" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className={styles.lightStill} src={portfolioPath(`/images/world-stills/light-${still}.webp`)} width="868" height="600" alt="" />
+          <div className={styles.sceneStage} data-appear="fade" data-draft>
+            <div ref={host} className={styles.scene} data-mode={status} aria-label={status === 'fallback' ? `Still view of ${stillLabel}. Use the room and object controls to explore.` : 'Interactive two-level courtyard representing my education and career. Mechanical foundations on the ground floor; the 2018 Advanced Computing staircase leads to three connected career rooms at Relfor Labs upstairs. Select a room using the controls above.'} role="img">
+              {status === 'fallback' && <div className={styles.stillViews}>
+                {/* Captured from this exact courtyard, not a substitute 3D renderer. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className={styles.darkStill} src={portfolioPath(`/images/world-stills/dark-${still}.webp`)} width="868" height="600" alt="" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className={styles.lightStill} src={portfolioPath(`/images/world-stills/light-${still}.webp`)} width="868" height="600" alt="" />
+              </div>}
+            </div>
+            {status === 'loading' && <div className={styles.fallback}>
+              <p>Opening the courtyard…</p>
+              <span>You can already explore the rooms below.</span>
             </div>}
+            <div className={styles.markers} hidden={status !== 'ready'}>
+              {chapters.map((c, i) => <button key={c.label} ref={el => { markers.current[i] = el; }} type="button" aria-label={`Explore ${c.label.toLowerCase()} room`} aria-pressed={selected === i} onMouseEnter={() => engine.current?.preview(i)} onMouseLeave={() => engine.current?.preview(-1)} onFocus={() => engine.current?.preview(i)} onBlur={() => engine.current?.preview(-1)} onClick={() => { choose(i); buttons.current[i + 1]?.focus({ preventScroll: true }); }}><span>{c.number}</span><strong>{c.label}</strong></button>)}
+            </div>
+            <div className={styles.objectMarkers} data-discover={cueRoom === selected && selected >= 0} hidden={status !== 'ready' || inspected >= 0 || futureView}>
+              {objects.map((object, i) => <button key={object.label} ref={el => { objectMarkers.current[i] = el; }} hidden={educationRoom ? i !== educationRoom.object : object.room !== selected && !(selected === -1 && (i === staircaseObject || i === futureObject))} data-outlook={i === futureObject || undefined} type="button" aria-label={`Look closer: ${object.label}`} onMouseEnter={() => engine.current?.preview(selected, i)} onMouseLeave={() => engine.current?.preview(-1)} onFocus={() => engine.current?.preview(selected, i)} onBlur={() => engine.current?.preview(-1)} onClick={() => inspect(i)}><span aria-hidden="true">{i === futureObject ? <LineArrow /> : '+'}</span><strong>{object.label}</strong></button>)}
+            </div>
+            {selected !== -1 && <button ref={sceneBack} className={styles.reset} type="button" onClick={returnToParent}>{inspected >= 0 ? '← Back to room' : '← Overview'}</button>}
           </div>
-          {status === 'loading' && <div className={styles.fallback}>
-            <p>Opening the courtyard…</p>
-            <span>You can already explore the rooms below.</span>
-          </div>}
-          <div className={styles.markers} hidden={status !== 'ready'}>
-            {chapters.map((c, i) => <button key={c.label} ref={el => { markers.current[i] = el; }} type="button" aria-label={`Explore ${c.label.toLowerCase()} room`} aria-pressed={selected === i} onMouseEnter={() => engine.current?.preview(i)} onMouseLeave={() => engine.current?.preview(-1)} onFocus={() => engine.current?.preview(i)} onBlur={() => engine.current?.preview(-1)} onClick={() => { choose(i); buttons.current[i + 1]?.focus({ preventScroll: true }); }}><span>{c.number}</span><strong>{c.label}</strong></button>)}
-          </div>
-          <div className={styles.objectMarkers} data-discover={cueRoom === selected && selected >= 0} hidden={status !== 'ready' || inspected >= 0 || futureView}>
-            {objects.map((object, i) => <button key={object.label} ref={el => { objectMarkers.current[i] = el; }} hidden={educationRoom ? i !== educationRoom.object : object.room !== selected && !(selected === -1 && (i === staircaseObject || i === futureObject))} data-outlook={i === futureObject || undefined} type="button" aria-label={`Look closer: ${object.label}`} onMouseEnter={() => engine.current?.preview(selected, i)} onMouseLeave={() => engine.current?.preview(-1)} onFocus={() => engine.current?.preview(selected, i)} onBlur={() => engine.current?.preview(-1)} onClick={() => inspect(i)}><span aria-hidden="true">{i === futureObject ? <LineArrow /> : '+'}</span><strong>{object.label}</strong></button>)}
-          </div>
-          {selected !== -1 && <button ref={sceneBack} className={styles.reset} type="button" onClick={returnToParent}>{inspected >= 0 ? '← Back to room' : '← Overview'}</button>}
           {status === 'ready' && <button className={styles.cameraToggle} type="button" aria-expanded={cameraExpanded} aria-controls="workshop-camera-controls" onClick={() => { pauseTour(); setCameraExpanded(open => !open); }}>
             Camera controls
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>

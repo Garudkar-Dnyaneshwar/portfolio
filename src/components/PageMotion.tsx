@@ -70,6 +70,7 @@ export function PageMotion() {
       Array.from(opening?.querySelectorAll('[data-draft]') ?? []).filter(el => getComputedStyle(el).opacity === '1'),
     );
     const draftOrigin = siteHeader?.querySelector('.wordmark [data-draft-origin]');
+    const draftJoin = draftOrigin?.querySelector('[data-draft-join]');
     let logoReadyAt = 0;
     const draftSource = document.querySelector('[data-draft-source]');
     const draftCanvas = draftSource?.parentElement;
@@ -283,10 +284,9 @@ export function PageMotion() {
       const nextScopeIndex = scopeSteps.findIndex(step => step.getBoundingClientRect().top > readingLine);
       const scopeIndex = nextScopeIndex < 0 ? scopeSteps.length - 1 : Math.max(0, nextScopeIndex - 1);
       const scopeStep = scopeSteps[scopeIndex];
-      const canvasBounds = activeDrafts.size ? draftCanvas?.getBoundingClientRect() : undefined;
-      const draftBounds = canvasBounds ? Array.from(activeDrafts, ([element, mark]) => ({ element, mark, bounds: element.getBoundingClientRect() })) : [];
-      const originBounds = draftBounds.length ? draftOrigin?.getBoundingClientRect() : undefined;
-      if (canvasBounds) {
+      if (activeDrafts.size) {
+        const draftBounds = Array.from(activeDrafts, ([element, mark]) => ({ element, mark, bounds: element.getBoundingClientRect() }));
+        const joinBounds = draftJoin?.getBoundingClientRect();
         const viewportWidth = document.documentElement.clientWidth;
         const viewportHeight = window.innerHeight;
         draftBounds.forEach(({ element, mark, bounds }) => {
@@ -303,18 +303,18 @@ export function PageMotion() {
           const cursorInset = navigationDraft ? navigationCursorInset : 0;
           const left = Math.max(0, bounds.left - 6 - horizontalPadding);
           const top = Math.max(topBoundary, bounds.top - 6 - verticalPadding);
-          if (originBounds) {
-            // Start the pointer tip on the lower-left stroke of the G.
-            mark.style.setProperty('--draft-from-x', `${originBounds.left + originBounds.width * .61 - left - 6 + cursorInset}px`);
-            mark.style.setProperty('--draft-from-y', `${originBounds.top + originBounds.height * .82 - top - 6}px`);
+          if (joinBounds) {
+            mark.style.setProperty('--draft-from-x', `${joinBounds.left + joinBounds.width / 2 - left - 6 + cursorInset}px`);
+            mark.style.setProperty('--draft-from-y', `${joinBounds.top + joinBounds.height / 2 - top - 6}px`);
           }
-          mark.style.left = `${left - canvasBounds.left}px`;
-          mark.style.top = `${top - canvasBounds.top}px`;
+          // Keep the origin and frame in viewport coordinates while the page scrolls.
+          mark.style.left = `${left}px`;
+          mark.style.top = `${top}px`;
           mark.style.width = `${Math.min(viewportWidth, bounds.right + 22 - cursorInset + horizontalPadding) - left}px`;
           mark.style.height = `${Math.min(viewportHeight, bounds.bottom + 24 + verticalPadding) - top}px`;
           mark.style.visibility = 'visible';
         });
-        if (!activeDraftPointer && originBounds) {
+        if (!activeDraftPointer && joinBounds?.width) {
           for (const { element, mark } of draftBounds) {
             const animation = animations.get(element);
             if (!animation || mark.dataset.draftPointer || typeof animation.currentTime !== 'number') continue;

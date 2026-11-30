@@ -1460,3 +1460,21 @@ Local Chrome at 1440 × 900 and iPhone-sized WebKit at 390 × 664 and 320 × 640
 The drop previously shared its playback deadline with page startup. When the route took too long to measure, the remaining time fell below the minimum and the drop was skipped. The prepared opening now has up to 1.4 seconds to find its target, then plays the full 1.84-second sequence on its own clock. The waiting backdrop releases if the route never becomes ready in time. Reduced motion, direct section links, restored scroll and early interactions keep their existing bypass or interrupt behavior.
 
 Local Chrome and iPhone-sized WebKit at 1440 × 900, 390 × 664 and 320 × 640 verified the rebound pause, glide, dock and arrow launch. The visible scroll dot replaced the opening dot within one sampled frame at the same position. Chrome at 6× CPU slowdown and with development JavaScript delayed 950 ms reproduced the missing drop before the change and played the full sequence afterward. Supporting measurements and stills are in `.local/qa/opening-startup-280/`.
+
+## Scroll-line dot size — revision 281
+
+The lead dot on the page and footer routes has a 3.8 px radius, up from 3.3 px. The opening bead settles into the same 8.6 px outer diameter, including the existing rim. The falling droplet and the workshop dots retain their previous sizes.
+
+Local desktop Chrome and iPhone-sized WebKit evidence is retained in `.local/qa/scroll-dot-size-281/`.
+
+## Drafting arrow at the DG join — revision 282
+
+The arrow tip now starts at the overlap between the D and G strokes. The SVG supplies the point directly. Drafting frames and their launch points use viewport coordinates so scrolling cannot carry the arrow's starting point away from the sticky logo. During its initial hold the tip also stays in place as the selection grows.
+
+The local checks in `.local/qa/dg-join-arrow-282/` measure the painted tip during the launch hold on desktop Chrome, iPhone-sized WebKit, rapid scrolling and direct section entry. The checks also cover the full navbar frame, one visible cursor at a time, and the static reading fallbacks.
+
+## Courtyard control spacing and résumé labels — revision 283
+
+The Workshop overview keeps the 44 px Lead & manager and Future goals controls separated by 4 px when their projected positions converge. The starting position stays tied to the scene, and the offset only applies in the overview. The canvas, room markers, object markers and scene return button share one drafting reveal. Header, Contact and footer use the same résumé spelling as the hero.
+
+The local portfolio was reviewed at 1280 × 720, 390 × 720 and 320 × 640. Both pins passed center hit testing at all three sizes. Lead & manager and Future goals opened their own destinations on the two phone widths. Camera rotation, zoom and reset were exercised, and reload showed that the scene and pins had the same opacity container before their reveal. Evidence and the rest of the site review are in `.local/qa/detail-audit-282/report.md`.

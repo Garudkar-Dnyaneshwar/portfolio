@@ -12,7 +12,7 @@ const navigation = [
   { label: 'Workshop', href: '#workshop' },
   { label: 'Experience', href: '#experience' },
   { label: 'Notebook', href: '/notes' },
-  { label: 'Resume', href: '/resume' },
+  { label: 'Résumé', href: '/resume' },
 ];
 
 export function PortfolioFooter() {

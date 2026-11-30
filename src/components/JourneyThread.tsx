@@ -3,7 +3,7 @@
 import { portfolioPath } from '@/lib/portfolio-path';
 import { type CSSProperties, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { journeyDotRadius } from '@/lib/journeyDots';
+import { scrollLineDotRadius } from '@/lib/journeyDots';
 import styles from './JourneyThread.module.css';
 
 type Point = { x: number; y: number };
@@ -605,7 +605,7 @@ export function JourneyThread() {
         <path ref={ink} className={styles.progress} d={route.path} pathLength={1} vectorEffect="non-scaling-stroke" data-journey-progress />
         <path className={styles.tip} d={route.path} pathLength={1} vectorEffect="non-scaling-stroke" data-journey-tip />
         <g className={styles.dots} data-journey-dots="page">
-          <circle ref={pageDot} r={journeyDotRadius} data-journey-dot="lead" />
+          <circle ref={pageDot} r={scrollLineDotRadius} data-journey-dot="lead" />
         </g>
       </>}
     </svg>
@@ -653,7 +653,7 @@ export function JourneyThread() {
           </g>
         </g>
         <g className={styles.dots} data-journey-dots="footer">
-          <circle ref={footerDot} r={journeyDotRadius} data-journey-dot="lead" />
+          <circle ref={footerDot} r={scrollLineDotRadius} data-journey-dot="lead" />
         </g>
       </svg>,
       closing.frame,

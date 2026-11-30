@@ -1,3 +1,4 @@
+export const scrollLineDotRadius = 3.8;
 export const journeyDotRadius = 3.3;
 
 export const journeyDots = [

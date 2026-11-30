@@ -23,7 +23,7 @@ export function ContactSection() {
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
           <a className={styles.link} href={portfolioPath('/resume')} data-appear="fade" data-draft>
-            <span className={styles.title}>View resume</span>
+            <span className={styles.title}>View résumé</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
           </a>
           <a className={styles.link} href={`mailto:${profile.email}`} data-appear="fade" data-draft>
