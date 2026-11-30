@@ -1,6 +1,8 @@
 import { rememberSettledPalette } from './appearance';
 import { scrollLineDotRadius } from './journeyDots';
-import { sampleRippleWave } from './rippleWave';
+import {
+  rippleSpringDamping, rippleSpringStiffness, sampleTapRipple, tapRippleDuration, tapRippleSpeed,
+} from './rippleWave';
 
 const openingMotion = '(prefers-reduced-motion: no-preference) and (forced-colors: none)';
 const openingStartBudget = 1400;
@@ -24,6 +26,20 @@ const roundOutline = openingOutline(Array.from({ length: 17 }, (_, index) => {
 export const homepageOpeningInit = `(() => {
   const root = document.documentElement;
   const navigation = performance.getEntriesByType('navigation')[0];
+  if (navigation?.type === 'reload') {
+    // A reload of the homepage replays the opening, including after a chapter jump.
+    // Resume native scroll restoration after the browser finishes this reload.
+    const restoreMode = history.scrollRestoration;
+    history.scrollRestoration = 'manual';
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+    scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    const restoreScrollMode = () => {
+      history.scrollRestoration = restoreMode;
+      removeEventListener('pagehide', restoreScrollMode);
+    };
+    addEventListener('pagehide', restoreScrollMode, { once: true });
+    addEventListener('pageshow', () => setTimeout(restoreScrollMode, 0), { once: true });
+  }
   if ((!location.hash || location.hash === '#main') && scrollY <= 12 && !document.hidden
     && navigation?.type !== 'back_forward'
     && root.dataset.motion !== 'reduced' && matchMedia(${JSON.stringify(openingMotion)}).matches) {
@@ -195,7 +211,7 @@ export function playHomepageOpening(onReady: () => void) {
     }
     const ctx = pulse?.getContext('2d');
     if (pulse && ctx) {
-      // Reuse the footer's oscillation at the scale of the opening surface.
+      // Let the same impulse and spring recovery as a footer tap move the surface.
       const pixelRatio = Math.min(1.5, 1440 / Math.max(width, height));
       pulse.width = Math.round(width * pixelRatio);
       pulse.height = Math.round(height * pixelRatio);
@@ -207,42 +223,53 @@ export function playHomepageOpening(onReady: () => void) {
       ink.addColorStop(1, accent);
       const cx = width / 2;
       const cy = height / 2;
-      const spacing = diagonal * .078;
-      const phaseLength = spacing / (2 * Math.PI);
-      const smoothstep = (value: number) => {
-        const t = Math.max(0, Math.min(1, value));
-        return t * t * (3 - 2 * t);
-      };
+      const radius = diagonal / 2;
+      // Give the wave enough time to cross the corners and recover before docking.
+      const pulseScale = radius / (tapRippleDuration * .67 * tapRippleSpeed);
+      const samples = 72;
+      const displacement = new Float64Array(samples + 1);
+      const velocity = new Float64Array(samples + 1);
+      let lastAge = 0;
       const paintRipple = () => {
-        const progress = Number(droplet?.currentTime) / openingDuration;
-        const age = (progress - impact) * openingDuration;
-        if (age > 0) {
-          const front = initial.width * .35 + age / 1000 * diagonal * .77;
-          const inner = Math.max(0, front - 2.6 * spacing);
+        const age = Number(droplet?.currentTime) - impact * openingDuration;
+        if (age > lastAge) {
           ctx.clearRect(0, 0, width, height);
-          if (inner >= diagonal / 2) return;
-          const outer = front + .50 * spacing;
-          const gradient = ctx.createRadialGradient(cx, cy, inner, cx, cy, outer);
-          const appearance = smoothstep(age / 46) * (1 - smoothstep((progress - arrival) / (1 - arrival)));
-          for (let step = 0; step <= 64; step++) {
-            const fraction = step / 64;
-            const radius = inner + (outer - inner) * fraction;
-            const offset = radius - front;
-            const spread = spacing * (offset > 0 ? .27 : 1.55);
-            const pressure = sampleRippleWave(offset, spread, phaseLength);
-            const strength = .25 * appearance / Math.sqrt(1 + radius / (diagonal * .19));
-            const tail = smoothstep((offset + 2.6 * spacing) / (.35 * spacing));
-            const alpha = (step === 0 && inner > 0) || step === 64 ? 0 : strength * tail * Math.max(0, pressure, -.12 * pressure);
-            gradient.addColorStop(fraction, `rgba(0, 0, 0, ${alpha})`);
+          if (age >= tapRippleDuration + 120) return;
+
+          // The footer moves points back into place. Here their radial displacement
+          // bends a continuous surface, with light and shade on opposite slopes.
+          const step = Math.min(2, Math.max(.1, (age - lastAge) / 16.67));
+          const damping = rippleSpringDamping ** step;
+          lastAge = age;
+          for (let i = 0; i <= samples; i++) {
+            const fraction = i / samples;
+            const distance = fraction * radius / pulseScale;
+            const target = sampleTapRipple(distance, age) * Math.min(1, fraction * 10);
+            velocity[i] = (velocity[i] + (target - displacement[i]) * rippleSpringStiffness * step) * damping;
+            displacement[i] += velocity[i] * step;
           }
-          ctx.fillStyle = gradient;
+
+          const shade = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+          const light = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+          for (let i = 0; i <= samples; i++) {
+            const fraction = i / samples;
+            const slope = (displacement[Math.min(samples, i + 1)] - displacement[Math.max(0, i - 1)]) / 2;
+            const attenuation = 1 / Math.sqrt(1 + 1.8 * fraction);
+            const shadowAlpha = Math.min(.15, Math.max(0, -slope * 3.3 + displacement[i] * .047)) * attenuation;
+            const lightAlpha = Math.min(.12, Math.max(0, slope * 2.6)) * attenuation;
+            shade.addColorStop(fraction, `rgba(0, 0, 0, ${shadowAlpha})`);
+            light.addColorStop(fraction, `rgba(255, 255, 255, ${lightAlpha})`);
+          }
+          ctx.fillStyle = shade;
           ctx.fillRect(0, 0, width, height);
           ctx.globalCompositeOperation = 'source-in';
           ctx.fillStyle = ink;
           ctx.fillRect(0, 0, width, height);
           ctx.globalCompositeOperation = 'source-over';
+          ctx.fillStyle = light;
+          ctx.fillRect(0, 0, width, height);
         }
-        if (progress < 1) rippleFrame = requestAnimationFrame(paintRipple);
+        rippleFrame = requestAnimationFrame(paintRipple);
       };
       rippleFrame = requestAnimationFrame(paintRipple);
     }

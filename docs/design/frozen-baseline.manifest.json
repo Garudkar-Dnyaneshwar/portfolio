@@ -211,7 +211,7 @@
     "src/components/LineArrow.tsx": "d11da2dc2fde61e816507c4645e454b327ff02f6281ad27b24a994f0f3d56c61",
     "src/components/PageMotion.tsx": "0ff97ae9a04188e880154860416b124e5f2b755231390e63c99eebf1c2c4527a",
     "src/components/ParticleSignature.module.css": "af646f0972929b9b2fc3ff06da413809cd1c942a3a0f8a6fbcf9d239f801a3b6",
-    "src/components/ParticleSignature.tsx": "8087e5285b9f32836ee2f51689e332e494713c78a52d8ec8ffbb16d88a0b6556",
+    "src/components/ParticleSignature.tsx": "ac12f20e04386c665ac09a22cd19da351e3c4caf640f5c4cd600bd4a51e38c75",
     "src/components/PortfolioFooter.module.css": "7768f75bce7d386162f85b44f4d64990a35f5f35532995a775b437a927a4097a",
     "src/components/PortfolioAnalytics.tsx": "e322b6603e85942047052266b7e43cc754926f262c28b348a7469d3fcc422965",
     "src/components/PortfolioFooter.tsx": "774d5d0a9fb561be2b73d23d24c69083873c11ffc888f6d97f6a409af33c04aa",
@@ -239,10 +239,10 @@
     "src/components/DraftingMarks.module.css": "49c15736d975c921a996efcd6ce59eb52121b12373e0fe55bcc2f16852c76f3d",
     "src/components/PortfolioMark.tsx": "99a56c918dcbd80d865a25ec7ab86d0795e27f68e3de973cfb15a5151221ac39",
     "assets/identity/og-portrait.png": "e4c2c6d2901a65fd5b80aba51c14c979853e8319556880db6278d773e303b09e",
-    "src/lib/homepageOpening.ts": "6f7fa06760646d1ff4d6656f00f890e22b5d52eef976ae8b832e0106ed2fd404",
-    "src/lib/rippleWave.ts": "2fc1b8dc21314e5cfe8513d31185e5c656203e9d4aad4ebe5c3e57c98e7360d9"
+    "src/lib/homepageOpening.ts": "278318fb26d07c9443dcf1bb4fedbdb24fbea9060129156393d172f89f6fcbb2",
+    "src/lib/rippleWave.ts": "27c17dda5cd0f0c4b6faa4d59fd702888797742752dd1e55fa3b9ce13d7159f2"
   },
-  "revision": 283,
+  "revision": 285,
   "amendments": [
     {
       "at": "2026-11-13T15:55:59.599550+05:30",
@@ -8756,6 +8756,44 @@
         }
       ],
       "evidence": "docs/design/frozen-baseline.md#courtyard-control-spacing-and-résumé-labels--revision-283"
+    },
+    {
+      "revision": 284,
+      "at": "2026-11-30T09:20:25.384Z",
+      "scope": "Replay the opening at the top after a homepage reload",
+      "changedFiles": 1,
+      "changes": [
+        {
+          "path": "src/lib/homepageOpening.ts",
+          "before": "6f7fa06760646d1ff4d6656f00f890e22b5d52eef976ae8b832e0106ed2fd404",
+          "after": "e385217adad73b158b4b1452b3cd240ae51ade27ce8c75c654dfbc43fbf852ef"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#homepage-refresh-starts-at-the-top--revision-284"
+    },
+    {
+      "revision": 285,
+      "at": "2026-11-30T11:34:40.200Z",
+      "scope": "Apply the footer tap impulse and damped recovery to the opening water surface",
+      "changedFiles": 3,
+      "changes": [
+        {
+          "path": "src/components/ParticleSignature.tsx",
+          "before": "8087e5285b9f32836ee2f51689e332e494713c78a52d8ec8ffbb16d88a0b6556",
+          "after": "ac12f20e04386c665ac09a22cd19da351e3c4caf640f5c4cd600bd4a51e38c75"
+        },
+        {
+          "path": "src/lib/homepageOpening.ts",
+          "before": "e385217adad73b158b4b1452b3cd240ae51ade27ce8c75c654dfbc43fbf852ef",
+          "after": "278318fb26d07c9443dcf1bb4fedbdb24fbea9060129156393d172f89f6fcbb2"
+        },
+        {
+          "path": "src/lib/rippleWave.ts",
+          "before": "2fc1b8dc21314e5cfe8513d31185e5c656203e9d4aad4ebe5c3e57c98e7360d9",
+          "after": "27c17dda5cd0f0c4b6faa4d59fd702888797742752dd1e55fa3b9ce13d7159f2"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#footer-tap-motion-for-the-opening--revision-285"
     }
   ],
   "sectionFreezes": {

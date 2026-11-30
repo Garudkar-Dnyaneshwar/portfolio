@@ -1,7 +1,9 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { sampleRippleWave } from '@/lib/rippleWave';
+import {
+  rippleSpringDamping, rippleSpringStiffness, sampleRippleWave, sampleTapRipple, tapRippleDuration,
+} from '@/lib/rippleWave';
 import styles from './ParticleSignature.module.css';
 
 type Point = { homeX: number; homeY: number; x: number; y: number; vx: number; vy: number; color: string };
@@ -99,8 +101,9 @@ export function ParticleSignature({ name, variant = 'footer', id }: { name: stri
       lastTime = time;
       let moving = false;
       const age = ripple ? time - ripple.start : 1400;
-      const duration = ripple?.ambient ? 1050 : 900;
+      const duration = ripple?.ambient ? 1050 : tapRippleDuration;
       if (age >= duration) ripple = null;
+      const damping = rippleSpringDamping ** step;
       for (const point of points) {
         let offsetX = 0;
         let offsetY = 0;
@@ -115,18 +118,17 @@ export function ParticleSignature({ name, variant = 'footer', id }: { name: stri
           const dx = point.homeX - ripple.x;
           const dy = point.homeY - ripple.y;
           const distance = Math.hypot(dx, dy);
-          const ring = age * (ripple.ambient ? ripple.speed ?? .38 : .35);
-          const profile = ripple.ambient ? sampleRippleWave(distance - ring) : Math.exp(-(((distance - ring) / 32) ** 2));
           const entrance = Math.min(1, age / 45);
-          const softness = ripple.ambient ? entrance * entrance * (3 - 2 * entrance) : 1;
-          const force = profile * (1 - age / duration)
-            * (ripple.ambient ? ripple.strength ?? ambientStrength : hero ? 7 : 15) * softness;
+          const force = ripple.ambient
+            ? sampleRippleWave(distance - age * (ripple.speed ?? .38)) * (1 - age / duration)
+              * (ripple.strength ?? ambientStrength) * entrance * entrance * (3 - 2 * entrance)
+            : sampleTapRipple(distance, age) * (hero ? 7 : 15);
           if (distance > .1) { offsetX += dx / distance * force; offsetY += dy / distance * force; }
         }
         const targetX = point.homeX + offsetX;
         const targetY = point.homeY + offsetY;
-        point.vx = (point.vx + (targetX - point.x) * .13 * step) * .65 ** step;
-        point.vy = (point.vy + (targetY - point.y) * .13 * step) * .65 ** step;
+        point.vx = (point.vx + (targetX - point.x) * rippleSpringStiffness * step) * damping;
+        point.vy = (point.vy + (targetY - point.y) * rippleSpringStiffness * step) * damping;
         point.x += point.vx * step;
         point.y += point.vy * step;
         if (Math.abs(point.x - targetX) + Math.abs(point.y - targetY) + Math.abs(point.vx) + Math.abs(point.vy) > .06) moving = true;

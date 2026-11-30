@@ -1478,3 +1478,15 @@ The local checks in `.local/qa/dg-join-arrow-282/` measure the painted tip durin
 The Workshop overview keeps the 44 px Lead & manager and Future goals controls separated by 4 px when their projected positions converge. The starting position stays tied to the scene, and the offset only applies in the overview. The canvas, room markers, object markers and scene return button share one drafting reveal. Header, Contact and footer use the same résumé spelling as the hero.
 
 The local portfolio was reviewed at 1280 × 720, 390 × 720 and 320 × 640. Both pins passed center hit testing at all three sizes. Lead & manager and Future goals opened their own destinations on the two phone widths. Camera rotation, zoom and reset were exercised, and reload showed that the scene and pins had the same opacity container before their reveal. Evidence and the rest of the site review are in `.local/qa/detail-audit-282/report.md`.
+
+## Homepage refresh starts at the top — revision 284
+
+A full reload of the homepage starts at scroll position zero. The opening script temporarily prevents the browser from restoring the old scroll position, clears any section fragment from the reloaded history entry, and preserves the query string. The drop can then play from the hero. Native scroll restoration returns after the reload, or before leaving if the page is closed early. Direct section entries and ordinary Back still use native navigation. With Reduced Motion enabled, the page starts at the top on reload and shows the hero immediately.
+
+Local desktop Chrome and iPhone-sized WebKit tested reload after scrolling and after navigating to Experience, direct Contact entry, and Back from the résumé after reload. Evidence is in `.local/qa/homepage-reload-284/`.
+
+## Footer tap motion for the opening — revision 285
+
+The homepage drop uses the footer name canvas’s tap impulse and spring recovery. At impact a broad, circular disturbance travels over the opening surface. Soft shading follows the bend in the surface, and each area settles as the pulse passes. The wave reaches the corners and fades while the bead travels toward the scroll line. The fall, rebound pause, glide, DG assembly, and drafting arrow retain their sequence.
+
+On local Chrome at 1440 × 900 and iPhone-sized WebKit at 390 × 664, the pulse reached the corners about 0.6 seconds after impact and faded before docking. The sampled dot handoff was within one frame at the same position and diameter, and the arrow began at the DG join. Trusted taps on the footer still produced the same outward sequence and settled in about 0.88 seconds. Homepage reload and reduced-motion checks also passed. Frames and timing traces are retained in `.local/qa/opening-tap-pulse-285/` for review.
