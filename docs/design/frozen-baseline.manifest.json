@@ -162,7 +162,7 @@
     "scripts/generate-resume.mjs": "7a2f2086217126877a91e6a6fcfff1e9a18df5b70754ebf84a394757c366a67d",
     "scripts/generate-resume.py": "1aed54dd9d4d3389003ddf142e4d8c29438a3c0e4f50a307c672fa5bd76cb6a8",
     "scripts/verify-freeze.mjs": "d3be2d5d49ee0457278a72df221a4b6d12ca3695b8f92db63c2316610fee3662",
-    "src/app/globals.css": "113d276187c04de0962b79d33dc490c39d89e6c5eafe09fd7612e11bbc1e0657",
+    "src/app/globals.css": "a56a0d550cc5f8fe7d803eca8589d50307b66c387259e25abac29a3fc6dbcf9d",
     "src/app/icon.png/route.tsx": "6fff644657d3e58c5544b8fb66bb489aecb762174c174f3938f2050cbc03095a",
     "src/app/layout.tsx": "8993c95a8cd3f4644b084c2158afc3b0366fa86cef6fc47aad5368c1d1aaad8d",
     "src/app/not-found.tsx": "c618530a228a504fad36aabd54536d462bcc93efc2c109508681b3eb5044968f",
@@ -174,7 +174,7 @@
     "src/app/notes/give-the-artwork-a-job/page.tsx": "e966d3366673f610419a13fe1bbcc1d2ce618a63617af0c8340cee6d51d65fc3",
     "src/app/notes/layout.tsx": "e86d3495da9f6e48845e6e2617a972ae199ef9715b58687a62cbb333055ffdef",
     "src/app/notes/moving-to-react-one-screen-at-a-time/page.tsx": "b229be3282a2f3f1dd481024d6ca0fa5b57c778cca1484a6b425a1645eaaa0ad",
-    "src/app/notes/notes.module.css": "a6c5760e8283ade17264af4546f0d473d3fe6b01af2dffed03d1c69387899f04",
+    "src/app/notes/notes.module.css": "d32432d561ce408a4aaa2967df43b139597a7ca5692c443c5866ac20032eab6c",
     "src/app/notes/page.tsx": "0140f44c05e4ff6fcdc93cbdaf931dfc8f8fbf0ea81648c2dd99c06c6be8291e",
     "src/app/notes/start-with-the-handoff/page.tsx": "cb39ce2698277c70a61262eed36b3a8c3f1661c891d83819033bc017f7d63971",
     "src/app/notes/the-request-timed-out/page.tsx": "994c347985d37a6edc3f63b0670b067e8e08fe2431feca2dc7e671498a210b07",
@@ -182,7 +182,7 @@
     "src/app/notes/uploads-and-autosave/page.tsx": "609a4e22c1084439d201b5449a1b71422827ef2de592938bcb12eed74843532f",
     "src/app/notes/what-happens-after-you-click-cancel/page.tsx": "319e2531f5f0906891258c7d2d063bd568359c1b38eb976aec2680e698d283aa",
     "src/app/opengraph-image.png/route.tsx": "7b0b3eb1b6c7e668c0114ce62d39a047cffeac6e58c6c614520a2f1976e3b3d5",
-    "src/app/page.module.css": "e2bc9cd827b4163977707b6d0a05a8d784aa8cf62efe55d7d946ba4fdec9ed08",
+    "src/app/page.module.css": "9720ce5785256c7b4ce951f6676666fee25aa0caba5a3a7e56831aef7c3f16c2",
     "src/app/page.tsx": "e0d5ec26607ea051fa2c03d8d44a2eb7d3253dd5508ede16fd532cef657f450e",
     "src/app/resume/page.tsx": "c9d1fa840ee8bf19ac7d09b842e18692681198024b4473cbb8776786a1d9179b",
     "src/app/riso.css": "7515d62af979bfe43b7e84af3ef6bc65ae2923a9a8f051d6327f219afec60232",
@@ -212,7 +212,7 @@
     "src/components/PageMotion.tsx": "0ff97ae9a04188e880154860416b124e5f2b755231390e63c99eebf1c2c4527a",
     "src/components/ParticleSignature.module.css": "af646f0972929b9b2fc3ff06da413809cd1c942a3a0f8a6fbcf9d239f801a3b6",
     "src/components/ParticleSignature.tsx": "81f00c42a0689557486ac8fec73e7b772b9243dbc178c1aaa741361c6d1691af",
-    "src/components/PortfolioFooter.module.css": "7768f75bce7d386162f85b44f4d64990a35f5f35532995a775b437a927a4097a",
+    "src/components/PortfolioFooter.module.css": "00b4569fd1e0866a9230e10f729b4c4f1634441191f38201ce1f00ca759b196f",
     "src/components/PortfolioAnalytics.tsx": "e322b6603e85942047052266b7e43cc754926f262c28b348a7469d3fcc422965",
     "src/components/PortfolioFooter.tsx": "774d5d0a9fb561be2b73d23d24c69083873c11ffc888f6d97f6a409af33c04aa",
     "src/components/SystemStudy.tsx": "7e6b1aac87abeffc815ed13280e93058ed4a2f2e6c5715b5dd89380056e6560c",
@@ -243,7 +243,7 @@
     "src/lib/homepageOpening.ts": "da07f96c796e3967963044b727195713272226c2dfedcd6f25a9075f5df40014",
     "src/lib/rippleWave.ts": "27c17dda5cd0f0c4b6faa4d59fd702888797742752dd1e55fa3b9ce13d7159f2"
   },
-  "revision": 288,
+  "revision": 289,
   "amendments": [
     {
       "at": "2026-11-13T15:55:59.599550+05:30",
@@ -8883,6 +8883,35 @@
         }
       ],
       "evidence": "docs/design/frozen-baseline.md#touch-feedback--revision-288"
+    },
+    {
+      "revision": 289,
+      "at": "2026-11-30T17:56:49.014Z",
+      "scope": "Use the droplet’s static scanline backdrop across the portfolio",
+      "changedFiles": 4,
+      "changes": [
+        {
+          "path": "src/app/globals.css",
+          "before": "113d276187c04de0962b79d33dc490c39d89e6c5eafe09fd7612e11bbc1e0657",
+          "after": "a56a0d550cc5f8fe7d803eca8589d50307b66c387259e25abac29a3fc6dbcf9d"
+        },
+        {
+          "path": "src/app/notes/notes.module.css",
+          "before": "a6c5760e8283ade17264af4546f0d473d3fe6b01af2dffed03d1c69387899f04",
+          "after": "d32432d561ce408a4aaa2967df43b139597a7ca5692c443c5866ac20032eab6c"
+        },
+        {
+          "path": "src/app/page.module.css",
+          "before": "e2bc9cd827b4163977707b6d0a05a8d784aa8cf62efe55d7d946ba4fdec9ed08",
+          "after": "9720ce5785256c7b4ce951f6676666fee25aa0caba5a3a7e56831aef7c3f16c2"
+        },
+        {
+          "path": "src/components/PortfolioFooter.module.css",
+          "before": "7768f75bce7d386162f85b44f4d64990a35f5f35532995a775b437a927a4097a",
+          "after": "00b4569fd1e0866a9230e10f729b4c4f1634441191f38201ce1f00ca759b196f"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#continuous-site-backdrop--revision-289"
     }
   ],
   "sectionFreezes": {

@@ -19,6 +19,25 @@
   --type-section: 24px;
   --section-space: clamp(64px, 7vw, 96px);
   --font-body: var(--font-inter), Arial, Helvetica, sans-serif;
+  --backdrop-paper: #0b0b0e;
+  --opening-ink: #00ffff;
+  --opening-highlight: #9bffff;
+  --opening-fringe: #ff6969;
+  --backdrop-scan: rgb(155 255 255 / .024);
+  --backdrop-lines: repeating-linear-gradient(transparent 0 3px, var(--backdrop-scan) 3px 4px);
+  --site-backdrop:
+    var(--backdrop-lines),
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--opening-ink) 9%, transparent), transparent 68%),
+    radial-gradient(ellipse at 0% 100%, color-mix(in srgb, var(--opening-fringe) 5%, transparent), transparent 58%),
+    var(--backdrop-paper);
+}
+
+html[data-theme='light'] {
+  --backdrop-paper: #f8f8fa;
+  --opening-ink: #00636a;
+  --opening-highlight: #00878e;
+  --opening-fringe: #a81928;
+  --backdrop-scan: rgb(36 36 45 / .027);
 }
 
 /* Upright typography throughout, including semantic emphasis and SVG text. */
@@ -53,6 +72,23 @@ ol, ul { padding: 0; list-style: none; }
 .header-wave-paper { fill: var(--header-background); transition: fill 240ms ease; }
 .header-wave-base { fill: var(--line); }
 .header-wave-accent { fill: var(--accent); width: var(--reading-progress, 0%); }
+@media screen and (forced-colors: none) {
+  html { background-color: var(--backdrop-paper); }
+  body { background: transparent; isolation: isolate; }
+  /* Keep the same viewport-sized canvas under the opening and all routes. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--site-backdrop);
+  }
+  .site-header, .site-header[data-scrolled='true'] { --header-background: var(--backdrop-paper); }
+  .site-header::before { background: var(--backdrop-lines), var(--header-background); transition: none; }
+  .header-wave-paper { transition: none; }
+}
+
 @media (forced-colors: active) {
   .site-header::before { background: Canvas; }
   .header-wave-paper { fill: Canvas; }

@@ -2,11 +2,6 @@
 .openingVeil, .openingPulse { display: none; }
 @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   :global(html[data-homepage-opening]:not([data-motion='reduced'])) .openingVeil {
-    --opening-paper: #0b0b0e;
-    --opening-ink: #00ffff;
-    --opening-highlight: #9bffff;
-    --opening-fringe: #ff6969;
-    --opening-scan: rgb(155 255 255 / .024);
     display: block;
     position: fixed;
     z-index: 80;
@@ -15,21 +10,10 @@
     pointer-events: none;
     animation: opening-fallback var(--opening-fallback-duration) step-end both;
   }
-  :global(html[data-homepage-opening][data-theme='light']:not([data-motion='reduced'])) .openingVeil {
-    --opening-paper: #f8f8fa;
-    --opening-ink: #00636a;
-    --opening-highlight: #00878e;
-    --opening-fringe: #a81928;
-    --opening-scan: rgb(36 36 45 / .027);
-  }
   .openingBackdrop {
     position: absolute;
     inset: 0;
-    background:
-      repeating-linear-gradient(transparent 0 3px, var(--opening-scan) 3px 4px),
-      radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--opening-ink) 9%, transparent), transparent 68%),
-      radial-gradient(ellipse at 0% 100%, color-mix(in srgb, var(--opening-fringe) 5%, transparent), transparent 58%),
-      var(--opening-paper);
+    background: var(--site-backdrop);
   }
   .openingDot {
     position: absolute;
@@ -117,9 +101,6 @@
 :global(html):has(.page) { scroll-snap-type:none; }
 .page :global(.page-width) { max-width:1200px; }
 .page > section { position:relative; isolation:isolate; padding-block:var(--page-section-inset) calc(var(--page-section-inset) + var(--page-section-extra)); scroll-margin-top:calc(0px - var(--page-section-inset)); min-height:0; }
-.page > section::before { content:''; position:absolute; inset:0 calc(50% - 50vw); z-index:-1; pointer-events:none; background:linear-gradient(var(--chapter-from,var(--background)),var(--chapter-tone,var(--background)) 160px); }
-.page > :global(#workshop) { --chapter-tone:var(--chapter-workshop); }
-.page > :global(#career-village)::before { inset:0; }
 .page > :is(:global(#workshop), :global(#contact)) {
   /* Keep the drawings below the sticky header when visitors follow a chapter link. */
   scroll-margin-top:min(0px, calc(58px - var(--page-section-inset)));
@@ -129,10 +110,6 @@
   padding-top:max(94px, calc(var(--page-section-inset) + 24px));
   scroll-margin-top:0;
 }
-.page > :global(#approach) { --chapter-from:var(--chapter-workshop); }
-.page > :global(#approach),.page > :global(#capabilities),.page > :global(#experience),.page > :global(#about) { --chapter-tone:var(--chapter-graphite); }
-.page > :global(#capabilities),.page > :global(#experience),.page > :global(#about) { --chapter-from:var(--chapter-graphite); }
-.page > :global(#contact)::before { bottom:-304px; background:linear-gradient(var(--chapter-graphite),var(--chapter-pine)); }
 .page::after { content:''; position:absolute; z-index:2; pointer-events:none; inset:0 0 -24px; background:linear-gradient(var(--grid-rule),var(--grid-rule)) left var(--grid-edge) top / 1px 100% no-repeat; }
 @media screen and (max-width:900px) and (forced-colors:none) {
   .page:has(> [data-journey-thread][data-joins-career])::after {
@@ -317,7 +294,7 @@
 }
 @keyframes frame-turn { from { transform:perspective(900px) rotateY(-18deg) rotateZ(7deg); } to { transform:perspective(900px) rotateY(12deg) rotateZ(-7deg); } }
 @media(prefers-reduced-motion:reduce) { .page :global(.portrait-frame),.page :global(.portrait-backdrop) { transform:none; } }
-@media(forced-colors:active),print { .page::after,.page > section::before,.page :global(.angle-frame),.page :global(.portrait-backdrop) { display:none; } }
+@media(forced-colors:active),print { .page::after,.page :global(.angle-frame),.page :global(.portrait-backdrop) { display:none; } }
 @media print { .page > section { min-height:0; } }
 
 .page :global(.career-intro h2) { font-size:clamp(38px,5vw,68px); }

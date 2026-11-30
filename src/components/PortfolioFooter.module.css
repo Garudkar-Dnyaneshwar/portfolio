@@ -4,7 +4,6 @@
   --ride-travel: clamp(870px, 166svh, 1510px);
   --ride-wheel-space: clamp(50px, 6vw, 78px);
   position: relative;
-  background: linear-gradient(var(--chapter-pine, var(--background)), var(--surface) 160px);
 }
 
 .inner {
@@ -106,7 +105,7 @@
   line-height: 1.5;
 }
 
-.rideFrame { position: relative; background: var(--surface); }
+.rideFrame { position: relative; }
 
 .landscape {
   position: relative;
@@ -119,18 +118,11 @@
   height: 100%;
   object-fit: cover;
   object-position: 50% 64%;
+  mask-image: linear-gradient(to bottom, transparent, black 36%);
 }
 
-.landscape::after {
-  position: absolute;
-  inset: 0;
-  content: '';
-  background: linear-gradient(to bottom, var(--surface), transparent 36%);
-  pointer-events: none;
-}
-
-:global(html[data-theme='dark']) .landscape::after {
-  background: linear-gradient(to bottom, var(--surface), color-mix(in srgb, var(--surface) 26%, transparent) 29%, transparent 53%);
+:global(html[data-theme='dark']) .landscape img {
+  mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / .74) 29%, black 53%);
 }
 
 @media (width > 780px) {
