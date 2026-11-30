@@ -1490,3 +1490,15 @@ Local desktop Chrome and iPhone-sized WebKit tested reload after scrolling and a
 The homepage drop uses the footer name canvas’s tap impulse and spring recovery. At impact a broad, circular disturbance travels over the opening surface. Soft shading follows the bend in the surface, and each area settles as the pulse passes. The wave reaches the corners and fades while the bead travels toward the scroll line. The fall, rebound pause, glide, DG assembly, and drafting arrow retain their sequence.
 
 On local Chrome at 1440 × 900 and iPhone-sized WebKit at 390 × 664, the pulse reached the corners about 0.6 seconds after impact and faded before docking. The sampled dot handoff was within one frame at the same position and diameter, and the arrow began at the DG join. Trusted taps on the footer still produced the same outward sequence and settled in about 0.88 seconds. Homepage reload and reduced-motion checks also passed. Frames and timing traces are retained in `.local/qa/opening-tap-pulse-285/` for review.
+
+## Glitch opening — revision 286
+
+The opening uses a dedicated Glitch treatment in light and dark modes. The falling drop, the splash, and the moving dot use cyan or teal ink, a restrained red offset, and scanlines. Monospaced characters remain on the dot through its glide and tint the existing traveling ripple. The active site colors take over as the dot docks and the backdrop fades. The motion timing and palette selection follow the existing rules.
+
+Local Chrome at 1440 × 900 and iPhone-sized WebKit at 390 × 664 verified the fall, rebound, glide, and dock. The ripple still reached the corners about 0.6 seconds after impact. Dark Lilac and light Butter retained their palette through the handoff, and Reduced Motion skipped the opening. Frames and measurements are retained in `.local/qa/opening-glitch-286/`.
+
+## Glitch opening refinement — revision 287
+
+Softened the scanline contrast and the stage lighting. Staggered the ripple’s characters to remove the repeated vertical bands. The drop keeps its cyan and red separation and a top-right highlight. The shadow follows the same light direction with a neutral core. The ASCII layer clears while the dot is docked so the site accent is already visible before the scroll marker takes over.
+
+Checked the actual local opening on desktop Chrome at 1440 × 900 and iPhone-sized WebKit at 390 × 664. The rebound splash and canvas center aligned, the shadow tracked below and left of the falling drop, and the dot joined the scroll line at the same position and diameter within one sampled frame. The ripple reached both opposite corners and cleared before docking. Light and dark palette handoffs and Reduced Motion passed. The captures and measurements are in `.local/qa/opening-glitch-287/`.

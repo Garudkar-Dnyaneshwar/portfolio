@@ -189,7 +189,7 @@ export function playHomepageOpening(onReady: () => void) {
         const blurScale = 2 * (spread + 1.5) / initial.width;
         const magnification = 1 + projection;
         const projectedRadius = initial.width * Math.max(frame.scaleX, frame.scaleY) * magnification / 2;
-        const shadowStrength = .86 * (projectedRadius / (projectedRadius + spread)) ** 2;
+        const shadowStrength = .67 * (projectedRadius / (projectedRadius + spread)) ** 2;
         return {
           offset: frame.offset,
           easing: frame.easing,
@@ -199,14 +199,16 @@ export function playHomepageOpening(onReady: () => void) {
             frame.scaleX * magnification + blurScale,
             frame.scaleY * magnification + blurScale,
           ),
-          opacity: frame.offset < arrival ? shadowStrength : 0,
+          opacity: frame.offset <= depart ? shadowStrength : 0,
         };
       }));
     }
     if (surface) {
       play(surface, [
-        { opacity: 1 }, { opacity: 1, offset: at(686), easing: 'ease-in-out' },
-        { opacity: 0, offset: at(1190) }, { opacity: 0 },
+        { opacity: 1 },
+        { opacity: 1, offset: arrival, easing: 'ease-in-out' },
+        { opacity: 0, offset: at(1820) },
+        { opacity: 0 },
       ], { fill: 'forwards' });
     }
     const ctx = pulse?.getContext('2d');
@@ -217,10 +219,43 @@ export function playHomepageOpening(onReady: () => void) {
       pulse.height = Math.round(height * pixelRatio);
       ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
       const ink = ctx.createLinearGradient(width, 0, 0, height);
-      const theme = getComputedStyle(root);
-      const accent = theme.getPropertyValue('--accent').trim();
-      ink.addColorStop(0, theme.getPropertyValue('--accent-hover').trim() || accent);
-      ink.addColorStop(1, accent);
+      const theme = getComputedStyle(veil);
+      const accent = theme.getPropertyValue('--opening-ink').trim();
+      const highlight = theme.getPropertyValue('--opening-highlight').trim();
+      const fringe = theme.getPropertyValue('--opening-fringe').trim();
+      ink.addColorStop(0, highlight);
+      ink.addColorStop(.72, accent);
+      ink.addColorStop(1, fringe);
+
+      // Draw the character texture once and tint only the moving wave.
+      const tile = document.createElement('canvas');
+      const columns = 8;
+      const rows = 8;
+      const spacingX = 18;
+      const spacingY = 12;
+      tile.width = columns * spacingX;
+      tile.height = rows * spacingY;
+      const glyphs = tile.getContext('2d');
+      let texture: CanvasPattern | null = null;
+      if (glyphs) {
+        const marks = '.:+-:';
+        glyphs.font = '8px monospace';
+        for (let row = 0; row < rows; row++) {
+          for (let column = 0; column < columns; column++) {
+            // Stagger the glyphs so the repeated tile does not form vertical bands.
+            const x = column * spacingX + 2 + (row * 7 + column * 3) % 9;
+            const y = row * spacingY + 7 + (column * 2 + row) % 4;
+            const mark = marks[(row * row + column * 3) % marks.length];
+            glyphs.globalAlpha = .46;
+            glyphs.fillStyle = fringe;
+            glyphs.fillText(mark, x + 1, y);
+            glyphs.globalAlpha = .72;
+            glyphs.fillStyle = highlight;
+            glyphs.fillText(mark, x, y);
+          }
+        }
+        texture = ctx.createPattern(tile, 'repeat');
+      }
       const cx = width / 2;
       const cy = height / 2;
       const radius = diagonal / 2;
@@ -268,6 +303,12 @@ export function playHomepageOpening(onReady: () => void) {
           ctx.globalCompositeOperation = 'source-over';
           ctx.fillStyle = light;
           ctx.fillRect(0, 0, width, height);
+          if (texture) {
+            ctx.globalCompositeOperation = 'source-atop';
+            ctx.fillStyle = texture;
+            ctx.fillRect(0, 0, width, height);
+            ctx.globalCompositeOperation = 'source-over';
+          }
         }
         rippleFrame = requestAnimationFrame(paintRipple);
       };

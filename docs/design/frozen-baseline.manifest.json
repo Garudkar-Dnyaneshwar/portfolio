@@ -182,7 +182,7 @@
     "src/app/notes/uploads-and-autosave/page.tsx": "609a4e22c1084439d201b5449a1b71422827ef2de592938bcb12eed74843532f",
     "src/app/notes/what-happens-after-you-click-cancel/page.tsx": "319e2531f5f0906891258c7d2d063bd568359c1b38eb976aec2680e698d283aa",
     "src/app/opengraph-image.png/route.tsx": "7b0b3eb1b6c7e668c0114ce62d39a047cffeac6e58c6c614520a2f1976e3b3d5",
-    "src/app/page.module.css": "34dce64a8b17c757f96e7a1fa0609aba8dd94dea9280221b786662f0209f39db",
+    "src/app/page.module.css": "e2bc9cd827b4163977707b6d0a05a8d784aa8cf62efe55d7d946ba4fdec9ed08",
     "src/app/page.tsx": "e0d5ec26607ea051fa2c03d8d44a2eb7d3253dd5508ede16fd532cef657f450e",
     "src/app/resume/page.tsx": "c9d1fa840ee8bf19ac7d09b842e18692681198024b4473cbb8776786a1d9179b",
     "src/app/riso.css": "7515d62af979bfe43b7e84af3ef6bc65ae2923a9a8f051d6327f219afec60232",
@@ -239,10 +239,10 @@
     "src/components/DraftingMarks.module.css": "49c15736d975c921a996efcd6ce59eb52121b12373e0fe55bcc2f16852c76f3d",
     "src/components/PortfolioMark.tsx": "99a56c918dcbd80d865a25ec7ab86d0795e27f68e3de973cfb15a5151221ac39",
     "assets/identity/og-portrait.png": "e4c2c6d2901a65fd5b80aba51c14c979853e8319556880db6278d773e303b09e",
-    "src/lib/homepageOpening.ts": "278318fb26d07c9443dcf1bb4fedbdb24fbea9060129156393d172f89f6fcbb2",
+    "src/lib/homepageOpening.ts": "5f4685312a38040ec2d96cdd0d6fc04f44c0f999dd64863429220c525254f553",
     "src/lib/rippleWave.ts": "27c17dda5cd0f0c4b6faa4d59fd702888797742752dd1e55fa3b9ce13d7159f2"
   },
-  "revision": 285,
+  "revision": 287,
   "amendments": [
     {
       "at": "2026-11-13T15:55:59.599550+05:30",
@@ -8794,6 +8794,44 @@
         }
       ],
       "evidence": "docs/design/frozen-baseline.md#footer-tap-motion-for-the-opening--revision-285"
+    },
+    {
+      "revision": 286,
+      "at": "2026-11-30T15:54:18.871Z",
+      "scope": "Carry Glitch color, scanlines and character texture through the full homepage opening",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/app/page.module.css",
+          "before": "34dce64a8b17c757f96e7a1fa0609aba8dd94dea9280221b786662f0209f39db",
+          "after": "c69c6b77e0a35a7e126128610eda8bc906a21fdc7f20cd41031dbf5e1d6523fd"
+        },
+        {
+          "path": "src/lib/homepageOpening.ts",
+          "before": "278318fb26d07c9443dcf1bb4fedbdb24fbea9060129156393d172f89f6fcbb2",
+          "after": "ee7420db8722b2e0e7653830e3d85a8280cb546e2da2f6869e7fddbe7411021a"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#glitch-opening--revision-286"
+    },
+    {
+      "revision": 287,
+      "at": "2026-11-30T15:57:03.500Z",
+      "scope": "Refine Glitch texture, directional lighting and the dot color handoff",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/app/page.module.css",
+          "before": "c69c6b77e0a35a7e126128610eda8bc906a21fdc7f20cd41031dbf5e1d6523fd",
+          "after": "e2bc9cd827b4163977707b6d0a05a8d784aa8cf62efe55d7d946ba4fdec9ed08"
+        },
+        {
+          "path": "src/lib/homepageOpening.ts",
+          "before": "ee7420db8722b2e0e7653830e3d85a8280cb546e2da2f6869e7fddbe7411021a",
+          "after": "5f4685312a38040ec2d96cdd0d6fc04f44c0f999dd64863429220c525254f553"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#glitch-opening-refinement--revision-287"
     }
   ],
   "sectionFreezes": {

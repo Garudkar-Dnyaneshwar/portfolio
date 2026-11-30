@@ -2,6 +2,11 @@
 .openingVeil, .openingPulse { display: none; }
 @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   :global(html[data-homepage-opening]:not([data-motion='reduced'])) .openingVeil {
+    --opening-paper: #0b0b0e;
+    --opening-ink: #00ffff;
+    --opening-highlight: #9bffff;
+    --opening-fringe: #ff6969;
+    --opening-scan: rgb(155 255 255 / .024);
     display: block;
     position: fixed;
     z-index: 80;
@@ -10,12 +15,21 @@
     pointer-events: none;
     animation: opening-fallback var(--opening-fallback-duration) step-end both;
   }
+  :global(html[data-homepage-opening][data-theme='light']:not([data-motion='reduced'])) .openingVeil {
+    --opening-paper: #f8f8fa;
+    --opening-ink: #00636a;
+    --opening-highlight: #00878e;
+    --opening-fringe: #a81928;
+    --opening-scan: rgb(36 36 45 / .027);
+  }
   .openingBackdrop {
     position: absolute;
     inset: 0;
-    background: radial-gradient(ellipse at 100% 0%,
-      color-mix(in srgb, white 15%, var(--background)),
-      color-mix(in srgb, white 7%, var(--background)) 49%, var(--background) 88%);
+    background:
+      repeating-linear-gradient(transparent 0 3px, var(--opening-scan) 3px 4px),
+      radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--opening-ink) 9%, transparent), transparent 68%),
+      radial-gradient(ellipse at 0% 100%, color-mix(in srgb, var(--opening-fringe) 5%, transparent), transparent 58%),
+      var(--opening-paper);
   }
   .openingDot {
     position: absolute;
@@ -31,15 +45,25 @@
   .openingDropletSurface {
     position: absolute;
     inset: 0;
+    overflow: hidden;
     background:
-      radial-gradient(ellipse 21% 16% at 69% 47%, rgb(255 255 255 / .9),
-        rgb(255 255 255 / .68) 24%, rgb(255 255 255 / .15) 64%, transparent 100%),
-      radial-gradient(ellipse 72% 66% at 29% 92%, color-mix(in srgb, var(--accent-hover) 64%, transparent),
-        transparent 66%),
-      radial-gradient(ellipse 88% 85% at 65% 39%,
-        color-mix(in srgb, var(--accent) 53%, white), var(--accent) 56%,
-        color-mix(in srgb, var(--accent) 68%, black) 83%,
-        color-mix(in srgb, var(--accent) 43%, black));
+      repeating-linear-gradient(transparent 0 3px, rgb(4 12 17 / .24) 3px 4px),
+      radial-gradient(ellipse at 75% 23%, rgb(201 255 255 / .44), transparent 50%),
+      linear-gradient(110deg, var(--opening-fringe), transparent 21%),
+      linear-gradient(155deg, #14252b, color-mix(in srgb, var(--opening-ink) 59%, #14252b) 49%, #14252b);
+  }
+  .openingDropletSurface::after {
+    content: '·:+:·\A :+#+:\A +#@#+\A ·:+:·\A ··:··';
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    color: #c2ffff;
+    font: 600 6px / 5.2px ui-monospace, Menlo, monospace;
+    letter-spacing: .9px;
+    text-align: center;
+    text-shadow: -1px 0 rgb(255 82 97 / .5), 1px 0 rgb(0 255 255 / .26);
+    white-space: pre;
   }
   .openingJet {
     position: absolute;
@@ -51,8 +75,9 @@
     clip-path: polygon(50% 0%, 58% 6%, 62% 15%, 59% 27%, 56% 42%,
       58% 58%, 63% 71%, 73% 83%, 89% 91%, 100% 97%, 85% 100%, 15% 100%,
       0% 97%, 11% 91%, 27% 83%, 37% 71%, 42% 58%, 44% 42%, 41% 27%, 38% 15%, 42% 6%);
-    background: linear-gradient(230deg, var(--accent-hover), var(--accent) 51%,
-      color-mix(in srgb, var(--accent) 65%, var(--background)));
+    background:
+      repeating-linear-gradient(transparent 0 3px, rgb(4 12 17 / .24) 3px 4px),
+      linear-gradient(115deg, var(--opening-fringe), var(--opening-ink) 29%, var(--opening-highlight) 78%);
     opacity: 0;
   }
   .openingContactShadow {
@@ -62,7 +87,8 @@
     width: clamp(26px, 5vw, 32px);
     aspect-ratio: 1;
     background: radial-gradient(ellipse closest-side,
-      rgb(0 0 0 / .46), rgb(0 0 0 / .25) 43%, rgb(0 0 0 / .08) 73%, transparent);
+      color-mix(in srgb, #101921 77%, var(--opening-fringe)),
+      color-mix(in srgb, #182533 32%, transparent) 38%, transparent 79%);
     opacity: 0;
   }
   .openingPulse {
