@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { defaultPalette, isPalette, palettes, tabPaletteKey, type Palette } from '@/lib/appearance';
+import { defaultPalette, isPalette, palettes, rememberSettledPalette, tabPaletteKey, type Palette } from '@/lib/appearance';
 import { DinosaurArtwork, DinosaurCompanion } from './DinosaurCompanion';
 import styles from './AppearanceControls.module.css';
 
@@ -37,6 +37,7 @@ export function AppearanceControls({ companion = false }: { companion?: boolean 
       if (details?.open && event.target instanceof Node && !details.contains(event.target)) details.open = false;
     };
     sync();
+    if (!document.documentElement.hasAttribute('data-homepage-opening')) rememberSettledPalette();
     setReady(true);
     media.addEventListener('change', sync);
     window.addEventListener('storage', sync);

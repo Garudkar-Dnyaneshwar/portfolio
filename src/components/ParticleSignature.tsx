@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { sampleRippleWave } from '@/lib/rippleWave';
 import styles from './ParticleSignature.module.css';
 
 type Point = { homeX: number; homeY: number; x: number; y: number; vx: number; vy: number; color: string };
@@ -115,11 +116,11 @@ export function ParticleSignature({ name, variant = 'footer', id }: { name: stri
           const dy = point.homeY - ripple.y;
           const distance = Math.hypot(dx, dy);
           const ring = age * (ripple.ambient ? ripple.speed ?? .38 : .35);
-          const wave = ripple.ambient ? Math.cos((distance - ring) / 14) : 1;
+          const profile = ripple.ambient ? sampleRippleWave(distance - ring) : Math.exp(-(((distance - ring) / 32) ** 2));
           const entrance = Math.min(1, age / 45);
           const softness = ripple.ambient ? entrance * entrance * (3 - 2 * entrance) : 1;
-          const force = Math.exp(-(((distance - ring) / (ripple.ambient ? 36 : 32)) ** 2))
-            * (1 - age / duration) * (ripple.ambient ? ripple.strength ?? ambientStrength : hero ? 7 : 15) * wave * softness;
+          const force = profile * (1 - age / duration)
+            * (ripple.ambient ? ripple.strength ?? ambientStrength : hero ? 7 : 15) * softness;
           if (distance > .1) { offsetX += dx / distance * force; offsetY += dy / distance * force; }
         }
         const targetX = point.homeX + offsetX;
@@ -276,7 +277,7 @@ export function ParticleSignature({ name, variant = 'footer', id }: { name: stri
   );
 
   return (
-    <div ref={node => { rootRef.current = node; }} className={`${styles.signature} page-width`} aria-hidden="true">
+    <div ref={node => { rootRef.current = node; }} className={`${styles.signature} page-width`} aria-hidden="true" data-appear="fade" data-draft>
       <p className={styles.name}>{name.split(' ').map((word, index) => <span data-particle-word key={`${word}-${index}`}>{word}</span>)}</p>
       <canvas ref={canvasRef} />
     </div>

@@ -12,7 +12,7 @@
   color: var(--accent);
 }
 
-.plane { position: absolute; inset: 6px 22px 24px 6px; }
+.plane { position: absolute; inset: 6px calc(22px - var(--draft-cursor-inset, 0px)) 24px 6px; }
 .selection, .frame, .guide, .cursor { position: absolute; inset: 0; }
 .selection { inset: 0 auto auto 0; }
 .frame {
@@ -35,7 +35,7 @@
   inset: -4px 0 auto;
   transform-origin: right;
 }
-.cursor { display: none; inset: 100% auto auto 100%; }
+.cursor { display: none; inset: 100% auto auto calc(100% - var(--draft-cursor-inset, 0px)); }
 .cursor svg { display: block; transform: translate(-3px, -2px); }
 
 .pointerPaint { position: absolute; pointer-events: none; }
@@ -93,7 +93,7 @@
   .selection { animation: size-selection var(--draft-duration) var(--draft-easing) var(--draft-delay) both; }
   .frame { animation: show-frame var(--draft-duration) linear var(--draft-delay) both; }
   .guide { animation: draw-guide var(--draft-duration) var(--draft-easing) var(--draft-delay) both; }
-  .marks[data-draft-pointer='active'] {
+  .marks:is([data-draft-pointer='active'], [data-draft-target='navigation']) {
     z-index: 21;
   }
   .marks[data-draft-pointer='active'] .cursor {

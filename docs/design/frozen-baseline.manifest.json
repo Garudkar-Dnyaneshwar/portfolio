@@ -162,7 +162,7 @@
     "scripts/generate-resume.mjs": "7a2f2086217126877a91e6a6fcfff1e9a18df5b70754ebf84a394757c366a67d",
     "scripts/generate-resume.py": "1aed54dd9d4d3389003ddf142e4d8c29438a3c0e4f50a307c672fa5bd76cb6a8",
     "scripts/verify-freeze.mjs": "d3be2d5d49ee0457278a72df221a4b6d12ca3695b8f92db63c2316610fee3662",
-    "src/app/globals.css": "045b0f0b10f22b2173c7b56aaee471e57227ccb0c0b158ddcc770457937b327a",
+    "src/app/globals.css": "e52ba3f38a86074c870c877c0afaf2d78aba70edb692b181a51c4fef41352fc3",
     "src/app/icon.png/route.tsx": "6fff644657d3e58c5544b8fb66bb489aecb762174c174f3938f2050cbc03095a",
     "src/app/layout.tsx": "8993c95a8cd3f4644b084c2158afc3b0366fa86cef6fc47aad5368c1d1aaad8d",
     "src/app/not-found.tsx": "c618530a228a504fad36aabd54536d462bcc93efc2c109508681b3eb5044968f",
@@ -182,42 +182,42 @@
     "src/app/notes/uploads-and-autosave/page.tsx": "609a4e22c1084439d201b5449a1b71422827ef2de592938bcb12eed74843532f",
     "src/app/notes/what-happens-after-you-click-cancel/page.tsx": "319e2531f5f0906891258c7d2d063bd568359c1b38eb976aec2680e698d283aa",
     "src/app/opengraph-image.png/route.tsx": "7b0b3eb1b6c7e668c0114ce62d39a047cffeac6e58c6c614520a2f1976e3b3d5",
-    "src/app/page.module.css": "2c4e7c6950868110fcc7c44c82250994114a208f7daadb17e38ec1b91db5bb38",
-    "src/app/page.tsx": "eea3e07ddda37f8c7081539545138f1cb57d3a79db0889350e33e7b9c3592859",
+    "src/app/page.module.css": "34dce64a8b17c757f96e7a1fa0609aba8dd94dea9280221b786662f0209f39db",
+    "src/app/page.tsx": "e0d5ec26607ea051fa2c03d8d44a2eb7d3253dd5508ede16fd532cef657f450e",
     "src/app/resume/page.tsx": "c9d1fa840ee8bf19ac7d09b842e18692681198024b4473cbb8776786a1d9179b",
     "src/app/riso.css": "7515d62af979bfe43b7e84af3ef6bc65ae2923a9a8f051d6327f219afec60232",
     "src/app/themes.css": "d36a9c32f842d27c7bb10db2595610278074e05a4ae0668b049cfbbd9ca6f201",
     "src/app/work/internal-tools/case.module.css": "b5acea6872ce744aa5bc1182ce07da9adacf1494ce232359c1bcaf7564386267",
     "src/app/work/internal-tools/page.tsx": "f39954e9e054055b34ecc03ac8211b9a26ac0884cb03b23b8f3ee466f0704aa1",
     "src/components/AppearanceControls.module.css": "8226ffc9c9a561b5939d8a93aa6a5ca00e4461e118edc07aaf348760c8846113",
-    "src/components/AppearanceControls.tsx": "84148bdfb1625d7381affbe8b937325540938bad47e8ae32eb3604d34ad1dbae",
+    "src/components/AppearanceControls.tsx": "23d125090a88dced5327e358bbf656dc8f68447f8c3c82da516f7fd05a7ad6ba",
     "src/components/CapabilityExplorer.tsx": "cc8c49d828cab1a0532a549185ea8de3277514373bff21a808e19dfce4428677",
     "src/components/CareerVillage.module.css": "8b237b052713f82977c86f3da65af06ade00cadbfd3756d4e5e772f69297f670",
     "src/components/CareerVillage.tsx": "6ca8ea1f104f93bcfec77516ad0c0b840a4ea7c1dc2633e4364ffb43f88c00f6",
     "src/components/ContactSection.module.css": "abd7253445bc16c64c9bfccf8baa5466a550a90cd78f0d41bea9e8e321011205",
-    "src/components/ContactSection.tsx": "94d43ee093d02a4763985c1780a43f04afe07ca39fdb2282759795b091ea6da4",
+    "src/components/ContactSection.tsx": "10fecedff8923f01d20e8b856d8f8cff6ed84fac8c6872fc0727921f8e7825af",
     "src/components/DinosaurCompanion.module.css": "e75908f168794b79cdcab374635bad0093ab24926349424257a61b731e45a31e",
     "src/components/DinosaurCompanion.tsx": "7d5a0a044220f433af8f8fe7da11c2a4da8cea83df2388f5c69ee75f5771634e",
     "src/components/EngineeringDiagrams.tsx": "59057560da3ca22125de5622282b6747bf0066359260052763bcd0e68950981b",
     "src/components/EngineeringFocus.module.css": "40f8e18d6a1a26025a9970e06e1f527d219d97809cb90d74abd6e45620a02635",
-    "src/components/EngineeringFocus.tsx": "42abc8fde798894b14d2411570570dd00b3cf6fd52d79d465b5fcfabbd429566",
-    "src/components/ExperienceTimeline.module.css": "100f2a1f50e94a77f5411a81c17db8c8b9ad82b4c5a3940e2f4a24978386d9b4",
-    "src/components/ExperienceTimeline.tsx": "e1e2e631ef5a5b26a074174ab71e30dd98902e73b89198b335981536e0fd7432",
+    "src/components/EngineeringFocus.tsx": "3d03dae94c34bbf72f55c6c5bddb026164b0a5c46bb889b7d26aee7ed69c603c",
+    "src/components/ExperienceTimeline.module.css": "3e8d7fe4dc711e6b62615a29b2c73328bb7db7878c0899f96a9ec55d93928d77",
+    "src/components/ExperienceTimeline.tsx": "8c46d950d3c4ba658ad1ece54e2459a91d250e235a9f96c8bf4aea230e45a640",
     "src/components/Header.tsx": "a565a082b78e3bd1a223399e75ee4692bff8798e7c45132939da27f79583e021",
     "src/components/HeroPortrait.module.css": "9f2e1a16ec80ec7acfb8f240322f603e3a6d1769591abe36bc8f8005e0e58330",
     "src/components/HeroPortrait.tsx": "5e32abc0caea3551f54c0a366446d5cc6fa13a66e7f0b50d8c7c251be7818900",
     "src/components/JourneyThread.module.css": "a31aa270e92e8ceae64d60b1ddfaef99c68d6fd2868dc1951a4bda035918d04e",
-    "src/components/JourneyThread.tsx": "a59eaed63aaaf081131d213f82e5aa3a658a4e4994a02c26d00953c8bd8b91ac",
+    "src/components/JourneyThread.tsx": "5a1db6d9f6e841eb32b8a6f6d07129806c2b76198b70eab29fff175d7fbd3f6e",
     "src/components/LineArrow.tsx": "d11da2dc2fde61e816507c4645e454b327ff02f6281ad27b24a994f0f3d56c61",
-    "src/components/PageMotion.tsx": "87da72793228277ea41756680056e52d785dffba25bbad9ed3891b962221d21e",
+    "src/components/PageMotion.tsx": "09cefcdcedb68b54d496ad6803e6db3641f600b7838b262349afa0d8924523ca",
     "src/components/ParticleSignature.module.css": "af646f0972929b9b2fc3ff06da413809cd1c942a3a0f8a6fbcf9d239f801a3b6",
-    "src/components/ParticleSignature.tsx": "43840c07963a62e0369c27b1e078af3b9bddf5e8342841efbe7c6ee230124e3b",
+    "src/components/ParticleSignature.tsx": "8087e5285b9f32836ee2f51689e332e494713c78a52d8ec8ffbb16d88a0b6556",
     "src/components/PortfolioFooter.module.css": "7768f75bce7d386162f85b44f4d64990a35f5f35532995a775b437a927a4097a",
     "src/components/PortfolioAnalytics.tsx": "e322b6603e85942047052266b7e43cc754926f262c28b348a7469d3fcc422965",
-    "src/components/PortfolioFooter.tsx": "fd0e8ca1c3ec5bfb6bed5fda73e299b37aa9260f3a427939ffe0e575c6ea23dd",
+    "src/components/PortfolioFooter.tsx": "ba4d80859576c72c0796f0a704531a8fb5a2f818be3c735726699cd1b50e813f",
     "src/components/SystemStudy.tsx": "7e6b1aac87abeffc815ed13280e93058ed4a2f2e6c5715b5dd89380056e6560c",
-    "src/components/VerticalAtelier.module.css": "f2c8e5782f4dcce95454af185e06a722b4316fd5e64a0f8c94cb185e939dff48",
-    "src/components/VerticalAtelier.tsx": "bf91c61f96ef6b44f79b844de20a8816fd8d5db7200d9e7b4ff99079ec1b6cdd",
+    "src/components/VerticalAtelier.module.css": "f245b60b55539c177a700bd67dfcb19ee63e14a3531c97baa58c702d96f59d74",
+    "src/components/VerticalAtelier.tsx": "f9d12590d81cba8214668781289ed1af08ad76b71ec47c416a48d348fb17c6a4",
     "src/components/WorkLight.module.css": "be96135b62b205be34329473678f4dff8d51d038831956e4de417e60c73060a1",
     "src/components/WorkLight.tsx": "f8152ad7af2627d26f0c491b8a1204abea8a9d86d379e6b933231230294f718f",
     "src/content/engineering-notes.ts": "35e81ae7775b3d7ee0936ac81625beaefefab5d4f7b8b8b921c4a476e1a7f95d",
@@ -225,7 +225,7 @@
     "src/content/systemStudy.ts": "634e2c6170eb53aeaf8d44fbd7b1a5edf2b29d5e5a56bba84f3b1ba25b18e99b",
     "src/content/technology-marks.ts": "37a0ea34181e6babb7287a2057f0744222de3682e8d8833934e9cc8efdd9c390",
     "src/content/workshopLearning.ts": "7d2ba224fae7c7619b1c40cdda8c559a890fc7438b35429d48077b601a674b7b",
-    "src/lib/appearance.ts": "e70953ece7bc5e65cf782396deaf0c471f74306f45ac97d71f2edd047f3e5b39",
+    "src/lib/appearance.ts": "33086b4e2c97461429c6e09ee9f1d5f8d12a22128ced552766aef77c2aa1d2d7",
     "src/lib/atelierScene.ts": "93aabc2c65a8c1ee2d77c34110eca53323ca9570cd8cdb9f57b40d47ea104d33",
     "src/lib/careerVillageScene.ts": "ea94381ddbfe5a371a5b37a73d2ad983c808eada9af0f11f424190aae5d3a693",
     "src/lib/identity-font.ts": "15d4384c1255ac2873c9d15f8d38738f5cf4450f1c22df9c25d0bd1ce62411e7",
@@ -236,11 +236,13 @@
     "src/lib/systemScene.ts": "1d1051e9bd77526fe5da565c51c22643a3c4dad87291993f5e8e128a1d9b4ece",
     "tsconfig.json": "335ba3b4dbe95dcca7c22244c0e6559bbf585185953ac53862f4d64a7cae0131",
     "src/components/DraftingMarks.tsx": "7e7c034acdebe5f53777af264f00e9c82a5851996a3b3275817a814255377b4d",
-    "src/components/DraftingMarks.module.css": "ac4a51017d5303dd40167d6a2b33d94e9032958af10b769068a6d7a25ee874fc",
+    "src/components/DraftingMarks.module.css": "cf1708beca6181916e429a74be520fad486c5ad94b72d958ef4b9b4fd09cedf6",
     "src/components/PortfolioMark.tsx": "ac020d31db81557a2e3be3759af83b9c16d21f2b84cf5cff865f75f317ee3094",
-    "assets/identity/og-portrait.png": "e4c2c6d2901a65fd5b80aba51c14c979853e8319556880db6278d773e303b09e"
+    "assets/identity/og-portrait.png": "e4c2c6d2901a65fd5b80aba51c14c979853e8319556880db6278d773e303b09e",
+    "src/lib/homepageOpening.ts": "3365e9d61f7d064ccbcf905240d87a6bea35e571973702d4524ac4a87f9e3b3d",
+    "src/lib/rippleWave.ts": "2fc1b8dc21314e5cfe8513d31185e5c656203e9d4aad4ebe5c3e57c98e7360d9"
   },
-  "revision": 253,
+  "revision": 280,
   "amendments": [
     {
       "at": "2026-11-13T15:55:59.599550+05:30",
@@ -8069,6 +8071,604 @@
         }
       ],
       "evidence": "docs/design/frozen-baseline.md#single-drafting-arrow--revision-253"
+    },
+    {
+      "revision": 254,
+      "at": "2026-11-30T04:17:26.087Z",
+      "scope": "Draw the navbar links first on a top-of-homepage load, then hand the single arrow to the headline.",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/components/DraftingMarks.module.css",
+          "before": "ac4a51017d5303dd40167d6a2b33d94e9032958af10b769068a6d7a25ee874fc",
+          "after": "cf1708beca6181916e429a74be520fad486c5ad94b72d958ef4b9b4fd09cedf6"
+        },
+        {
+          "path": "src/components/PageMotion.tsx",
+          "before": "87da72793228277ea41756680056e52d785dffba25bbad9ed3891b962221d21e",
+          "after": "521132c6fa7253859f7ab362305b528c3ca4fdf1c443a722e8e3585b88f0017b"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#navbar-draws-first--revision-254"
+    },
+    {
+      "revision": 255,
+      "at": "2026-11-30T04:45:19.390Z",
+      "scope": "Open with one centered dot that shrinks into the start of the scroll line before drafting begins.",
+      "changedFiles": 6,
+      "changes": [
+        {
+          "path": "src/app/globals.css",
+          "before": "045b0f0b10f22b2173c7b56aaee471e57227ccb0c0b158ddcc770457937b327a",
+          "after": "549d6fbf7204247f64715d20d0e670ef0f7214772fa815a0af1bacd099aba96d"
+        },
+        {
+          "path": "src/app/page.module.css",
+          "before": "2c4e7c6950868110fcc7c44c82250994114a208f7daadb17e38ec1b91db5bb38",
+          "after": "3699965a9bc1f92ce8fd96404823fc5fa3264743728af326cf52fa307c0f40d9"
+        },
+        {
+          "path": "src/app/page.tsx",
+          "before": "eea3e07ddda37f8c7081539545138f1cb57d3a79db0889350e33e7b9c3592859",
+          "after": "d0d17523fbb00da5b1c868df1d562e3454dcc6167ae9a3bb7b7ac709398ca962"
+        },
+        {
+          "path": "src/components/JourneyThread.tsx",
+          "before": "a59eaed63aaaf081131d213f82e5aa3a658a4e4994a02c26d00953c8bd8b91ac",
+          "after": "5a1db6d9f6e841eb32b8a6f6d07129806c2b76198b70eab29fff175d7fbd3f6e"
+        },
+        {
+          "path": "src/components/PageMotion.tsx",
+          "before": "521132c6fa7253859f7ab362305b528c3ca4fdf1c443a722e8e3585b88f0017b",
+          "after": "4739c2ba05788863a5e572e760dab414f1b923fb508558b317e2fda9447f8906"
+        },
+        {
+          "path": "src/lib/homepageOpening.ts",
+          "before": null,
+          "after": "47c582c3139eb517d612afc52e458231f662fe3254aafef05f0b7bc4df25ed8c"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#opening-dot--revision-255"
+    },
+    {
+      "revision": 256,
+      "at": "2026-11-30T04:49:38.321Z",
+      "scope": "Give the opening dot two centered heartbeat pulses before it joins the scroll line.",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/app/page.module.css",
+          "before": "3699965a9bc1f92ce8fd96404823fc5fa3264743728af326cf52fa307c0f40d9",
+          "after": "38789540757680d1cba9b8d603acbebcc01fcc84cf3d3e316e30ec685e92c685"
+        },
+        {
+          "path": "src/lib/homepageOpening.ts",
+          "before": "47c582c3139eb517d612afc52e458231f662fe3254aafef05f0b7bc4df25ed8c",
+          "after": "23fa61923574687c4a2174aab79bc741c14fc9290fd3a139cade29d0991fd3e7"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#opening-heartbeat--revision-256"
+    },
+    {
+      "revision": 257,
+      "at": "2026-11-30T05:15:01.801Z",
+      "scope": "Share the opening fallback deadline between the backdrop and the hero to prevent a flash before drafting.",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/app/globals.css",
+          "before": "549d6fbf7204247f64715d20d0e670ef0f7214772fa815a0af1bacd099aba96d",
+          "after": "76e08189e82a51e7cb12b404c54002150179b6ce93b7c58a925c5d0bfbd82546"
+        },
+        {
+          "path": "src/app/page.module.css",
+          "before": "38789540757680d1cba9b8d603acbebcc01fcc84cf3d3e316e30ec685e92c685",
+          "after": "5543686559b509dab5470be2ac6565ad7a0d69983539160b982a81b8cff2577e"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#hero-handoff-without-a-flash--revision-257"
+    },
+    {
+      "revision": 258,
+      "at": "2026-11-30T05:17:12.513Z",
+      "scope": "Remove the Code, Systems, and People row and its decoration beneath the portrait.",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/app/page.module.css",
+          "before": "5543686559b509dab5470be2ac6565ad7a0d69983539160b982a81b8cff2577e",
+          "after": "091c4bbd39e8ef54a1e82e20c15eb40ec6449832b956b0f64b50a279888ca737"
+        },
+        {
+          "path": "src/app/page.tsx",
+          "before": "d0d17523fbb00da5b1c868df1d562e3454dcc6167ae9a3bb7b7ac709398ca962",
+          "after": "de56bdc6425eceef18a19473f0889c471d562488c4d58b96a871533f492e3462"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#portrait-footer-row-removal--revision-258"
+    },
+    {
+      "revision": 259,
+      "at": "2026-11-30T05:23:46.245Z",
+      "scope": "Use drafting frames for remaining homepage text entrances, including the hero employer and location line.",
+      "changedFiles": 8,
+      "changes": [
+        {
+          "path": "src/app/page.tsx",
+          "before": "de56bdc6425eceef18a19473f0889c471d562488c4d58b96a871533f492e3462",
+          "after": "b3d45f66aa2ad2bde6589584cc1b795961a126592646000d8e2a6ea9533c3fcc"
+        },
+        {
+          "path": "src/components/ContactSection.tsx",
+          "before": "94d43ee093d02a4763985c1780a43f04afe07ca39fdb2282759795b091ea6da4",
+          "after": "10fecedff8923f01d20e8b856d8f8cff6ed84fac8c6872fc0727921f8e7825af"
+        },
+        {
+          "path": "src/components/EngineeringFocus.tsx",
+          "before": "42abc8fde798894b14d2411570570dd00b3cf6fd52d79d465b5fcfabbd429566",
+          "after": "3d03dae94c34bbf72f55c6c5bddb026164b0a5c46bb889b7d26aee7ed69c603c"
+        },
+        {
+          "path": "src/components/PageMotion.tsx",
+          "before": "4739c2ba05788863a5e572e760dab414f1b923fb508558b317e2fda9447f8906",
+          "after": "ac7ee64206c526eacfaedcb2ff4ad7dacca871a5a1106d0632883f5e3059cbe7"
+        },
+        {
+          "path": "src/components/ParticleSignature.tsx",
+          "before": "43840c07963a62e0369c27b1e078af3b9bddf5e8342841efbe7c6ee230124e3b",
+          "after": "410b0ff8d80d73eaff5a1989fe8c5556e5b295fb455e1b16ee2bacc07a76980b"
+        },
+        {
+          "path": "src/components/PortfolioFooter.tsx",
+          "before": "fd0e8ca1c3ec5bfb6bed5fda73e299b37aa9260f3a427939ffe0e575c6ea23dd",
+          "after": "ba4d80859576c72c0796f0a704531a8fb5a2f818be3c735726699cd1b50e813f"
+        },
+        {
+          "path": "src/components/VerticalAtelier.module.css",
+          "before": "f2c8e5782f4dcce95454af185e06a722b4316fd5e64a0f8c94cb185e939dff48",
+          "after": "f245b60b55539c177a700bd67dfcb19ee63e14a3531c97baa58c702d96f59d74"
+        },
+        {
+          "path": "src/components/VerticalAtelier.tsx",
+          "before": "bf91c61f96ef6b44f79b844de20a8816fd8d5db7200d9e7b4ff99079ec1b6cdd",
+          "after": "f9d12590d81cba8214668781289ed1af08ad76b71ec47c416a48d348fb17c6a4"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#homepage-text-drafting--revision-259"
+    },
+    {
+      "revision": 260,
+      "at": "2026-11-30T05:32:20.150Z",
+      "scope": "Slow the opening heartbeat and add one fading ripple when the dot joins the scroll line.",
+      "changedFiles": 4,
+      "changes": [
+        {
+          "path": "src/app/globals.css",
+          "before": "76e08189e82a51e7cb12b404c54002150179b6ce93b7c58a925c5d0bfbd82546",
+          "after": "7b26d150025d745b2213dad112ae5bfe0fe0199b48bfbfe29eec8646c0f91dd9"
+        },
+        {
+          "path": "src/app/page.module.css",
+          "before": "091c4bbd39e8ef54a1e82e20c15eb40ec6449832b956b0f64b50a279888ca737",
+          "after": "ebc08f1d2c54edee19c400c0a923436898d4d03cce2edfd60d9147c35c7a2d8a"
+        },
+        {
+          "path": "src/app/page.tsx",
+          "before": "b3d45f66aa2ad2bde6589584cc1b795961a126592646000d8e2a6ea9533c3fcc",
+          "after": "c8217108ce8bc0797caa5f27f9e51dfdb5bc6d3bf428435f3c6885de719255e3"
+        },
+        {
+          "path": "src/lib/homepageOpening.ts",
+          "before": "23fa61923574687c4a2174aab79bc741c14fc9290fd3a139cade29d0991fd3e7",
+          "after": "37c9181492fd37362911083b4422df3fe531964a11083eaaf9c20da09028570f"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#opening-dot-landing-ripple--revision-260"
+    },
+    {
+      "revision": 261,
+      "at": "2026-11-30T05:36:35.959Z",
+      "scope": "Emit one expanding ripple from the viewport center as the dot departs.",
+      "changedFiles": 3,
+      "changes": [
+        {
+          "path": "src/app/page.module.css",
+          "before": "ebc08f1d2c54edee19c400c0a923436898d4d03cce2edfd60d9147c35c7a2d8a",
+          "after": "c00d82926d9d01f8d4e44c68b416c59a3aa2c01cc97186907aae94d6518d1723"
+        },
+        {
+          "path": "src/app/page.tsx",
+          "before": "c8217108ce8bc0797caa5f27f9e51dfdb5bc6d3bf428435f3c6885de719255e3",
+          "after": "21416a8eaa646a6637391d0d6a8eed35888cfe772a636646a413a0d383b47b6d"
+        },
+        {
+          "path": "src/lib/homepageOpening.ts",
+          "before": "37c9181492fd37362911083b4422df3fe531964a11083eaaf9c20da09028570f",
+          "after": "9839d438b5614234a38a2bde48b112892ba9c84cab210c451cea875d1d02bf48"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#opening-dot-center-ripple--revision-261"
+    },
+    {
+      "revision": 262,
+      "at": "2026-11-30T05:40:43.952Z",
+      "scope": "Fill the viewport with a soft accent pulse as the opening dot leaves the center.",
+      "changedFiles": 3,
+      "changes": [
+        {
+          "path": "src/app/page.module.css",
+          "before": "c00d82926d9d01f8d4e44c68b416c59a3aa2c01cc97186907aae94d6518d1723",
+          "after": "f4e5e9ca48efb2afb1ac05a701b4b66caf46dc9b07bd5a66c45a322d4682f5fb"
+        },
+        {
+          "path": "src/app/page.tsx",
+          "before": "21416a8eaa646a6637391d0d6a8eed35888cfe772a636646a413a0d383b47b6d",
+          "after": "03731041e95cae33f0e4f10c00a7d508252beb945f161728ed54c255ad60fb17"
+        },
+        {
+          "path": "src/lib/homepageOpening.ts",
+          "before": "9839d438b5614234a38a2bde48b112892ba9c84cab210c451cea875d1d02bf48",
+          "after": "511c3ac07c46c6137aa03d60bf37888743c3d17ec90242a5d10e70afb817ef82"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#full-screen-opening-pulse--revision-262"
+    },
+    {
+      "revision": 263,
+      "at": "2026-11-30T05:47:31.549Z",
+      "scope": "Send one soft wave outward from the opening dot through the viewport edges and corners during its flight.",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/app/page.module.css",
+          "before": "f4e5e9ca48efb2afb1ac05a701b4b66caf46dc9b07bd5a66c45a322d4682f5fb",
+          "after": "16997a44a24dad6a4ec0a0324de04da461d0057fca2b12dfbdb3cdaf7caf0795"
+        },
+        {
+          "path": "src/lib/homepageOpening.ts",
+          "before": "511c3ac07c46c6137aa03d60bf37888743c3d17ec90242a5d10e70afb817ef82",
+          "after": "65832d28ac4cb50bb5b25147c70e01db37ec48e23bc46fcc53dfe74eb871e6c0"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#traveling-opening-pulse--revision-263"
+    },
+    {
+      "revision": 264,
+      "at": "2026-11-30T05:50:05.423Z",
+      "scope": "Use three soft circular ripples of decreasing intensity and carry the leading crest across the viewport corners.",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/app/page.module.css",
+          "before": "16997a44a24dad6a4ec0a0324de04da461d0057fca2b12dfbdb3cdaf7caf0795",
+          "after": "8eb6482ca63fd1c4ace35c1bd1b85c7c7ca5b021b5c4dd4518da12da7e79d568"
+        },
+        {
+          "path": "src/lib/homepageOpening.ts",
+          "before": "65832d28ac4cb50bb5b25147c70e01db37ec48e23bc46fcc53dfe74eb871e6c0",
+          "after": "b811e0d4beac2b1df59d2174eedaeb3b9ea275187e6a3063accb051be20cce6f"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#circular-opening-ripples--revision-264"
+    },
+    {
+      "revision": 265,
+      "at": "2026-11-30T05:52:04.391Z",
+      "scope": "Soften the accent on all three opening ripples by about 40%.",
+      "changedFiles": 1,
+      "changes": [
+        {
+          "path": "src/app/page.module.css",
+          "before": "8eb6482ca63fd1c4ace35c1bd1b85c7c7ca5b021b5c4dd4518da12da7e79d568",
+          "after": "e851ad99836d570f4a389f8062968808f3012dbd4c0400be126953697d209bc1"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#softer-opening-ripples--revision-265"
+    },
+    {
+      "revision": 266,
+      "at": "2026-11-30T06:19:14.774Z",
+      "scope": "Use softer and broader ripple crests so the opening dot remains easy to follow.",
+      "changedFiles": 1,
+      "changes": [
+        {
+          "path": "src/app/page.module.css",
+          "before": "e851ad99836d570f4a389f8062968808f3012dbd4c0400be126953697d209bc1",
+          "after": "d33ff38bf3540c9f6dfb59d813c26a9530b0e5876302db75434a5e490b522e8d"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#clearer-opening-dot--revision-266"
+    },
+    {
+      "revision": 267,
+      "at": "2026-11-30T06:25:36.786Z",
+      "scope": "Synchronize the opening droplet, center impact, circular ripples, scroll line landing and reveal.",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/app/page.module.css",
+          "before": "d33ff38bf3540c9f6dfb59d813c26a9530b0e5876302db75434a5e490b522e8d",
+          "after": "6e86296592e83d4ca6ba3c2dc3ebb0213d45388cb0984844bf2fa3ed94741a52"
+        },
+        {
+          "path": "src/lib/homepageOpening.ts",
+          "before": "b811e0d4beac2b1df59d2174eedaeb3b9ea275187e6a3063accb051be20cce6f",
+          "after": "03ea8c34c5c7b6654d5cdb93f432605132a1deae17a3c640b628c7eaba3678f6"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#opening-droplet--revision-267"
+    },
+    {
+      "revision": 268,
+      "at": "2026-11-30T06:30:41.804Z",
+      "scope": "Refine the droplet acceleration and impact with coordinated lighting, a contact shadow, and a color-matched landing.",
+      "changedFiles": 3,
+      "changes": [
+        {
+          "path": "src/app/page.module.css",
+          "before": "6e86296592e83d4ca6ba3c2dc3ebb0213d45388cb0984844bf2fa3ed94741a52",
+          "after": "0517477b4084e2ac36773cb77b4036d9fd06a63635e76b83295ad11cd9625903"
+        },
+        {
+          "path": "src/app/page.tsx",
+          "before": "03731041e95cae33f0e4f10c00a7d508252beb945f161728ed54c255ad60fb17",
+          "after": "c202a6dfb6263bdace55c3faa20b8a606ff7325625e6c84366c8e0ae1a4b2704"
+        },
+        {
+          "path": "src/lib/homepageOpening.ts",
+          "before": "03ea8c34c5c7b6654d5cdb93f432605132a1deae17a3c640b628c7eaba3678f6",
+          "after": "544ca8646ef56611a482d3f1fa8c323967eef21427f95737615cc31db6e87f24"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#droplet-lighting-and-contact--revision-268"
+    },
+    {
+      "revision": 269,
+      "at": "2026-11-30T06:33:38.131Z",
+      "scope": "Light the opening droplet and ripples from the upper right and project the cast shadow onto the backdrop.",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/app/page.module.css",
+          "before": "0517477b4084e2ac36773cb77b4036d9fd06a63635e76b83295ad11cd9625903",
+          "after": "962c6daad7bcd8da63f47d9159472cccd2454c8d8923bf39f818507c1e2ac7dd"
+        },
+        {
+          "path": "src/lib/homepageOpening.ts",
+          "before": "544ca8646ef56611a482d3f1fa8c323967eef21427f95737615cc31db6e87f24",
+          "after": "9811160d71cda8bda6d915db486710f9135ad0602a635635f4983c8f56ac4a11"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#upper-right-light-and-cast-shadow--revision-269"
+    },
+    {
+      "revision": 270,
+      "at": "2026-11-30T06:43:08.350Z",
+      "scope": "Use a pointed falling droplet and round its outline at surface contact.",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/app/page.module.css",
+          "before": "962c6daad7bcd8da63f47d9159472cccd2454c8d8923bf39f818507c1e2ac7dd",
+          "after": "fdfcab0376888407b088b485653df6a50076ffba77aa1f672a70f70c810ef95d"
+        },
+        {
+          "path": "src/lib/homepageOpening.ts",
+          "before": "9811160d71cda8bda6d915db486710f9135ad0602a635635f4983c8f56ac4a11",
+          "after": "5a92ac3b766b1cb535008e8c71314b5c16182aa7d80eeee312798c83fdae7d1c"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#pointed-droplet-and-round-docking-dot--revision-270"
+    },
+    {
+      "revision": 271,
+      "at": "2026-11-30T07:49:52.545Z",
+      "scope": "Launch three independent ripple crests from the center impact with steady radial travel and decreasing amplitude.",
+      "changedFiles": 3,
+      "changes": [
+        {
+          "path": "src/app/page.module.css",
+          "before": "fdfcab0376888407b088b485653df6a50076ffba77aa1f672a70f70c810ef95d",
+          "after": "810ebdde48af64759484503f507556088968f70b39f483c7dfea1b012a8f11aa"
+        },
+        {
+          "path": "src/app/page.tsx",
+          "before": "c202a6dfb6263bdace55c3faa20b8a606ff7325625e6c84366c8e0ae1a4b2704",
+          "after": "8c2092baf8794600fd0d85c09b018a677d169b41a7a31bd656f08455d63b57cd"
+        },
+        {
+          "path": "src/lib/homepageOpening.ts",
+          "before": "5a92ac3b766b1cb535008e8c71314b5c16182aa7d80eeee312798c83fdae7d1c",
+          "after": "442147602670b4dee2e1b4cbc2a0eb56a6d708121f2048030445e50323de5b4a"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#outward-ripple-propagation--revision-271"
+    },
+    {
+      "revision": 272,
+      "at": "2026-11-30T07:52:22.682Z",
+      "scope": "Shuffle Riso, Neon, and Glitch on fresh tabs and browser refreshes.",
+      "changedFiles": 1,
+      "changes": [
+        {
+          "path": "src/lib/appearance.ts",
+          "before": "e70953ece7bc5e65cf782396deaf0c471f74306f45ac97d71f2edd047f3e5b39",
+          "after": "9e81157c3cd83a0b280d1dfd582b31ac10970c794f1b34de90291c56cbf3dad1"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#opening-palette-shuffle--revision-272"
+    },
+    {
+      "revision": 273,
+      "at": "2026-11-30T07:59:34.977Z",
+      "scope": "Raise a small splash at impact and make the bead that separates from it become the scroll line marker.",
+      "changedFiles": 3,
+      "changes": [
+        {
+          "path": "src/app/page.module.css",
+          "before": "810ebdde48af64759484503f507556088968f70b39f483c7dfea1b012a8f11aa",
+          "after": "f769aace5f5d2563ce68e57d92cb82fe408959d58f581585decda97347d73c73"
+        },
+        {
+          "path": "src/app/page.tsx",
+          "before": "8c2092baf8794600fd0d85c09b018a677d169b41a7a31bd656f08455d63b57cd",
+          "after": "671d9098eb24d33c4df7d84fc3e0de204574e5566508b3428ca90a1fe2714553"
+        },
+        {
+          "path": "src/lib/homepageOpening.ts",
+          "before": "442147602670b4dee2e1b4cbc2a0eb56a6d708121f2048030445e50323de5b4a",
+          "after": "79e177af59f004bc0a5b912032750e9c8fe500e938f111addfd3e4da1e4da26a"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#splash-and-scroll-line-handoff--revision-273"
+    },
+    {
+      "revision": 274,
+      "at": "2026-11-30T08:02:25.508Z",
+      "scope": "Reserve Riso, Neon, and Glitch for the first browser visit and shuffle the remaining palettes on return.",
+      "changedFiles": 3,
+      "changes": [
+        {
+          "path": "src/components/AppearanceControls.tsx",
+          "before": "84148bdfb1625d7381affbe8b937325540938bad47e8ae32eb3604d34ad1dbae",
+          "after": "23d125090a88dced5327e358bbf656dc8f68447f8c3c82da516f7fd05a7ad6ba"
+        },
+        {
+          "path": "src/lib/appearance.ts",
+          "before": "9e81157c3cd83a0b280d1dfd582b31ac10970c794f1b34de90291c56cbf3dad1",
+          "after": "2c0b1022a728350e1be335a38f45120dc4cb21d1ce2facf03f544f8a4b383720"
+        },
+        {
+          "path": "src/lib/homepageOpening.ts",
+          "before": "79e177af59f004bc0a5b912032750e9c8fe500e938f111addfd3e4da1e4da26a",
+          "after": "6f199a615e066401a8b8a4577e8301c3cd5d2586e00aee02eb6788f85cfdab5a"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#first-visit-and-returning-palettes--revision-274"
+    },
+    {
+      "revision": 275,
+      "at": "2026-11-30T08:07:14.413Z",
+      "scope": "Keep the active Experience dot visible through desktop and mobile card handoffs.",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/components/ExperienceTimeline.module.css",
+          "before": "100f2a1f50e94a77f5411a81c17db8c8b9ad82b4c5a3940e2f4a24978386d9b4",
+          "after": "3e8d7fe4dc711e6b62615a29b2c73328bb7db7878c0899f96a9ec55d93928d77"
+        },
+        {
+          "path": "src/components/ExperienceTimeline.tsx",
+          "before": "e1e2e631ef5a5b26a074174ab71e30dd98902e73b89198b335981536e0fd7432",
+          "after": "8c46d950d3c4ba658ad1ece54e2459a91d250e235a9f96c8bf4aea230e45a640"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#experience-card-and-dot-handoffs--revision-275"
+    },
+    {
+      "revision": 276,
+      "at": "2026-11-30T08:11:27.306Z",
+      "scope": "Use the footer name canvas wave shape for the opening ripple.",
+      "changedFiles": 5,
+      "changes": [
+        {
+          "path": "src/app/page.module.css",
+          "before": "f769aace5f5d2563ce68e57d92cb82fe408959d58f581585decda97347d73c73",
+          "after": "34dce64a8b17c757f96e7a1fa0609aba8dd94dea9280221b786662f0209f39db"
+        },
+        {
+          "path": "src/app/page.tsx",
+          "before": "671d9098eb24d33c4df7d84fc3e0de204574e5566508b3428ca90a1fe2714553",
+          "after": "e0d5ec26607ea051fa2c03d8d44a2eb7d3253dd5508ede16fd532cef657f450e"
+        },
+        {
+          "path": "src/components/ParticleSignature.tsx",
+          "before": "410b0ff8d80d73eaff5a1989fe8c5556e5b295fb455e1b16ee2bacc07a76980b",
+          "after": "8087e5285b9f32836ee2f51689e332e494713c78a52d8ec8ffbb16d88a0b6556"
+        },
+        {
+          "path": "src/lib/homepageOpening.ts",
+          "before": "6f199a615e066401a8b8a4577e8301c3cd5d2586e00aee02eb6788f85cfdab5a",
+          "after": "3aae37b9505e7cfb15e80532a889e501583ccb2db626521ab2520c88b9751906"
+        },
+        {
+          "path": "src/lib/rippleWave.ts",
+          "before": null,
+          "after": "2fc1b8dc21314e5cfe8513d31185e5c656203e9d4aad4ebe5c3e57c98e7360d9"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#shared-opening-and-signature-ripple--revision-276"
+    },
+    {
+      "revision": 277,
+      "at": "2026-11-30T08:13:31.033Z",
+      "scope": "Include all thirteen palettes in the returning visit shuffle.",
+      "changedFiles": 1,
+      "changes": [
+        {
+          "path": "src/lib/appearance.ts",
+          "before": "2c0b1022a728350e1be335a38f45120dc4cb21d1ce2facf03f544f8a4b383720",
+          "after": "33086b4e2c97461429c6e09ee9f1d5f8d12a22128ced552766aef77c2aa1d2d7"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#all-palettes-on-return--revision-277"
+    },
+    {
+      "revision": 278,
+      "at": "2026-11-30T08:18:34.462Z",
+      "scope": "Staged DG accent assembly after dot docking and measured arrow handoff",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/app/globals.css",
+          "before": "7b26d150025d745b2213dad112ae5bfe0fe0199b48bfbfe29eec8646c0f91dd9",
+          "after": "25a9f4761b60c4310f16fe7b9a6344fb82bbcdef0b8915494b03a1f71bb8399f"
+        },
+        {
+          "path": "src/components/PageMotion.tsx",
+          "before": "ac7ee64206c526eacfaedcb2ff4ad7dacca871a5a1106d0632883f5e3059cbe7",
+          "after": "09cefcdcedb68b54d496ad6803e6db3641f600b7838b262349afa0d8924523ca"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#dot-monogram-and-drafting-arrow--revision-278"
+    },
+    {
+      "revision": 279,
+      "at": "2026-11-30T08:24:18.840Z",
+      "scope": "Opening rebound-bead pause and slower settlement",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/app/globals.css",
+          "before": "25a9f4761b60c4310f16fe7b9a6344fb82bbcdef0b8915494b03a1f71bb8399f",
+          "after": "60734d779a21722f2979e299a73f4a52ba5bb6b2c32198fa1c5f312b0b439606"
+        },
+        {
+          "path": "src/lib/homepageOpening.ts",
+          "before": "3aae37b9505e7cfb15e80532a889e501583ccb2db626521ab2520c88b9751906",
+          "after": "4772e445cca0a2f6a3f027325cc11d901d42c5e08d91f4e5107d7194d4f1ba03"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#pause-on-the-rebound-bead--revision-279"
+    },
+    {
+      "revision": 280,
+      "at": "2026-11-30T08:31:11.718Z",
+      "scope": "Independent startup and playback timing for the opening drop",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/app/globals.css",
+          "before": "60734d779a21722f2979e299a73f4a52ba5bb6b2c32198fa1c5f312b0b439606",
+          "after": "e52ba3f38a86074c870c877c0afaf2d78aba70edb692b181a51c4fef41352fc3"
+        },
+        {
+          "path": "src/lib/homepageOpening.ts",
+          "before": "4772e445cca0a2f6a3f027325cc11d901d42c5e08d91f4e5107d7194d4f1ba03",
+          "after": "3365e9d61f7d064ccbcf905240d87a6bea35e571973702d4524ac4a87f9e3b3d"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#opening-timing-on-slower-startup--revision-280"
     }
   ],
   "sectionFreezes": {

@@ -1,0 +1,272 @@
+import { rememberSettledPalette } from './appearance';
+import { journeyDotRadius } from './journeyDots';
+import { sampleRippleWave } from './rippleWave';
+
+const openingMotion = '(prefers-reduced-motion: no-preference) and (forced-colors: none)';
+const openingStartBudget = 1400;
+const openingDuration = 1840;
+
+// Use matching vertices so the pointed silhouette can round out at impact.
+function openingOutline(rightSide: [number, number][]) {
+  const leftSide = rightSide.slice(1, -1).reverse().map(([x, y]) => [100 - x, y]);
+  return `polygon(${[...rightSide, ...leftSide].map(([x, y]) => `${x}% ${y}%`).join(', ')})`;
+}
+
+const dropOutline = openingOutline([
+  [50, 0], [54, 9], [59, 18], [66, 27], [73, 35], [81, 44], [88, 52], [94, 60],
+  [98, 68], [100, 75], [98, 82], [94, 88], [87, 94], [78, 97], [68, 99], [58, 99.7], [50, 100],
+]);
+const roundOutline = openingOutline(Array.from({ length: 17 }, (_, index) => {
+  const angle = index * Math.PI / 16;
+  return [+(50 + 50 * Math.sin(angle)).toFixed(2), +(50 - 50 * Math.cos(angle)).toFixed(2)];
+}));
+
+export const homepageOpeningInit = `(() => {
+  const root = document.documentElement;
+  const navigation = performance.getEntriesByType('navigation')[0];
+  if ((!location.hash || location.hash === '#main') && scrollY <= 12 && !document.hidden
+    && navigation?.type !== 'back_forward'
+    && root.dataset.motion !== 'reduced' && matchMedia(${JSON.stringify(openingMotion)}).matches) {
+    const start = String(performance.now());
+    root.dataset.homepageOpening = start;
+    setTimeout(() => {
+      if (root.dataset.homepageOpening === start) delete root.dataset.homepageOpening;
+    }, ${openingStartBudget});
+  }
+})()`;
+
+/** Join the temporary opening dot to the real start of the scroll drawing. */
+export function playHomepageOpening(onReady: () => void) {
+  const root = document.documentElement;
+  const veil = document.querySelector<HTMLElement>('[data-opening-veil]');
+  const backdrop = veil?.querySelector('[data-opening-backdrop]');
+  const jet = veil?.querySelector('[data-opening-jet]');
+  const dot = veil?.querySelector<HTMLElement>('[data-opening-dot]');
+  const pulse = veil?.querySelector<HTMLCanvasElement>('[data-opening-pulse]');
+  const shadow = veil?.querySelector('[data-opening-shadow]');
+  const surface = dot?.querySelector('[data-opening-surface]');
+  const route = document.querySelector('[data-journey-thread]');
+  const motion = window.matchMedia(openingMotion);
+  const openingRequestedAt = root.dataset.homepageOpening;
+  const startDeadline = Number(openingRequestedAt) + openingStartBudget;
+  const remaining = startDeadline - performance.now();
+  if (!veil || !backdrop || !dot || !route || !motion.matches || root.dataset.motion === 'reduced'
+    || document.hidden || window.scrollY > 12 || remaining <= 0 || !Number.isFinite(remaining)
+    || typeof dot.animate !== 'function') {
+    delete root.dataset.homepageOpening;
+    rememberSettledPalette();
+    onReady();
+    return;
+  }
+
+  const events = new AbortController();
+  const signal = events.signal;
+  let droplet: Animation | undefined;
+  let rippleFrame = 0;
+  const animations: Animation[] = [];
+  const cleanup = () => {
+    observer.disconnect();
+    window.clearTimeout(deadline);
+    cancelAnimationFrame(rippleFrame);
+    events.abort();
+    animations.forEach(animation => animation.cancel());
+    if (!veil.isConnected) delete root.dataset.homepageOpening;
+  };
+  const finish = () => {
+    if (signal.aborted) return;
+    cleanup();
+    delete root.dataset.homepageOpening;
+    rememberSettledPalette();
+    onReady();
+  };
+  const startOpening = () => {
+    const origin = route.querySelector('[data-journey-origin]');
+    if (!origin || droplet) return;
+    if (performance.now() >= startDeadline) {
+      finish();
+      return;
+    }
+    const destination = origin.getBoundingClientRect();
+    const initial = dot.getBoundingClientRect();
+    const dx = destination.left + destination.width / 2 - initial.left - initial.width / 2;
+    const dy = destination.top + destination.height / 2 - initial.top - initial.height / 2;
+    if (!destination.width || !initial.width || dy >= 0) {
+      finish();
+      return;
+    }
+    observer.disconnect();
+    window.clearTimeout(deadline);
+    // The bootstrap timeout only releases an opening that never started.
+    root.dataset.homepageOpening = 'playing';
+    deadline = window.setTimeout(finish, openingDuration + 120);
+
+    const at = (time: number) => time / openingDuration;
+    const impact = at(476);
+    const impactStretch = 1.51;
+    const squash = at(525);
+    const release = at(672);
+    const depart = at(905);
+    const arrival = at(1640);
+    const dropY = -(veil.clientHeight / 2 + initial.width);
+    const dockedScale = (journeyDotRadius * 2 + 1) / initial.width;
+    const pose = (x: number, y: number, width: number, height = width) => (
+      `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) scale(${width}, ${height})`
+    );
+    const startTime = document.timeline.currentTime;
+    const play = (element: Element, frames: Keyframe[], timing?: KeyframeAnimationOptions) => {
+      const animation = element.animate(frames, { duration: openingDuration, ...timing });
+      if (startTime !== null) animation.startTime = startTime;
+      animations.push(animation);
+      return animation;
+    };
+
+    const width = veil.clientWidth;
+    const height = veil.clientHeight;
+    const diagonal = Math.hypot(width, height);
+    const bead = { x: 0, y: -initial.width * 1.36, scaleX: .7, scaleY: .7, height: .029, shape: roundOutline };
+    const docked = { x: dx, y: dy, scaleX: dockedScale, scaleY: dockedScale, height: 0, shape: roundOutline };
+    const flight = [
+      { offset: 0, x: 0, y: dropY, scaleX: .7, scaleY: 1.16, height: .145, shape: dropOutline, easing: 'cubic-bezier(.55, .16, .72, .55)' },
+      { offset: at(308), x: 0, y: dropY * .58, scaleX: .77, scaleY: 1.34, height: .065, shape: dropOutline, easing: 'cubic-bezier(.24, .16, .52, .42)' },
+      { offset: impact, x: 0, y: -initial.width * impactStretch / 2, scaleX: .83, scaleY: impactStretch, height: .009, shape: dropOutline, easing: 'ease-out' },
+      { offset: squash, x: 0, y: 0, scaleX: 1.20, scaleY: .73, height: 0, shape: roundOutline, easing: 'cubic-bezier(.39, .16, .58, .6)' },
+      { offset: at(602), x: 0, y: -initial.width * .57, scaleX: .68, scaleY: .88, height: .016, shape: roundOutline, easing: 'cubic-bezier(.30, .35, .55, 1)' },
+      // Let the water column fall away beneath the rebound bead before it departs.
+      { offset: release, ...bead },
+      { offset: depart, ...bead, easing: 'cubic-bezier(.45, 0, .38, 1)' },
+      { offset: arrival, ...docked },
+      { offset: 1, ...docked },
+    ];
+    droplet = play(dot, flight.map(frame => ({
+      offset: frame.offset,
+      easing: frame.easing,
+      transform: pose(frame.x, frame.y, frame.scaleX, frame.scaleY),
+      clipPath: frame.shape,
+      borderRadius: frame.shape === roundOutline ? '50%' : '0',
+      boxShadow: `inset 0 0 0 ${frame.offset === 1 ? 1 / dockedScale : 0}px var(--background)`,
+      opacity: 1,
+    })), { fill: 'forwards' });
+    play(backdrop, [{ opacity: 1 }, { opacity: 1, offset: arrival, easing: 'ease-in-out' }, { opacity: 0 }], { fill: 'forwards' });
+    if (jet) {
+      const jetPose = (x: number, y: number) => `translate(-50%, -100%) scale(${x}, ${y})`;
+      // The bead rises out of the column, then the column collapses back into the ripple center.
+      play(jet, [
+        { offset: 0, transform: jetPose(1.14, .05), opacity: 0 },
+        { offset: squash, transform: jetPose(1.14, .05), opacity: 0, easing: 'ease-out' },
+        { offset: at(603), transform: jetPose(1, .86), opacity: .86, easing: 'ease-in-out' },
+        { offset: release, transform: jetPose(.91, .69), opacity: .72, easing: 'ease-in' },
+        { offset: at(777), transform: jetPose(1.12, .22), opacity: .21, easing: 'ease-out' },
+        { offset: at(840), transform: jetPose(1.24, .06), opacity: 0 },
+        { offset: 1, transform: jetPose(1.24, .06), opacity: 0 },
+      ]);
+    }
+    if (shadow) {
+      const lightX = width * .54;
+      const lightY = -height * .58;
+      const lightHeight = diagonal * .64;
+      const lightRadius = diagonal * .055;
+      play(shadow, flight.map(frame => {
+        // Extend the ray from the light through the drop onto the backdrop plane.
+        const lift = frame.height * diagonal;
+        const projection = lift / (lightHeight - lift);
+        const spread = lightRadius * projection;
+        const blurScale = 2 * (spread + 1.5) / initial.width;
+        const magnification = 1 + projection;
+        const projectedRadius = initial.width * Math.max(frame.scaleX, frame.scaleY) * magnification / 2;
+        const shadowStrength = .86 * (projectedRadius / (projectedRadius + spread)) ** 2;
+        return {
+          offset: frame.offset,
+          easing: frame.easing,
+          transform: pose(
+            frame.x + (frame.x - lightX) * projection,
+            frame.y + (frame.y - lightY) * projection,
+            frame.scaleX * magnification + blurScale,
+            frame.scaleY * magnification + blurScale,
+          ),
+          opacity: frame.offset < arrival ? shadowStrength : 0,
+        };
+      }));
+    }
+    if (surface) {
+      play(surface, [
+        { opacity: 1 }, { opacity: 1, offset: at(686), easing: 'ease-in-out' },
+        { opacity: 0, offset: at(1190) }, { opacity: 0 },
+      ], { fill: 'forwards' });
+    }
+    const ctx = pulse?.getContext('2d');
+    if (pulse && ctx) {
+      // Reuse the footer's oscillation at the scale of the opening surface.
+      const pixelRatio = Math.min(1.5, 1440 / Math.max(width, height));
+      pulse.width = Math.round(width * pixelRatio);
+      pulse.height = Math.round(height * pixelRatio);
+      ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      const ink = ctx.createLinearGradient(width, 0, 0, height);
+      const theme = getComputedStyle(root);
+      const accent = theme.getPropertyValue('--accent').trim();
+      ink.addColorStop(0, theme.getPropertyValue('--accent-hover').trim() || accent);
+      ink.addColorStop(1, accent);
+      const cx = width / 2;
+      const cy = height / 2;
+      const spacing = diagonal * .078;
+      const phaseLength = spacing / (2 * Math.PI);
+      const smoothstep = (value: number) => {
+        const t = Math.max(0, Math.min(1, value));
+        return t * t * (3 - 2 * t);
+      };
+      const paintRipple = () => {
+        const progress = Number(droplet?.currentTime) / openingDuration;
+        const age = (progress - impact) * openingDuration;
+        if (age > 0) {
+          const front = initial.width * .35 + age / 1000 * diagonal * .77;
+          const inner = Math.max(0, front - 2.6 * spacing);
+          ctx.clearRect(0, 0, width, height);
+          if (inner >= diagonal / 2) return;
+          const outer = front + .50 * spacing;
+          const gradient = ctx.createRadialGradient(cx, cy, inner, cx, cy, outer);
+          const appearance = smoothstep(age / 46) * (1 - smoothstep((progress - arrival) / (1 - arrival)));
+          for (let step = 0; step <= 64; step++) {
+            const fraction = step / 64;
+            const radius = inner + (outer - inner) * fraction;
+            const offset = radius - front;
+            const spread = spacing * (offset > 0 ? .27 : 1.55);
+            const pressure = sampleRippleWave(offset, spread, phaseLength);
+            const strength = .25 * appearance / Math.sqrt(1 + radius / (diagonal * .19));
+            const tail = smoothstep((offset + 2.6 * spacing) / (.35 * spacing));
+            const alpha = (step === 0 && inner > 0) || step === 64 ? 0 : strength * tail * Math.max(0, pressure, -.12 * pressure);
+            gradient.addColorStop(fraction, `rgba(0, 0, 0, ${alpha})`);
+          }
+          ctx.fillStyle = gradient;
+          ctx.fillRect(0, 0, width, height);
+          ctx.globalCompositeOperation = 'source-in';
+          ctx.fillStyle = ink;
+          ctx.fillRect(0, 0, width, height);
+          ctx.globalCompositeOperation = 'source-over';
+        }
+        if (progress < 1) rippleFrame = requestAnimationFrame(paintRipple);
+      };
+      rippleFrame = requestAnimationFrame(paintRipple);
+    }
+    droplet.onfinish = finish;
+  };
+  const observer = new MutationObserver(startOpening);
+  let deadline = window.setTimeout(finish, remaining);
+  window.addEventListener('scroll', () => { if (window.scrollY > 12) finish(); }, { passive: true, signal });
+  window.addEventListener('resize', finish, { passive: true, signal });
+  window.addEventListener('hashchange', finish, { signal });
+  window.addEventListener('pagehide', finish, { signal });
+  document.addEventListener('pointerdown', finish, { capture: true, passive: true, signal });
+  document.addEventListener('focusin', finish, { signal });
+  document.addEventListener('keydown', finish, { capture: true, signal });
+  document.addEventListener('visibilitychange', finish, { signal });
+  motion.addEventListener('change', finish, { signal });
+  observer.observe(route, { childList: true });
+  startOpening();
+  return () => {
+    cleanup();
+    // React can restart this effect in development while the viewport is still eligible.
+    if (root.dataset.homepageOpening === 'playing') {
+      if (openingRequestedAt && performance.now() < startDeadline) root.dataset.homepageOpening = openingRequestedAt;
+      else delete root.dataset.homepageOpening;
+    }
+  };
+}

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { playHomepageOpening } from '@/lib/homepageOpening';
 
 function paceWheel(event: WheelEvent) {
   const root = document.documentElement;
@@ -57,25 +58,23 @@ export function PageMotion() {
       && CSS.supports('view-timeline-name', '--workflow')
       && CSS.supports('animation-range', 'cover 0% cover 24%');
     const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
-    // Opt-in markers survive CSS-module renames and component redesigns.
-    const items = Array.from(document.querySelectorAll<HTMLElement>('[data-appear]'));
     const animations = new Map<HTMLElement, Animation>();
     const siteHeader = document.querySelector('.site-header');
+    const draftNavigation = siteHeader?.querySelector<HTMLElement>('nav');
+    // Opt-in markers survive CSS-module renames and component redesigns.
+    const items = Array.from(document.querySelectorAll<HTMLElement>('[data-appear]'));
+    if (draftNavigation) items.unshift(draftNavigation);
     const opening = document.querySelector('[data-angle-scene="opening"]');
     // Keep the static paint decision across a development-mode effect restart.
     const paintedOpening = paintedOpeningRef.current ??= new Set(
       Array.from(opening?.querySelectorAll('[data-draft]') ?? []).filter(el => getComputedStyle(el).opacity === '1'),
     );
     const draftOrigin = siteHeader?.querySelector('.wordmark [data-draft-origin]');
-    const logoAnimations = draftOrigin?.getAnimations?.({ subtree: true }) ?? [];
-    const logoReadyAt = performance.now() + Math.max(0, ...logoAnimations.map(animation => {
-      const end = animation.effect?.getComputedTiming().endTime;
-      const elapsed = animation.currentTime ?? 0;
-      return typeof end === 'number' && typeof elapsed === 'number' ? end - elapsed : 0;
-    }));
+    let logoReadyAt = 0;
     const draftSource = document.querySelector('[data-draft-source]');
     const draftCanvas = draftSource?.parentElement;
     const activeDrafts = new Map<HTMLElement, HTMLElement>();
+    const navigationCursorInset = 10;
     let activeDraftPointer: HTMLElement | undefined;
     let disposed = false;
     const reduceEntrances = () => motion.matches || forcedColors.matches || document.documentElement.dataset.motion === 'reduced';
@@ -112,9 +111,12 @@ export function PageMotion() {
       const rise = narrow.matches ? 18 : 28;
       const angle = narrow.matches ? .8 : 1.6;
       const style = element.dataset.appear;
-      const drafting = element.hasAttribute('data-draft');
+      const navigationDraft = element === draftNavigation;
+      const drafting = navigationDraft || element.hasAttribute('data-draft');
+      const handoffDelay = style === 'title' && opening?.contains(element)
+        && draftNavigation && activeDrafts.has(draftNavigation) ? 440 : 0;
       const delay = drafting
-        ? Math.max(entryDelay, viewportDelay) + Math.max(0, Math.ceil(logoReadyAt - performance.now()))
+        ? Math.max(entryDelay, viewportDelay, handoffDelay) + Math.max(0, Math.ceil(logoReadyAt - performance.now()))
         : entryDelay;
       const poses: Record<string, Keyframe> = {
         left: { translate: `${-side}px 0` },
@@ -132,7 +134,8 @@ export function PageMotion() {
       // Keep the hero portrait visible while its frame settles into place.
       const startOpacity = style === 'portrait' ? 1 : 0;
       const mask = (right: string) => fadeOnly ? {} : { clipPath: `inset(-.2em ${right} -.2em -.2em)` };
-      const keyframes: Keyframe[] = drafting ? [
+      // The navbar uses the drafting frame while its links remain fully visible.
+      const keyframes: Keyframe[] = navigationDraft ? [] : drafting ? [
         { opacity: 0, ...mask('100%') },
         { opacity: 0, ...mask('100%'), offset: .18 },
         { opacity: 1, ...mask('78%'), offset: .28 },
@@ -141,11 +144,15 @@ export function PageMotion() {
       ] : fadeOnly ? [{ opacity: startOpacity }, { opacity: 1 }]
         : [{ opacity: startOpacity, ...pose }, finishPose];
       element.dataset.entry = 'entering';
-      const duration = drafting ? 1700 : style === 'copy' || fadeOnly ? 580 : 850;
+      const duration = navigationDraft ? 920 : drafting ? 1700 : style === 'copy' || fadeOnly ? 580 : 850;
       const easing = drafting ? 'linear' : style === 'heading' ? 'cubic-bezier(.35,.1,.35,1)' : 'cubic-bezier(.22,1,.36,1)';
       if (drafting && draftOrigin && draftCanvas && draftSource?.firstElementChild instanceof HTMLElement) {
         const mark = draftSource.firstElementChild.cloneNode(true) as HTMLElement;
         mark.setAttribute('aria-hidden', 'true');
+        if (navigationDraft) {
+          mark.dataset.draftTarget = 'navigation';
+          mark.style.setProperty('--draft-cursor-inset', `${navigationCursorInset}px`);
+        }
         mark.style.setProperty('--draft-delay', `${delay}ms`);
         mark.style.setProperty('--draft-duration', `${duration}ms`);
         draftCanvas.appendChild(mark);
@@ -185,15 +192,6 @@ export function PageMotion() {
         if (element.dataset.entry === 'waiting') entrances.observe(element);
       });
     };
-    items.forEach(el => {
-      // Already-passed content stays visible on deep links and history returns.
-      const bounds = el.getBoundingClientRect();
-      const alreadyPainted = paintedOpening.has(el) && bounds.top < window.innerHeight;
-      el.dataset.entry = reduceEntrances() || (nativeScroll && el.dataset.appear === 'flow') || bounds.bottom <= 0 || alreadyPainted ? 'shown' : 'waiting';
-      if (el.dataset.entry === 'waiting') entrances.observe(el);
-    });
-    // Enables the progressively enhanced CSS view timeline after hydration.
-    document.documentElement.dataset.pageMotion = 'ready';
     // Let native hash links own the URL and scroll destination. Smoothness is
     // scoped to their click, never to history restoration or initial page load.
     let anchorDestination: string | undefined;
@@ -292,22 +290,28 @@ export function PageMotion() {
         const viewportWidth = document.documentElement.clientWidth;
         const viewportHeight = window.innerHeight;
         draftBounds.forEach(({ element, mark, bounds }) => {
-          if (bounds.bottom <= headerBottom || bounds.top >= viewportHeight || bounds.right <= 0 || bounds.left >= viewportWidth
+          const navigationDraft = element === draftNavigation;
+          const topBoundary = navigationDraft ? 0 : headerBottom;
+          if ((navigationDraft && window.scrollY > 12)
+            || bounds.bottom <= topBoundary || bounds.top >= viewportHeight || bounds.right <= 0 || bounds.left >= viewportWidth
             || element.closest('.experience-list > [data-covered="true"]')) {
             showImmediately(element);
             return;
           }
-          const left = Math.max(0, bounds.left - 6);
-          const top = Math.max(headerBottom, bounds.top - 6);
+          const horizontalPadding = navigationDraft ? 6 : 0;
+          const verticalPadding = navigationDraft ? 2 : 0;
+          const cursorInset = navigationDraft ? navigationCursorInset : 0;
+          const left = Math.max(0, bounds.left - 6 - horizontalPadding);
+          const top = Math.max(topBoundary, bounds.top - 6 - verticalPadding);
           if (originBounds) {
             // Start the pointer tip on the lower-left stroke of the G.
-            mark.style.setProperty('--draft-from-x', `${originBounds.left + originBounds.width * .61 - left - 6}px`);
+            mark.style.setProperty('--draft-from-x', `${originBounds.left + originBounds.width * .61 - left - 6 + cursorInset}px`);
             mark.style.setProperty('--draft-from-y', `${originBounds.top + originBounds.height * .82 - top - 6}px`);
           }
           mark.style.left = `${left - canvasBounds.left}px`;
           mark.style.top = `${top - canvasBounds.top}px`;
-          mark.style.width = `${Math.min(viewportWidth, bounds.right + 22) - left}px`;
-          mark.style.height = `${Math.min(viewportHeight, bounds.bottom + 24) - top}px`;
+          mark.style.width = `${Math.min(viewportWidth, bounds.right + 22 - cursorInset + horizontalPadding) - left}px`;
+          mark.style.height = `${Math.min(viewportHeight, bounds.bottom + 24 + verticalPadding) - top}px`;
           mark.style.visibility = 'visible';
         });
         if (!activeDraftPointer && originBounds) {
@@ -349,7 +353,6 @@ export function PageMotion() {
     // after that transition as well as after native scroll/resize events.
     document.addEventListener('transitionend', schedulePaths);
     draftCanvas?.addEventListener('animationend', finishDraftPointer);
-    measurePaths();
 
     const resets: Array<() => void> = [];
     const disposePointers: Array<() => void> = [];
@@ -427,8 +430,37 @@ export function PageMotion() {
     window.addEventListener('resize', preferencesChanged);
     window.addEventListener('resize', updateEntranceBounds);
     window.addEventListener('scroll', preferencesChanged, { passive: true });
+    const stopOpening = playHomepageOpening(() => {
+      const accents = Array.from(draftOrigin?.querySelectorAll('[data-mark-accent]') ?? []);
+      const logoAnimations = accents.flatMap(accent => accent.getAnimations?.() ?? []);
+      const assemblyRemaining = Math.max(0, ...logoAnimations.map(animation => {
+        const end = animation.effect?.getComputedTiming().endTime;
+        const elapsed = animation.currentTime ?? 0;
+        return typeof end === 'number' && typeof elapsed === 'number' ? end - elapsed : 0;
+      }));
+      // Leave the joined mark visible for a beat before the first draft leaves it.
+      logoReadyAt = assemblyRemaining > 0 ? performance.now() + assemblyRemaining + 60 : 0;
+      items.forEach(el => {
+        if (el === draftNavigation) return;
+        // Already-passed content stays visible on deep links and history returns.
+        const bounds = el.getBoundingClientRect();
+        const alreadyPassed = bounds.height > 0 && bounds.bottom <= 0;
+        const alreadyPainted = paintedOpening.has(el) && bounds.top < window.innerHeight;
+        el.dataset.entry = reduceEntrances() || (nativeScroll && el.dataset.appear === 'flow') || alreadyPassed || alreadyPainted ? 'shown' : 'waiting';
+        if (el.dataset.entry === 'waiting') entrances.observe(el);
+      });
+      // Enable scroll and drafting effects once the dot has joined the line.
+      document.documentElement.dataset.pageMotion = 'ready';
+      if (draftNavigation && draftOrigin && draftSource && window.scrollY <= 12
+        && (!window.location.hash || window.location.hash === '#main')) {
+        draftNavigation.dataset.entry = 'waiting';
+        enter(draftNavigation);
+      }
+      schedulePaths();
+    });
     return () => {
       disposed = true;
+      stopOpening?.();
       observer.disconnect();
       entrances.disconnect();
       animations.forEach(animation => animation.cancel());

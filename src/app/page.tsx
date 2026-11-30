@@ -1,5 +1,6 @@
 import { LineArrow } from '@/components/LineArrow';
 import { portfolioPath } from '@/lib/portfolio-path';
+import { homepageOpeningInit } from '@/lib/homepageOpening';
 import styles from './page.module.css';
 import { ContactSection } from '@/components/ContactSection';
 import { DraftingMarks } from '@/components/DraftingMarks';
@@ -33,6 +34,16 @@ function CareerRole({ job, index }: { job: typeof profile.experience[number]; in
 export default function Home() {
   return (
     <>
+      <script dangerouslySetInnerHTML={{ __html: homepageOpeningInit }} />
+      <div className={styles.openingVeil} data-opening-veil aria-hidden="true">
+        <span className={styles.openingBackdrop} data-opening-backdrop />
+        <canvas className={styles.openingPulse} data-opening-pulse />
+        <span className={styles.openingContactShadow} data-opening-shadow />
+        <span className={styles.openingJet} data-opening-jet />
+        <span className={styles.openingDot} data-opening-dot>
+          <span className={styles.openingDropletSurface} data-opening-surface />
+        </span>
+      </div>
       <Header />
       <PageMotion />
       <main id="main" className={styles.page} tabIndex={-1}>
@@ -73,7 +84,7 @@ export default function Home() {
                 <span>View résumé</span>
               </a>
             </div>
-            <p className="hero-location" data-appear="rise" data-appear-delay="360">{profile.employer}<span aria-hidden="true"> / </span><span>{profile.location}</span></p>
+            <p className="hero-location" data-appear="copy" data-appear-delay="360" data-draft>{profile.employer}<span aria-hidden="true"> / </span><span>{profile.location}</span></p>
           </div>
           <figure className="hero-portrait">
             <div className="portrait-art" data-appear="fade" data-appear-delay="120" data-draft>
@@ -81,11 +92,6 @@ export default function Home() {
               <span className="portrait-backdrop" aria-hidden="true" />
               <HeroPortrait />
             </div>
-            <figcaption className="hero-perspectives" aria-label="Explore the engineering perspectives" data-appear="fade" data-appear-delay="300">
-              <a href="#approach">Code<span aria-hidden="true"><LineArrow /></span></a>
-              <a href="#capabilities">Systems<span aria-hidden="true"><LineArrow /></span></a>
-              <a href="#experience">People<span aria-hidden="true"><LineArrow /></span></a>
-            </figcaption>
           </figure>
         </section>
 
@@ -93,19 +99,19 @@ export default function Home() {
 
         <section id="approach" className="section-space page-width" aria-labelledby="approach-title" data-reveal>
           <div className="perspective-intro" data-appear-group>
-            <p className="chapter-label folio-note" data-appear="fade">Approach</p>
+            <p className="chapter-label folio-note" data-appear="fade" data-draft>Approach</p>
             <h2 id="approach-title" data-appear="heading" data-draft>Start with <span>the problem.</span></h2>
             <p data-appear="copy" data-draft>I trace where work gets stuck and agree with the team on what needs to change.</p>
-            <div className={styles.approachLinks} data-appear="fade" data-draft>
-              <a className="perspective-career" href={portfolioPath('/work/internal-tools')}>Internal tools <span aria-hidden="true"><LineArrow /></span></a>
-              <a className="perspective-career" href={portfolioPath('/notes')}>Notebook <span aria-hidden="true"><LineArrow /></span></a>
+            <div className={styles.approachLinks} data-appear-group>
+              <a className="perspective-career" href={portfolioPath('/work/internal-tools')} data-appear="fade" data-draft>Internal tools <span aria-hidden="true"><LineArrow /></span></a>
+              <a className="perspective-career" href={portfolioPath('/notes')} data-appear="fade" data-draft>Notebook <span aria-hidden="true"><LineArrow /></span></a>
             </div>
           </div>
         </section>
 
         <section id="capabilities" className="capabilities section-space page-width" data-nav-section="approach" aria-labelledby="capabilities-title" data-reveal>
           <div className="section-intro" data-appear-group>
-            <p className="chapter-label folio-note" data-appear="fade">Engineering scope</p>
+            <p className="chapter-label folio-note" data-appear="fade" data-draft>Engineering scope</p>
             <h2 id="capabilities-title" data-appear="heading" data-draft>Skills and tools.</h2>
           </div>
           <EngineeringFocus />
@@ -144,27 +150,27 @@ export default function Home() {
 
         <section id="about" className="about section-space page-width" aria-labelledby="about-title" data-reveal>
           <div className="about-copy" data-appear-group>
-            <p className="chapter-label folio-note" data-appear="fade">Background</p>
+            <p className="chapter-label folio-note" data-appear="fade" data-draft>Background</p>
             <h2 id="about-title" data-appear="heading" data-draft>A different<br />starting point.</h2>
             <p className={styles.backgroundContext} data-appear="copy" data-draft>I moved from mechanical engineering to software because I liked how quickly I could test an idea and build something people could use.</p>
           </div>
           <ol className="background-path" aria-label="Education and route into software" data-scroll-path="background" data-appear-group>
             {[...profile.education].reverse().map((entry) => (
-              <li className="background-step" key={entry.qualification} data-appear="copy" data-draft>
-                <p className="background-period">{entry.period}</p>
-                <div className="background-record">
-                  <h3>{entry.subject}</h3>
-                  <p className="background-award">{entry.award}</p>
-                  <p className="background-institution">{entry.institution}</p>
+              <li className="background-step" key={entry.qualification}>
+                <p className="background-period" data-appear="copy" data-draft>{entry.period}</p>
+                <div className="background-record" data-appear-group>
+                  <h3 data-appear="heading" data-draft>{entry.subject}</h3>
+                  <p className="background-award" data-appear="copy" data-draft>{entry.award}</p>
+                  <p className="background-institution" data-appear="copy" data-draft>{entry.institution}</p>
                 </div>
               </li>
             ))}
-            <li className="background-step background-work" data-appear="fade" data-draft>
-              <p className="background-period"><time dateTime="2018-09">September 2018</time></p>
-              <div className="background-record">
-                <h3>Software Engineer</h3>
-                <p className="background-award">Joined Relfor Labs</p>
-                <a className="background-career" href="#role-2018">Follow my career <span aria-hidden="true"><LineArrow /></span></a>
+            <li className="background-step background-work">
+              <p className="background-period" data-appear="copy" data-draft><time dateTime="2018-09">September 2018</time></p>
+              <div className="background-record" data-appear-group>
+                <h3 data-appear="heading" data-draft>Software Engineer</h3>
+                <p className="background-award" data-appear="copy" data-draft>Joined Relfor Labs</p>
+                <a className="background-career" href="#role-2018" data-appear="fade" data-draft>Follow my career <span aria-hidden="true"><LineArrow /></span></a>
               </div>
             </li>
           </ol>

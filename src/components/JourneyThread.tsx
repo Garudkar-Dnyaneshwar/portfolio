@@ -601,7 +601,7 @@ export function JourneyThread() {
         <defs><path ref={ruler} /></defs>
         <path className={styles.base} d={route.path} vectorEffect="non-scaling-stroke" />
         <path className={styles.guide} d={route.guide} vectorEffect="non-scaling-stroke" />
-        <circle className={styles.endpoint} cx={route.start.x} cy={route.start.y} r={3} />
+        <circle className={styles.endpoint} cx={route.start.x} cy={route.start.y} r={3} data-journey-origin />
         <path ref={ink} className={styles.progress} d={route.path} pathLength={1} vectorEffect="non-scaling-stroke" data-journey-progress />
         <path className={styles.tip} d={route.path} pathLength={1} vectorEffect="non-scaling-stroke" data-journey-tip />
         <g className={styles.dots} data-journey-dots="page">

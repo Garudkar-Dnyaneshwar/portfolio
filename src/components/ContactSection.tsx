@@ -5,12 +5,12 @@ import styles from './ContactSection.module.css';
 export function ContactSection() {
   return (
     <section id="contact" className="section-space" aria-labelledby="contact-title">
-      <p className={`${styles.label} folio-note page-width`} data-appear="fade">Contact</p>
+      <p className={`${styles.label} folio-note page-width`} data-appear="fade" data-draft>Contact</p>
       <div className={`${styles.layout} page-width`}>
         <div className={styles.context} data-appear-group>
           <div className={`angle-frame ${styles.closingFrame}`} aria-hidden="true"><span /><span /><span /><span /></div>
           <h2 id="contact-title" data-appear="heading" data-draft>What’s next?<br /><span>Let’s build it.</span></h2>
-          <p className={styles.location} data-appear="copy">
+          <p className={styles.location} data-appear="copy" data-draft>
             {/* Lucide map-pin; license: public/lucide-license.txt. */}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
             {profile.location}

@@ -626,7 +626,7 @@ export function VerticalAtelier() {
           onFocusCapture={event => {
             if (guided && event.target.matches(':is(button, a, summary):focus-visible') && !event.target.closest('[data-tour-controls]')) pauseTour();
           }}>
-        <div ref={routeBar} className={styles.routeBar}>
+        <div ref={routeBar} className={styles.routeBar} data-appear="fade" data-draft>
         <nav className={styles.locationTrail} aria-label="Current place in my world">
           <button type="button" aria-current={selected === -1 ? 'location' : undefined} onClick={() => choose(-1)}>My world</button>
           {chapter && <><span aria-hidden="true" data-education-crumb={Boolean(educationRoom) && inspected < 0}>/</span><button type="button" data-education-crumb={Boolean(educationRoom) && inspected < 0} aria-current={inspected < 0 ? 'location' : undefined} onClick={() => choose(selected)}>{chapter.nav}</button></>}
@@ -644,7 +644,7 @@ export function VerticalAtelier() {
           </nav>
         </div>
         <div ref={tourTrack} className={styles.tourTrack}>
-        <div ref={tourStage} className={styles.sceneWrap} data-focused={selected !== -1} data-inspected={inspected >= 0} data-camera-expanded={cameraExpanded} data-appear="fade">
+        <div ref={tourStage} className={styles.sceneWrap} data-focused={selected !== -1} data-inspected={inspected >= 0} data-camera-expanded={cameraExpanded}>
           <div ref={host} className={styles.scene} data-mode={status} data-appear="fade" data-draft aria-label={status === 'fallback' ? `Still view of ${stillLabel}. Use the room and object controls to explore.` : 'Interactive two-level courtyard representing my education and career. Mechanical foundations on the ground floor; the 2018 Advanced Computing staircase leads to three connected career rooms at Relfor Labs upstairs. Select a room using the controls above.'} role="img">
             {status === 'fallback' && <div className={styles.stillViews}>
               {/* Captured from this exact courtyard, not a substitute 3D renderer. */}
@@ -675,7 +675,7 @@ export function VerticalAtelier() {
               return <button key={action} type="button" aria-label={label} title={label} disabled={disabled} onClick={() => { pauseTour(); engine.current?.adjustView(action); }}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={path} /></svg></button>;
             })}
           </div>
-          <div className={styles.sceneCaption}>
+          <div className={styles.sceneCaption} data-appear="fade" data-draft>
             <div className={styles.sceneLocation}>
               {status === 'ready' ? (
                 inspected >= 0 ? <span>{inspected === 6 ? 'Tap board to turn' : inspected === 7 ? 'Tap page to turn' : objects[inspected].label}</span>
@@ -685,7 +685,7 @@ export function VerticalAtelier() {
             </div>
             <span>{status === 'ready' ? `${Math.round(view.zoom * 100)}%` : status === 'loading' ? '' : 'Still view'}</span>
           </div>
-          {tourEnabled && <div className={styles.tourBar} aria-label="Workshop scroll tour">
+          <div className={styles.tourBar} aria-label="Workshop scroll tour" hidden={!tourEnabled} data-appear="fade" data-draft>
             <div className={styles.tourNote}>
               <p>{guided ? tourStop.title : 'Guided tour'}</p>
               <span>{guided ? tourStop.note : 'Scroll to follow the rooms in order.'}</span>
@@ -701,7 +701,7 @@ export function VerticalAtelier() {
                 ? <a className={styles.tourWork} href={workflowLink.destination} data-exhibit-case="true" data-tour-work>{workflowLink.action}<span aria-hidden="true"><LineArrow /></span></a>
                 : guided && <a className={styles.tourDetails} href="#atelier-story" onClick={pauseTour}>Room details</a>}
             </div>
-          </div>}
+          </div>
         </div>
         </div>
         <p className="sr-only" role="status" aria-live={guided ? 'off' : 'polite'} aria-atomic="true">{futureView ? futureTitle : inspected >= 0 ? `${objects[inspected].label}. ${objects[inspected].title}` : educationRoom ? educationRoom.title : chapter ? `${chapter.label}. ${chapter.period}.` : 'Overview of my world. Choose a room to explore.'}</p>
@@ -739,7 +739,7 @@ export function VerticalAtelier() {
           </div>
         </div>
         </div>
-        <p className={styles.metaphor} data-appear="copy">A personal illustration, with example screens and documents.</p>
+        <p className={styles.metaphor} data-appear="copy" data-draft>A personal illustration, with example screens and documents.</p>
       </div>
     </section>
   );

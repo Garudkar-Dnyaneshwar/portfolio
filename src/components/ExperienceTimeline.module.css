@@ -3,10 +3,10 @@
 .timeline { --career-initial-anchor: -2px; }
 .timeline > li { scroll-margin-top: var(--career-anchor-offset, var(--career-initial-anchor)); }
 @media (max-width: 540px) { .timeline { --career-initial-anchor: 14px; } }
-@media screen and (min-height: 480px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+@media screen and (min-height: 480px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .timeline { --career-card-hold: 40px; }
   @media (max-width: 900px) {
-    .timeline { --career-card-hold: 104px; --career-rail-marker: 1; }
+    .timeline { --career-card-hold: 104px; }
   }
 }
 .timeline[data-stacking='false'] { row-gap: var(--career-card-gap); }
@@ -49,21 +49,6 @@
 .timeline[data-stacking='true'] > li[data-active='true'] :global(.role-year)::before {
   transform: scale(var(--stack-dot-scale));
   box-shadow: 0 0 0 1.5px var(--accent-soft);
-}
-.timeline[data-stacking='true'] > li[data-dot-motion='merge'] :global(.role-year)::before {
-  animation: chapter-heartbeat 720ms ease-in-out both;
-}
-.timeline[data-stacking='true'] > li[data-dot-motion='split'] :global(.role-year)::before {
-  animation: chapter-release 240ms ease-out both;
-}
-@keyframes chapter-heartbeat {
-  0% { transform: scale(var(--stack-dot-from)); }
-  22%, 62% { transform: scale(var(--stack-dot-peak)); }
-  42%, 100% { transform: scale(var(--stack-dot-scale)); }
-}
-@keyframes chapter-release {
-  from { transform: scale(var(--stack-dot-from)); }
-  to { transform: scale(var(--stack-dot-scale)); }
 }
 @media (prefers-reduced-motion: reduce), print {
   .timeline[data-rail-marker] + .activeMarker { display: none; }

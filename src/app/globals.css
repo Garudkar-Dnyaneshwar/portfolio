@@ -63,17 +63,18 @@ ol, ul { padding: 0; list-style: none; }
 .wordmark { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; flex-shrink: 0; }
 .wordmark:focus-visible { outline-offset: 2px; }
 @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html[data-homepage-opening] { --opening-fallback-duration: 1480ms; }
+  html[data-homepage-opening='playing'] { --opening-fallback-duration: 3400ms; }
   html:not([data-page-motion='ready'], [data-motion='reduced']) [data-angle-scene='opening'] [data-draft]:not(:focus-within) {
-    animation: opening-static-fallback 1100ms step-end both;
+    animation: opening-static-fallback var(--opening-fallback-duration, 1100ms) step-end both;
   }
   .site-header .wordmark [data-draft-origin] { overflow: visible; }
-  html:not([data-motion='reduced']) .site-header .wordmark [data-mark-accent] {
-    --accent-offset: 6px;
-    animation: assemble-mark-accent 560ms cubic-bezier(.32, .05, .2, 1) both;
-  }
-  html:not([data-motion='reduced']) .site-header .wordmark [data-mark-accent='rounded'] {
-    --accent-offset: -6px;
-    animation-delay: 55ms;
+  /* Accent paths move in SVG viewBox units. This travels about 8px at header size. */
+  .site-header .wordmark [data-mark-accent='rounded'] { --accent-offset: -215px; --accent-delay: 0ms; }
+  .site-header .wordmark [data-mark-accent='square'] { --accent-offset: 215px; --accent-delay: 140ms; }
+  html[data-homepage-opening]:not([data-motion='reduced']) .site-header .wordmark [data-mark-accent] { opacity: 0; }
+  html:not([data-motion='reduced'], [data-homepage-opening]) .site-header .wordmark [data-mark-accent] {
+    animation: assemble-mark-accent 1000ms linear var(--accent-delay) both;
   }
 }
 @keyframes opening-static-fallback {
@@ -82,7 +83,12 @@ ol, ul { padding: 0; list-style: none; }
 }
 @keyframes assemble-mark-accent {
   0% { opacity: 0; transform: translate(var(--accent-offset), calc(-1 * var(--accent-offset))); }
-  18%, 38% { opacity: 1; transform: translate(var(--accent-offset), calc(-1 * var(--accent-offset))); }
+  16% { opacity: 1; transform: translate(var(--accent-offset), calc(-1 * var(--accent-offset))); }
+  28% {
+    opacity: 1;
+    transform: translate(var(--accent-offset), calc(-1 * var(--accent-offset)));
+    animation-timing-function: cubic-bezier(.4, 0, .3, 1);
+  }
   100% { opacity: 1; transform: none; }
 }
 .site-header nav { position: relative; isolation: isolate; margin-left: auto; display: flex; align-items: center; gap: clamp(20px, 2.5vw, 36px); }

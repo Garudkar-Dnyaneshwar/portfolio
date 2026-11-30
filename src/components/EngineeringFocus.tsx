@@ -70,7 +70,7 @@ export function EngineeringFocus() {
           </div>
         ))}
       </dl>
-      <p className={styles.reflection} data-skills-takeaway>
+      <p className={styles.reflection} data-skills-takeaway data-appear="fade" data-draft>
         <span className="sr-only">{reflection}</span>
         <span aria-hidden="true">
           {Array.from(reflection.matchAll(/\S+| /g), ({ 0: word, index = 0 }) => word === ' ' ? word : (

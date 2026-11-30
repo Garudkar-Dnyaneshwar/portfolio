@@ -19,23 +19,23 @@ export function PortfolioFooter() {
   return (
     <footer id="footer" className={styles.footer}>
       <div className={`page-width ${styles.inner}`}>
-        <nav className={styles.nav} aria-label="Footer navigation" data-appear="fade">
+        <nav className={styles.nav} aria-label="Footer navigation">
           <ul role="list">
             {navigation.map(({ label, href }) => (
-              <li key={href}><a href={portfolioPath(href)}>{label}</a></li>
+              <li key={href}><a href={portfolioPath(href)} data-appear="fade" data-draft>{label}</a></li>
             ))}
           </ul>
         </nav>
-        <div className={styles.social} data-appear="fade">
+        <div className={styles.social} data-appear-group>
           {/* LinkedIn and mail glyphs. See public/lucide-license.txt. */}
-          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" data-portfolio-event="linkedin_click">
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" data-portfolio-event="linkedin_click" data-appear="fade" data-draft>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
               <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
               <path d="M2 9h4v12H2z" /><circle cx="4" cy="4" r="2" />
             </svg>
             LinkedIn<span className="sr-only"> (opens in a new tab)</span>
           </a>
-          <a href={`mailto:${profile.email}`}>
+          <a href={`mailto:${profile.email}`} data-appear="fade" data-draft>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
               <rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
             </svg>
@@ -46,7 +46,7 @@ export function PortfolioFooter() {
       <div className={styles.scenicPass}>
         <div className={styles.rideFrame} data-journey-ride-frame>
           <div className={`page-width ${styles.rideIntro}`}>
-            <p className={styles.rideNote} data-journey-ride-note>
+            <p className={styles.rideNote} data-journey-ride-note data-appear="fade" data-draft>
               <span className="sr-only">{rideCaption}</span>
               {rideLines.map((line, lineIndex) => {
                 const offset = lineIndex === 0 ? 0 : rideLines[0].length + 1;

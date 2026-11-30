@@ -24,7 +24,6 @@ export function ExperienceTimeline({ children }: { children: ReactNode }) {
     let heights: number[] = [];
     let rowGap = 0;
     let cardGap = 0;
-    let useRailMarker = false;
     let markerAnimation: Animation | undefined;
     let pushed = -1;
     let push = 0;
@@ -45,7 +44,6 @@ export function ExperienceTimeline({ children }: { children: ReactNode }) {
         heights = rows.map(row => row.getBoundingClientRect().height);
         const listStyle = getComputedStyle(element);
         const hold = parseFloat(listStyle.getPropertyValue('--career-card-hold')) || 0;
-        useRailMarker = listStyle.getPropertyValue('--career-rail-marker').trim() === '1';
         const tallest = Math.max(...heights);
         stacking = hold > 0 && !reducedMotion.matches && tallest + stackTop + 32 <= window.innerHeight;
         element.dataset.stacking = String(stacking);
@@ -58,9 +56,7 @@ export function ExperienceTimeline({ children }: { children: ReactNode }) {
           - (firstYear.getBoundingClientRect().top - rows[0].getBoundingClientRect().top);
         rows[0].style.setProperty('--first-dot-inset', `${inset}px`);
         rows.forEach((row, index) => {
-          const scale = dotScale(index);
-          row.style.setProperty('--stack-dot-scale', String(scale));
-          row.style.setProperty('--stack-dot-peak', String(scale + .25));
+          row.style.setProperty('--stack-dot-scale', String(dotScale(index)));
         });
         layoutDirty = false;
       }
@@ -100,12 +96,14 @@ export function ExperienceTimeline({ children }: { children: ReactNode }) {
       const previousPush = front === pushed ? push : 0;
       const nextPush = incomingTop === undefined ? 0
         : Math.min(0, incomingTop - cardGap - bounds[front].bottom + previousPush);
+      const visibleHeight = incomingTop === undefined ? Infinity : incomingTop - cardGap - headerBottom;
+      const outgoingOpacity = Math.max(0, Math.min(1, (visibleHeight - 60) / 44));
       if (pushed >= 0 && (pushed !== front || nextPush === 0)) clearPush(rows[pushed]);
-      if (nextPush < 0 && incomingTop !== undefined) {
+      if (nextPush < 0) {
         const style = rows[front].style;
         style.setProperty('--career-card-push', `${nextPush}px`);
-        style.setProperty('--career-card-opacity', String(Math.min(1, (incomingTop - stackTop - 1) / Math.max(1, cardGap))));
-        // Soften only the edge passing beneath the navbar, leaving the rest readable.
+        // Let the outgoing card fade before a fragment of its copy hangs below the header.
+        style.setProperty('--career-card-opacity', String(outgoingOpacity));
         const fadeStart = headerBottom - bounds[front].top + previousPush - nextPush;
         const fadeEnd = fadeStart + 12;
         if (fadeEnd > 0) style.setProperty('--career-card-mask', `linear-gradient(transparent ${fadeStart}px, #000 ${fadeEnd}px)`);
@@ -114,13 +112,13 @@ export function ExperienceTimeline({ children }: { children: ReactNode }) {
       pushed = nextPush < 0 ? front : -1;
       push = nextPush;
       rows.forEach((row, index) => {
-        row.dataset.covered = String(stacking && index < front);
+        row.dataset.covered = String(stacking && (index < front || (index === pushed && outgoingOpacity === 0)));
         // Once the incoming circle touches the accumulated dot, show one
         // silhouette until its chapter reaches the pin and triggers the beat.
         row.dataset.joining = String(stacking && front >= 0 && index === front + 1
           && naturalPositions[index] - stackTop < (12 + front * 2.4) / 2 + 6.5);
       });
-      const showRailMarker = useRailMarker && stacking && front >= 0;
+      const showRailMarker = stacking && front >= 0;
       element.toggleAttribute('data-rail-marker', showRailMarker);
       if (next >= 0) {
         const year = rows[next].querySelector<HTMLElement>('.role-year');
@@ -128,19 +126,20 @@ export function ExperienceTimeline({ children }: { children: ReactNode }) {
           const dot = window.getComputedStyle(year, '::before');
           const yearBounds = year.getBoundingClientRect();
           const progress = yearBounds.top + parseFloat(dot.top) + (parseFloat(dot.marginTop) || 0) + 4.5 - listBounds.top;
-          element.style.setProperty('--career-progress', `${Math.max(0, progress)}px`);
+          const markerY = showRailMarker ? progress - nextPush : progress;
+          element.style.setProperty('--career-progress', `${Math.max(0, markerY)}px`);
           if (showRailMarker) {
             // The outgoing card can travel behind the header while its dot stays at the pin.
             activeMarker.style.setProperty('--career-marker-x', `${yearBounds.left - listBounds.left + parseFloat(dot.left) + 4.5}px`);
-            activeMarker.style.setProperty('--career-marker-y', `${progress - nextPush}px`);
+            activeMarker.style.setProperty('--career-marker-y', `${markerY}px`);
             activeMarker.style.setProperty('--stack-dot-scale', String(dotScale(next)));
           }
         }
       }
       if (next !== active) {
-        const animateDot = next >= 0 && stacking && active >= 0 && hasInteracted;
+        const animateDot = showRailMarker && active >= 0 && hasInteracted;
         markerAnimation?.cancel();
-        if (showRailMarker && animateDot) {
+        if (animateDot) {
           const from = String(dotScale(active));
           const to = String(dotScale(next));
           const peak = String(dotScale(next) + .25);
@@ -153,11 +152,6 @@ export function ExperienceTimeline({ children }: { children: ReactNode }) {
         }
         rows.forEach((row, index) => {
           row.dataset.active = String(index === next);
-          delete row.dataset.dotMotion;
-          if (index === next && !showRailMarker && animateDot) {
-            row.style.setProperty('--stack-dot-from', String(dotScale(active)));
-            row.dataset.dotMotion = next > active ? 'merge' : 'split';
-          }
         });
         chapterLinks.forEach((link, index) => {
           if (index === next) link.setAttribute('aria-current', 'location');
@@ -193,9 +187,9 @@ export function ExperienceTimeline({ children }: { children: ReactNode }) {
       inputEvents.forEach(event => window.removeEventListener(event, interact));
       reducedMotion.removeEventListener('change', layout);
       rows.forEach(row => {
-        delete row.dataset.active; delete row.dataset.covered; delete row.dataset.joining; delete row.dataset.dotMotion;
+        delete row.dataset.active; delete row.dataset.covered; delete row.dataset.joining;
         clearPush(row);
-        ['--career-anchor-offset', '--stack-dot-scale', '--stack-dot-peak', '--stack-dot-from', '--first-dot-inset'].forEach(property => row.style.removeProperty(property));
+        ['--career-anchor-offset', '--stack-dot-scale', '--first-dot-inset'].forEach(property => row.style.removeProperty(property));
       });
       chapterLinks.forEach(link => link.removeAttribute('aria-current'));
       delete element.dataset.stacking;

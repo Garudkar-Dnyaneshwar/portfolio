@@ -1304,3 +1304,159 @@ Local iPhone WebKit emulation at 393 × 560 reproduced the pale footer stroke an
 The DG logo launches one visible arrow at a time. It follows the first box as it opens, then hands off to a box still near the start of its reveal. Each box and its content keep their original timing. Fast scrolling can cut an arrow's flight short when its target leaves the viewport.
 
 The local homepage showed a maximum of one visible arrow in Chrome at 1440 × 900 and iPhone WebKit emulation at 390 × 664, with two measured DG launches in each opening and multiple boxes drawing concurrently. Chrome and WebKit checked Experience navigation and rapid scrolling. Neon at 320 × 640, a direct Glitch Experience link, reduced motion, forced colors and JavaScript-disabled reading also passed. Screenshots and sampled frame evidence are in `.local/qa/drafting-pointer-253/`.
+
+## Navbar draws first — revision 254
+
+The single drafting arrow leaves DG and draws a frame around the navigation links on a fresh top-of-homepage load. The links stay readable and interactive as the frame opens. The headline starts its reveal in time to receive the arrow next, with the other content continuing in parallel. A direct section link starts at that section.
+
+Local Chrome at 1440 × 900 and iPhone WebKit emulation at 390 × 664 measured the navbar and headline launches and kept the maximum visible arrow count at one. The full frame fit around the links at 320 × 640 in Neon. An early Experience tap worked during the opening. Direct Glitch Experience entry, reduced motion, forced colors and reading with JavaScript disabled also passed. Evidence is in `.local/qa/navbar-draft-254/`.
+
+## Opening dot — revision 255
+
+At the top of the homepage, one accent dot appears against the theme background. It travels upward and shrinks to the measured starting point of the scroll line. As it docks, the background fades away and DG assembles. The single arrow then draws the navbar and hands off to the hero. The dot flight takes up to 720 ms, and the opening screen clears if scripts arrive late. Deep links, history restores and reduced motion bypass the intro. Keyboard input, clicks and scrolling can dismiss it.
+
+Local desktop Chrome at 1440 × 900 and iPhone WebKit emulation at 390 × 664 and 320 × 640 measured the dock within one pixel of the line origin and confirmed the navbar-to-hero order and one visible arrow. Keyboard focus, scroll dismissal, direct Experience entry, reduced motion, forced colors, JavaScript disabled and the fallback with blocked bundles passed. Evidence is in `.local/qa/opening-dot-255/`.
+
+## Opening heartbeat — revision 256
+
+The centered dot makes two soft beats in 540 ms. The first expands more than the second, with a pause between them. The pulses start with the first paint. Once the second beat settles and the scroll line is ready, the dot lifts toward its starting point. The navbar and hero still follow in order.
+
+Local Chrome at 1440 × 900 and iPhone WebKit emulation at 390 × 664 sampled both beats and verified the handoff. At 320 × 640, the browser reported both beats in its CSS keyframes and landed the dot on the scroll line. The frame sampler missed the interval between peaks at that width. Deep links, reduced motion, forced colors, JavaScript disabled, keyboard and scroll dismissal, and the fallback with blocked bundles passed. Evidence is in `.local/qa/opening-heartbeat-256/`.
+
+## Hero handoff without a flash — revision 257
+
+The opening veil and the hero's static fallback share a deadline while the intro runs. The hero waits for the drafting sequence as the dot lands and the veil fades. On a slow load, content shown by the fallback remains visible after hydration.
+
+Local Chrome at 1440 × 900 and iPhone WebKit at 390 × 664 each captured seven premature frames before the correction and zero afterward. The heading stayed visible through hydration with delayed scripts after the fallback fired. Evidence is in `.local/qa/opening-handoff-257/`.
+
+## Portrait footer row removal — revision 258
+
+The portrait ends at its artwork. The Code, Systems, and People links, their underline, dots, and arrows are removed from the homepage. Local Chrome at 1440 × 900 and iPhone WebKit at 390 × 664 checked the light Butter palette, the portrait reveal button, and navigation to Approach. Evidence is in `.local/qa/portrait-row-258/`.
+
+## Homepage text drafting — revision 259
+
+The homepage employer and location line waits for its own drafting box. The remaining section labels, Workshop captions and controls, Approach links, skills takeaway, education fields, contact location, signature and footer now use the same reveal. Controls that appear when the Workshop loads can enter the drafting sequence at that point. The scroll line and its moving dot retain their own behavior.
+
+Local Chrome at 1440 × 900 and iPhone WebKit at 390 × 664 recorded the Pune line first becoming visible inside its box. Both browsers exercised 36 new or changed drafting targets, including the Workshop route bar after selecting Education. The sequence kept one visible arrow, and reduced-motion and JavaScript-disabled views stayed readable. Evidence is in `.local/qa/text-drafting-259/`.
+
+## Opening dot landing ripple — revision 260
+
+The opening uses two centered pulses over 820 ms. The dot then shrinks as it travels to the beginning of the scroll line. One thin ring expands and fades at the landing point while DG assembles. The drafting sequence follows from that same handoff.
+
+Local Chrome at 1440 × 900 and iPhone WebKit at 390 × 664 and 320 × 640 measured the ring within one pixel of the scroll line origin. The hero stayed hidden during the backdrop fade, and the drafting sequence used one arrow. Reduced motion, forced colors, direct section links, JavaScript disabled, keyboard and scroll dismissal, and the fallback with blocked bundles passed. Screenshots and sampled frames are in `.local/qa/opening-ripple-260/`.
+
+## Opening dot center ripple — revision 261
+
+After the two 820 ms opening pulses, one ring starts just outside the dot as it leaves the viewport center. The ring stays centered while expanding and fading. The dot travels independently to the start of the scroll line and lands without a second ripple.
+
+Local Chrome at 1440 × 900 and iPhone WebKit at 390 × 664 and 320 × 640 measured the flight and ripple starting on the same frame. The ring stayed centered within one pixel, reached nearly its full diameter, and faded during the flight. The single-arrow sequence, clean hero handoff, motion and contrast preferences, direct links and slow-script fallback passed. Evidence is in `.local/qa/opening-center-ripple-261/`.
+
+## Full-screen opening pulse — revision 262
+
+The departure effect is a soft, filled wash of the active accent color. It starts at the center with the dot's flight, fills the viewport through all four corners and fades into the opening backdrop. The dot settles onto the scroll line before the drafting reveal.
+
+Local Chrome at 1440 × 900 and iPhone WebKit at 390 × 664 and 320 × 640 measured full coverage during the running animation. Peak-frame screenshots confirmed that the wave colors all four corners in desktop dark and phone light themes. No hero flash appeared. The single-arrow handoff, section entry, reduced motion, forced colors, keyboard and scroll dismissal, and slow-script fallback passed. Evidence is in `.local/qa/opening-screen-pulse-262/`.
+
+## Traveling opening pulse — revision 263
+
+As the dot lifts, one soft wave expands from the center. Its strongest color passes through the middle, reaches all four edges, then crosses the corners. The area behind the wave softens as it travels. The two opening beats and the handoff from the scroll-line origin to the single drafting arrow retain their timing.
+
+On the local homepage, desktop Chrome at 1440 × 900 and iPhone WebKit emulation at 390 × 664 showed the strongest color change moving from the inner viewport to the edges and then the corners. At the corner frame, the accent change there was more than twice the change near the center on both viewports. The uninterrupted sequence passed on both sizes and on 320 × 640 WebKit, including the hero handoff and reduced-motion bypass. Captured frames and measurements are in `.local/qa/opening-traveling-pulse-263/`.
+
+## Circular opening ripples — revision 264
+
+Three soft ripples expand from the center as the dot lifts. The smaller inner wave carries the strongest accent, and each wider wave is softer. All three stay round on wide and tall screens. The leading wave crosses the viewport corners before the veil fades and the drafting sequence starts.
+
+Local Chrome at 1440 × 900 and iPhone WebKit emulation at 390 × 664 rendered three distinct peaks. Pixel measurements agreed within two levels across the four cardinal directions at equal radii and showed the leading wave reaching all four corners. The uninterrupted opening passed at both sizes and at 320 × 640 in WebKit. It docked the dot before the drafting handoff, kept one drafting arrow, and passed direct links, reduced motion, forced colors, keyboard and scroll dismissal, and blocked-script fallback. Frames and measurements are retained in `.local/qa/opening-circular-ripples-264/` for review.
+
+## Softer opening ripples — revision 265
+
+The three opening ripples use 60% of their previous accent strength. Matched frames from the local homepage at 1440 × 900 in dark Chrome and 390 × 664 in light WebKit show that all three crests are distinct and that the outer wave is still visible in each corner. Frames and pixel measurements are retained in `.local/qa/opening-faint-ripples-265/` for review.
+
+## Clearer opening dot — revision 266
+
+The three ripples use broader, lower-contrast crests so the dot stands out as it travels to the scroll line. Matched frames show that the waves remain distinct and the outer wave still reaches the corners. The dot's measured contrast against the ripple background was at least 7.8:1 in desktop dark Chrome at 1440 × 900 and 5.5:1 in light WebKit at 390 × 664 across four sampled phases through settling. Frames and measurements are retained in `.local/qa/opening-soft-ripples-266/` for review.
+
+## Opening droplet — revision 267
+
+A tapered droplet falls from the top edge, stretches toward the center and compresses on impact. The three soft ripples start at contact. The same dot rounds out and lifts toward the scroll line while the ripples expand, then settles at the line origin before the backdrop fades and the drafting sequence starts. The droplet, ripples and backdrop run on the same timeline.
+
+Uninterrupted local runs in desktop Chrome at 1440 × 900 and iPhone-sized WebKit at 390 × 664 and 320 × 640 verified impact timing, the single dot, round ripples reaching the corners, and the navbar-to-hero drafting order. Reduced motion, forced colors, direct links, keyboard and scroll dismissal, JavaScript disabled, and the bounded fallback with blocked bundles passed. Captured frames and motion measurements are retained in `.local/qa/opening-droplet-267/` for review.
+
+## Droplet lighting and contact — revision 268
+
+The falling droplet accelerates into contact and recovers from the squash into its lift. An upper-left highlight, shaded underside and short contact shadow give it depth. The three faint circular waves share the lighting direction. The shadow fades during the lift and the surface highlight gives way to the scroll line's accent before docking.
+
+Local desktop Chrome at 1440 × 900 and iPhone-sized WebKit at 390 × 664 and 320 × 640 verified the shared motion clock, center impact, faint ripples reaching the corners, and the single-arrow reveal after docking. In matched dark and light frames, the settling dot matched the scroll line color within one RGB channel level. Direct links, reduced motion, forced colors, blocked scripts, and keyboard and scroll dismissal passed. Frames and measurements are retained in `.local/qa/opening-water-light-268/` for review.
+
+## Upper-right light and cast shadow — revision 269
+
+The backdrop, drop highlight, and three faint ripple crests share an upper-right light direction. The shadow keyframes project rays from a virtual light through the droplet onto the backdrop. Estimated height sets the shadow displacement, magnification, and softness. The shadow closes in at impact, spreads during lift, and returns toward the dot as it settles into the scroll line.
+
+Local desktop Chrome at 1440 × 900 and iPhone-sized WebKit at 390 × 664 showed the shadow falling down and left, closing to zero displacement at impact, then separating on lift. Captured pixels confirm a cast shadow in both themes. Uninterrupted runs at both sizes and at 320 × 640 verified impact timing, corner-reaching ripples, and the single-arrow handoff. Reduced motion, forced colors, direct links, keyboard and scroll dismissal, and the blocked-script fallback passed. Frames and measurements are retained in `.local/qa/opening-projected-shadow-269/` for review.
+
+## Pointed droplet and round docking dot — revision 270
+
+A narrow tail and rounded lower body define the falling silhouette. The pointed outline lasts until the lower edge makes contact at the viewport center. The outline rounds during the impact squash, then lifts as an even circle. The upper-right highlight sits on the wider part of the drop and the cast shadow follows the same motion phases.
+
+Local desktop Chrome at 1440 × 900 and iPhone-sized WebKit at 390 × 664 captured the pointed silhouette at contact and an even circle before lift. Rendered rows through the lower body were over three times the width of the tail. Uninterrupted runs at those sizes and at 320 × 640 verified the shape change, ripple and shadow timing, docking, and single-arrow handoff. Frames and measurements are retained in `.local/qa/opening-drop-outline-270/` for review.
+
+## Outward ripple propagation — revision 271
+
+One crest starts at contact and two weaker crests follow in succession. Each moves outward at the same radial speed. The opacity approximates cylindrical spreading with additional distance-based damping. Soft masks keep the crests circular and the upper-right light direction follows the same cue as the droplet and cast shadow.
+
+Desktop Chrome at 1440 × 900 and iPhone-sized WebKit at 390 × 664 captured the pointed drop, impact squash, and round lift with the shadow following on the same timeline. Pixel samples through the three crests and their gaps confirmed that the waves are distinct, and the leading wave reached all four corners before docking. Uninterrupted runs at those sizes and at 320 × 640 verified the one-dot handoff and single drawing arrow. Reduced motion, forced colors, direct links, keyboard and scroll dismissal, and the blocked-script fallback passed. Captures and measurements are retained in `.local/qa/opening-wave-propagation-271/` for review.
+
+## Opening palette shuffle — revision 272
+
+A fresh tab draws from Riso, Neon, and Glitch. Refreshes shuffle through the three without back-to-back repeats. The opening droplet and the page use the same palette. The existing picker retains all thirteen choices, and links reuse the current tab color. Riso is the static fallback.
+
+Desktop Chrome in dark mode and iPhone-sized WebKit in light mode each played two complete shuffle rounds. The opening droplet used one palette throughout each run and matched the page after the reveal. Choosing Normal held across the résumé link and Back, and the next refresh resumed the shuffle. The no-script homepage rendered in Riso. Evidence is retained in `.local/qa/opening-palette-shuffle-272/` for review.
+
+## Splash and scroll line handoff — revision 273
+
+The impact throws a narrow column of water up from the center. The drop rounds into a bead at the top of the column and separates vertically before curving toward the scroll line. The column collapses into the ripple center. At docking, the bead stays opaque as the backdrop fades, with the same position, size, and rim as the scroll line's marker.
+
+Desktop Chrome at 1440 × 900 and iPhone-sized WebKit at 390 × 664 and 320 × 640 confirmed the bead emerging from the column and separating before traveling. In all three, the scroll marker occupied the same point after the reveal, then moved as the accent line drew on scroll. The three ripples, projected shadow, single drafting arrow, and accessibility fallbacks passed. Frames and measurements are retained in `.local/qa/opening-rebound-273/` for review.
+
+## First-visit and returning palettes — revision 274
+
+First visits draw from Riso, Neon, and Glitch. The active palette is saved in browser local storage after the opening finishes or the page settles without an opening. Later visits and refreshes shuffle the other ten palettes without back-to-back repeats. Links and history keep the current tab color. Light and dark mode and all thirteen manual palette choices remain independent.
+
+Desktop Chrome and iPhone-sized WebKit verified that the first palette was absent from local storage while the dot was moving and was present after landing. New tabs in the same browser drew from the returning pool, and each browser completed a ten-palette cycle and rollover. Manual palette selection held through the résumé link and Back. Direct résumé entry and refresh also worked with reduced motion. Browser results are retained in `.local/qa/opening-first-visit-palette-274/` for review.
+
+## Experience card and dot handoffs — revision 275
+
+The growing Experience marker stays on the rail while the pinned card moves away on desktop and mobile. The line ends at its center and the incoming marker merges into it at the next pin. The departing card fades before a fragment of its copy is left at the navbar. The 40 px desktop and 104 px mobile reading holds and the 16 px and 12 px gaps remain part of the handoff.
+
+Desktop Chrome at 1512 × 863 reproduced the missing active dot and clipped outgoing role in Riso, then verified the visible rail marker at the same scroll offset. Desktop Chrome and iPhone-sized WebKit at 393 × 668 and 393 × 530 each checked 70 scroll positions, five merge animations and all six year links. Reduced motion, forced colors and no-script modes kept the regular list. Evidence is retained in `.local/qa/experience-desktop-handoff-275/`.
+
+## Shared opening and signature ripple — revision 276
+
+The opening ripple uses the signed wave curve from the footer name canvas. The drop's impact sends one traveling disturbance across the backdrop, with soft trailing crests. The opening canvas draws from the droplet's animation clock and scales the wave to the viewport. The same curve drives the footer's ambient dot displacement with its existing settings.
+
+Desktop Chrome at 1440 × 900 and iPhone-sized WebKit at 390 × 664 verified the clear canvas before impact, distinct fading crests, corner coverage, and the visible bead through the scroll-line handoff. The footer name canvas still moved on its ambient cycle. In the uninterrupted timing pass, sampled ripple frames were at most 18 ms apart. Longer local development startup gaps occurred before impact. Captures and timing samples are retained in `.local/qa/opening-footer-wave-276/` for review.
+
+## All palettes on return — revision 277
+
+A first visit still draws from Riso, Neon, and Glitch. Returning visits and refreshes shuffle all thirteen palettes, including the first-visit trio. The returning shuffle uses its own stored queue, so it starts with a full pool and can avoid repeating the first visit's color.
+
+Local desktop Chrome and iPhone-sized WebKit each verified the first-visit pool, palette storage after landing, a complete thirteen-palette returning cycle and rollover, and manual selection across the résumé link and Back. Evidence is retained in `.local/qa/returning-palette-shuffle-277/` for review.
+
+## Dot, monogram, and drafting arrow — revision 278
+
+The opening dot docks on the scroll line before the DG accents appear. The rounded D stroke enters first, then the square G corner follows 140 ms later. Each moves diagonally about eight CSS pixels per axis at header size and takes one second to join its original stroke. The backdrop fade keeps the accents hidden until the assembly starts. Drafting uses the actual CSS animation timings and leaves a 60 ms pause after the last stroke joins before launching the arrow from the G.
+
+Local Chrome at 1440 × 900 and iPhone-sized WebKit at 390 × 664 and 320 × 640 verified the order, the visible scroll dot, both joins, and the arrow starting on the G. The first visible arrow frame landed 83–84 ms after the final join, with at most one visible arrow at a time. Live timing results and frames sampled separately from the same page are in `.local/qa/logo-assembly-278/`.
+
+## Pause on the rebound bead — revision 279
+
+The fall and impact keep their original nominal timing. The bead pauses over the impact point for about 230 ms as the water column recedes and the ripple spreads. It then glides for about 735 ms, shrinking continuously and easing into the scroll line. The circular rim comes in during the backdrop fade at the dock. The ripple uses elapsed time and finishes painting when its last crest clears the viewport. The scroll dot, DG assembly and drafting arrow resume in order after docking.
+
+Local Chrome at 1440 × 900 and iPhone-sized WebKit at 390 × 664 and 320 × 640 verified the pause, continuous travel, docking, and DG-to-arrow handoff. A tap on Experience during the pause interrupted the animation and opened the section. Reduced motion, direct Experience entry and JavaScript-disabled reading passed. Timing measurements and separate frames sampled from the actual page are in `.local/qa/opening-bead-pause-279/`.
+
+## Opening timing on slower startup — revision 280
+
+The drop previously shared its playback deadline with page startup. When the route took too long to measure, the remaining time fell below the minimum and the drop was skipped. The prepared opening now has up to 1.4 seconds to find its target, then plays the full 1.84-second sequence on its own clock. The waiting backdrop releases if the route never becomes ready in time. Reduced motion, direct section links, restored scroll and early interactions keep their existing bypass or interrupt behavior.
+
+Local Chrome and iPhone-sized WebKit at 1440 × 900, 390 × 664 and 320 × 640 verified the rebound pause, glide, dock and arrow launch. The visible scroll dot replaced the opening dot within one sampled frame at the same position. Chrome at 6× CPU slowdown and with development JavaScript delayed 950 ms reproduced the missing drop before the change and played the full sequence afterward. Supporting measurements and stills are in `.local/qa/opening-startup-280/`.
