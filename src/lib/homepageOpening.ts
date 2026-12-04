@@ -8,6 +8,7 @@ import {
 const openingMotion = '(prefers-reduced-motion: no-preference) and (forced-colors: none)';
 const openingStartBudget = 1400;
 const openingDuration = 1840;
+export const homepageReplayDocked = 'portfolio:opening-replay-docked';
 
 // Use matching vertices so the pointed silhouette can round out at impact.
 function openingOutline(rightSide: [number, number][]) {
@@ -28,12 +29,13 @@ export const homepageOpeningInit = `(() => {
   const root = document.documentElement;
   const navigation = performance.getEntriesByType('navigation')[0];
   if (navigation?.type === 'reload') {
-    // A reload of the homepage replays the opening, including after a chapter jump.
-    // Resume native scroll restoration after the browser finishes this reload.
+    // WebKit can restore an old scroll position over a freshly resolved anchor.
+    // Let the fragment place the document on reload and restore the browser mode afterwards.
     const restoreMode = history.scrollRestoration;
     history.scrollRestoration = 'manual';
-    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
-    scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    if (!location.hash || location.hash === '#main') {
+      scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
     const restoreScrollMode = () => {
       history.scrollRestoration = restoreMode;
       removeEventListener('pagehide', restoreScrollMode);
@@ -53,7 +55,7 @@ export const homepageOpeningInit = `(() => {
 })()`;
 
 /** Join the temporary opening dot to the real start of the scroll drawing. */
-export function playHomepageOpening(onReady: () => void, replay = false) {
+export function playHomepageOpening(onReady: (docked: boolean) => void, replay = false) {
   const root = document.documentElement;
   const veil = document.querySelector<HTMLElement>('[data-opening-veil]');
   const backdrop = veil?.querySelector('[data-opening-backdrop]');
@@ -67,7 +69,7 @@ export function playHomepageOpening(onReady: () => void, replay = false) {
   if (replay) {
     if (!veil || !dot || !route || !motion.matches || root.dataset.motion === 'reduced'
       || document.hidden || root.dataset.pageMotion !== 'ready' || root.hasAttribute('data-homepage-opening')) return;
-    if (window.scrollY > 12 && location.hash !== '#main') {
+    if ((window.scrollY > 12 || location.hash) && location.hash !== '#main') {
       history.pushState(history.state, '', '#main');
     }
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -81,7 +83,7 @@ export function playHomepageOpening(onReady: () => void, replay = false) {
     || typeof dot.animate !== 'function') {
     delete root.dataset.homepageOpening;
     rememberSettledPalette();
-    onReady();
+    onReady(false);
     return;
   }
 
@@ -98,12 +100,14 @@ export function playHomepageOpening(onReady: () => void, replay = false) {
     animations.forEach(animation => animation.cancel());
     if (!veil.isConnected) delete root.dataset.homepageOpening;
   };
-  const finish = () => {
+  const finish = () => settle(false);
+  const settle = (docked: boolean) => {
     if (signal.aborted) return;
     cleanup();
     delete root.dataset.homepageOpening;
     rememberSettledPalette();
-    onReady();
+    onReady(docked);
+    if (replay && docked) document.dispatchEvent(new Event(homepageReplayDocked));
   };
   const startOpening = () => {
     const origin = route.querySelector('[data-journey-origin]');
@@ -325,7 +329,7 @@ export function playHomepageOpening(onReady: () => void, replay = false) {
       };
       rippleFrame = requestAnimationFrame(paintRipple);
     }
-    droplet.onfinish = finish;
+    droplet.onfinish = () => settle(true);
   };
   const observer = new MutationObserver(startOpening);
   let deadline = window.setTimeout(finish, remaining);

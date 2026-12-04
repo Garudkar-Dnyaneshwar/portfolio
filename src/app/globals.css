@@ -101,7 +101,8 @@ ol, ul { padding: 0; list-style: none; }
 @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   html[data-homepage-opening] { --opening-fallback-duration: 1480ms; }
   html:is([data-homepage-opening='playing'], [data-homepage-opening='replaying']) { --opening-fallback-duration: 3400ms; }
-  html:not([data-page-motion='ready'], [data-motion='reduced']) [data-angle-scene='opening'] [data-draft]:not(:focus-within) {
+  html[data-homepage-opening]:not([data-motion='reduced']):is(:not([data-page-motion='ready']), [data-homepage-opening='replaying'])
+    [data-angle-scene='opening'] [data-draft]:not(:focus-within) {
     animation: opening-static-fallback var(--opening-fallback-duration, 1100ms) step-end both;
   }
   .site-header .wordmark [data-draft-origin] { overflow: visible; }
@@ -502,6 +503,39 @@ html[data-motion='reduced'] *, html[data-motion='reduced'] *::before, html[data-
 
 }
 
+
+/* The ink is fitted once to the real layout and moves with it. */
+[data-wireframe-ink] {
+  position: absolute;
+  display: block;
+  z-index: 5;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+[data-wireframe-type] {
+  dominant-baseline: alphabetic;
+  fill: color-mix(in srgb, var(--accent) 5%, transparent);
+  stroke-dasharray: none;
+}
+[data-wireframe-icon] :is(path, rect, circle, ellipse, line, polyline, polygon) {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.25;
+  stroke-dasharray: none;
+  vector-effect: non-scaling-stroke;
+}
+[data-wireframe-wave] { fill: var(--accent); transform-box: fill-box; }
+@media (prefers-reduced-motion: reduce), (forced-colors: active), print {
+  :is([data-wireframe-ink], [data-wireframe-wave]) { display: none; }
+  [data-wireframe-active] [data-draft] { opacity: 1 !important; }
+}
+html[data-motion='reduced'] :is([data-wireframe-ink], [data-wireframe-wave]) { display: none; }
+html[data-motion='reduced'] [data-wireframe-active] [data-draft] { opacity: 1 !important; }
 
 /* Small finishing details, with no effect on document geometry. */
 @media (prefers-reduced-motion: no-preference) {

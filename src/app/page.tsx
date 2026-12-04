@@ -3,7 +3,6 @@ import { portfolioPath } from '@/lib/portfolio-path';
 import { homepageOpeningInit } from '@/lib/homepageOpening';
 import styles from './page.module.css';
 import { ContactSection } from '@/components/ContactSection';
-import { DraftingMarks } from '@/components/DraftingMarks';
 import { PortfolioFooter } from '@/components/PortfolioFooter';
 import { ParticleSignature } from '@/components/ParticleSignature';
 import { VerticalAtelier } from '@/components/VerticalAtelier';
@@ -47,7 +46,6 @@ export default function Home() {
       <Header />
       <PageMotion />
       <main id="main" className={styles.page} tabIndex={-1}>
-        <DraftingMarks />
         <JourneyThread />
         <section className="hero page-width" aria-labelledby="intro-title" data-angle-scene="opening">
           <div className="hero-identity" data-appear-group>
@@ -58,17 +56,7 @@ export default function Home() {
             <p className="hero-statement" data-appear="title" data-draft>
               <span>Engineering</span>{' '}
               <span className="hero-statement-middle">is how I see</span>{' '}
-              <span className="hero-statement-world">
-                the world.
-                <svg className={styles.heroAngleMark} viewBox="0 0 112 120" aria-hidden="true" focusable="false">
-                  <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 108H99" strokeWidth="2.5" opacity=".48" />
-                    <path className={styles.heroAngleArc} d="M46 108A34 34 0 0 0 36 84" pathLength={1} strokeWidth="2.5" opacity=".72" />
-                    <path className={styles.heroAngleArrow} d="M12 108L101 19M81 19H101V39" strokeWidth="4" />
-                  </g>
-                  <circle cx="12" cy="108" r="10.5" fill="currentColor" />
-                </svg>
-              </span>
+              <span className="hero-statement-world">the world.</span>
             </p>
             <p className="hero-description" data-appear="copy" data-appear-delay="180" data-draft>I build software and help teams decide what’s worth building and how to deliver it.</p>
             <div className="hero-actions" data-appear-group>

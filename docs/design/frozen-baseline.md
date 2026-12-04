@@ -1514,3 +1514,25 @@ Local touch-emulated Chrome accepted the 24 ms vibration request on the first im
 The opening and settled site share the same viewport-sized scanline background in light and dark. It is visible through the homepage chapters, signature, footer, Notebook and article gutters, internal tools case, résumé surround, and fallback routes. The sticky header uses the same paper and scanlines. The footer landscape now fades directly into that canvas. Palette accents and dedicated reading surfaces keep their own colors.
 
 Desktop Chrome and iPhone-sized WebKit confirmed the opening and body use identical background layers and dimensions. Checked the homepage and its separate routes in both modes, plus Reduced Motion, print, and forced colors. A light Notebook header flash was removed by letting the new header paper follow the theme immediately. Across all 26 palette and mode combinations, measured body, muted, and accent tokens exceed 4.5:1 against the new backdrop. Screenshots and measurements are in `.local/qa/site-backdrop-289/`.
+
+## Wireframe opening and chapter reveals — revision 290
+
+The homepage replaces the cursor and selection-frame sequence with one drawing registered to the actual page. The docked droplet traces the first hero rule from the journey dot. A brief pulse follows the existing header wave, and lines trace the live text metrics and the portrait silhouette before the hero resolves in place. The wireframe is decorative and exists only for the handoff. Workshop, Approach, Skills, Experience, Background, Contact, and the footer use the same brief drawing treatment on entry. The timeline and controls retain their reading positions.
+
+The opening also runs from the existing Replay control on supported touch browsers. A reload of a real section fragment keeps that destination, while a plain homepage reload still starts at the top. Scrolling away, changing the viewport, or interacting settles the intro immediately. Reduced motion, forced colors, and no JavaScript show the finished content directly.
+
+Local Chrome and iPhone-sized WebKit checks cover the opening order, the in-place text and portrait handoff, section entries, Workshop room selection, direct role reloads, and career links. Captures and route checks are in `.local/qa/wireframe-290/`. These are local browser checks.
+
+A follow-up WebKit reload check reproduced a jump to the top after the browser had already found the role. The homepage now pauses saved scroll-position restoration for the reload so the native fragment can place the section. It restores the previous browser mode after the page is shown. Ten consecutive iPhone-sized WebKit reloads kept the 2021 role in view.
+
+## Row-by-row scroll wireframes — revision 291
+
+Restore the scroll reveal for every row previously marked for drafting, including labels, headings, copy, controls, portfolio links, and individual career details. The original viewport trigger, 85 ms stagger, and 1.7 s reveal track return. A wireframe draws in the row's own slot before its content wipes or fades in. Workshop media uses sparse guides aligned to its actual viewport. The homepage opening still uses its synchronized hero drawing.
+
+The temporary drawing follows its row through ordinary scrolling and sticky positioning. Rows are unobserved as their reveal begins because the opening text mask can temporarily reduce their observed intersection to zero. Geometry and covered-career state clear the drawing when the row leaves view. Focus, direct-entry and reduced-motion safeguards remain available.
+
+## Structural wireframe geometry — revision 292
+
+The scroll and hero reveals now trace interface geometry. Headings use the actual outlined letterforms. Short copy uses word-length marks inside the layout. Buttons and links use their measured boundaries and icons, career cards have their rounded perimeter and a second edge, and the Workshop uses a measured viewport with grid guides. The opening portrait uses a grid clipped to its silhouette. These are temporary decorative SVG layers aligned to the page and removed as the content resolves. The scroll trigger, stagger and reveal duration from revision 291 carry forward.
+
+Reference reviewed from the [Analog Chat Panel demo](https://github.com/willdphan/willphan-skills/blob/main/media/analog-chat-panel.mp4). Local Chrome and iPhone-sized WebKit review captures and timing checks are in `.local/qa/wireframe-structure-292/`.

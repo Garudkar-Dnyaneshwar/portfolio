@@ -162,7 +162,7 @@
     "scripts/generate-resume.mjs": "7a2f2086217126877a91e6a6fcfff1e9a18df5b70754ebf84a394757c366a67d",
     "scripts/generate-resume.py": "1aed54dd9d4d3389003ddf142e4d8c29438a3c0e4f50a307c672fa5bd76cb6a8",
     "scripts/verify-freeze.mjs": "d3be2d5d49ee0457278a72df221a4b6d12ca3695b8f92db63c2316610fee3662",
-    "src/app/globals.css": "a56a0d550cc5f8fe7d803eca8589d50307b66c387259e25abac29a3fc6dbcf9d",
+    "src/app/globals.css": "5332103b71f87c9aa3ce444f92b4678960761a85baa422cbce77b15d26be09f2",
     "src/app/icon.png/route.tsx": "6fff644657d3e58c5544b8fb66bb489aecb762174c174f3938f2050cbc03095a",
     "src/app/layout.tsx": "8993c95a8cd3f4644b084c2158afc3b0366fa86cef6fc47aad5368c1d1aaad8d",
     "src/app/not-found.tsx": "c618530a228a504fad36aabd54536d462bcc93efc2c109508681b3eb5044968f",
@@ -182,8 +182,8 @@
     "src/app/notes/uploads-and-autosave/page.tsx": "609a4e22c1084439d201b5449a1b71422827ef2de592938bcb12eed74843532f",
     "src/app/notes/what-happens-after-you-click-cancel/page.tsx": "319e2531f5f0906891258c7d2d063bd568359c1b38eb976aec2680e698d283aa",
     "src/app/opengraph-image.png/route.tsx": "7b0b3eb1b6c7e668c0114ce62d39a047cffeac6e58c6c614520a2f1976e3b3d5",
-    "src/app/page.module.css": "9720ce5785256c7b4ce951f6676666fee25aa0caba5a3a7e56831aef7c3f16c2",
-    "src/app/page.tsx": "e0d5ec26607ea051fa2c03d8d44a2eb7d3253dd5508ede16fd532cef657f450e",
+    "src/app/page.module.css": "112e4c0a2de04dbe7e8f41b4916ae207603e2c9f23245b3a49a6c196fc87e8d6",
+    "src/app/page.tsx": "1e7beb2c70538eb2d477437751435e63beee46c05543d0ad7f5496b7e8499b05",
     "src/app/resume/page.tsx": "c9d1fa840ee8bf19ac7d09b842e18692681198024b4473cbb8776786a1d9179b",
     "src/app/riso.css": "7515d62af979bfe43b7e84af3ef6bc65ae2923a9a8f051d6327f219afec60232",
     "src/app/themes.css": "d36a9c32f842d27c7bb10db2595610278074e05a4ae0668b049cfbbd9ca6f201",
@@ -209,7 +209,7 @@
     "src/components/JourneyThread.module.css": "a31aa270e92e8ceae64d60b1ddfaef99c68d6fd2868dc1951a4bda035918d04e",
     "src/components/JourneyThread.tsx": "65c387de70fd600a1dc4daee3ca7d1c600bf11e78d50317581b9a88fc38bc5ff",
     "src/components/LineArrow.tsx": "d11da2dc2fde61e816507c4645e454b327ff02f6281ad27b24a994f0f3d56c61",
-    "src/components/PageMotion.tsx": "0ff97ae9a04188e880154860416b124e5f2b755231390e63c99eebf1c2c4527a",
+    "src/components/PageMotion.tsx": "593cd2e126cdd25c9d60ec2caa106e38c39fd096684aff4f7818142737335ed6",
     "src/components/ParticleSignature.module.css": "af646f0972929b9b2fc3ff06da413809cd1c942a3a0f8a6fbcf9d239f801a3b6",
     "src/components/ParticleSignature.tsx": "81f00c42a0689557486ac8fec73e7b772b9243dbc178c1aaa741361c6d1691af",
     "src/components/PortfolioFooter.module.css": "00b4569fd1e0866a9230e10f729b4c4f1634441191f38201ce1f00ca759b196f",
@@ -235,13 +235,12 @@
     "src/lib/portraitMosaic.ts": "817833efd6cf39c54528947fe79ed55017407930107fd427837a60b296e45dc3",
     "src/lib/systemScene.ts": "1d1051e9bd77526fe5da565c51c22643a3c4dad87291993f5e8e128a1d9b4ece",
     "tsconfig.json": "335ba3b4dbe95dcca7c22244c0e6559bbf585185953ac53862f4d64a7cae0131",
-    "src/components/DraftingMarks.tsx": "7e7c034acdebe5f53777af264f00e9c82a5851996a3b3275817a814255377b4d",
-    "src/components/DraftingMarks.module.css": "49c15736d975c921a996efcd6ce59eb52121b12373e0fe55bcc2f16852c76f3d",
     "src/components/PortfolioMark.tsx": "99a56c918dcbd80d865a25ec7ab86d0795e27f68e3de973cfb15a5151221ac39",
     "assets/identity/og-portrait.png": "e4c2c6d2901a65fd5b80aba51c14c979853e8319556880db6278d773e303b09e",
     "src/lib/haptics.ts": "f97f3c480223640ef0e66fe7e972418efb04d54ab04acec59f86e694dfa92f39",
-    "src/lib/homepageOpening.ts": "da07f96c796e3967963044b727195713272226c2dfedcd6f25a9075f5df40014",
-    "src/lib/rippleWave.ts": "27c17dda5cd0f0c4b6faa4d59fd702888797742752dd1e55fa3b9ce13d7159f2"
+    "src/lib/homepageOpening.ts": "bef9ede34ddd120912dcc73741cbf1f02e77187b1e82f1846b252860e93a63c5",
+    "src/lib/rippleWave.ts": "27c17dda5cd0f0c4b6faa4d59fd702888797742752dd1e55fa3b9ce13d7159f2",
+    "src/lib/wireframeReveal.ts": "2f1c7dde6843cfb0e1ff3b556b01d0aa34e6bd4d20dffd4728348f88f33d11ea"
   },
   "revision": 289,
   "amendments": [
@@ -8912,6 +8911,98 @@
         }
       ],
       "evidence": "docs/design/frozen-baseline.md#continuous-site-backdrop--revision-289"
+    },
+    {
+      "revision": 290,
+      "at": "2026-12-04T07:10:01.462Z",
+      "scope": "Replace drafting cursors and frames with a portrait-led homepage wireframe and brief chapter reveals.",
+      "changedFiles": 8,
+      "changes": [
+        {
+          "path": "src/app/globals.css",
+          "before": "a56a0d550cc5f8fe7d803eca8589d50307b66c387259e25abac29a3fc6dbcf9d",
+          "after": "068008e692eed7f28f84caef6a733f98fc6600442965d60692f3115a2ff45728"
+        },
+        {
+          "path": "src/app/page.module.css",
+          "before": "9720ce5785256c7b4ce951f6676666fee25aa0caba5a3a7e56831aef7c3f16c2",
+          "after": "112e4c0a2de04dbe7e8f41b4916ae207603e2c9f23245b3a49a6c196fc87e8d6"
+        },
+        {
+          "path": "src/app/page.tsx",
+          "before": "e0d5ec26607ea051fa2c03d8d44a2eb7d3253dd5508ede16fd532cef657f450e",
+          "after": "1e7beb2c70538eb2d477437751435e63beee46c05543d0ad7f5496b7e8499b05"
+        },
+        {
+          "path": "src/components/DraftingMarks.module.css",
+          "before": "49c15736d975c921a996efcd6ce59eb52121b12373e0fe55bcc2f16852c76f3d",
+          "after": null
+        },
+        {
+          "path": "src/components/DraftingMarks.tsx",
+          "before": "7e7c034acdebe5f53777af264f00e9c82a5851996a3b3275817a814255377b4d",
+          "after": null
+        },
+        {
+          "path": "src/components/PageMotion.tsx",
+          "before": "0ff97ae9a04188e880154860416b124e5f2b755231390e63c99eebf1c2c4527a",
+          "after": "12925054d6a1e41f3e0363f59eddad4a9fee84b97ac8ee126334568b70b4e793"
+        },
+        {
+          "path": "src/lib/homepageOpening.ts",
+          "before": "da07f96c796e3967963044b727195713272226c2dfedcd6f25a9075f5df40014",
+          "after": "bef9ede34ddd120912dcc73741cbf1f02e77187b1e82f1846b252860e93a63c5"
+        },
+        {
+          "path": "src/lib/wireframeReveal.ts",
+          "before": null,
+          "after": "84f9cf2e0b370ba6a314c36fde363874ed6939a658726ed1eeed0a26ad0227e1"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#wireframe-opening-and-chapter-reveals--revision-290"
+    },
+    {
+      "revision": 291,
+      "at": "2026-12-04T11:13:49.282Z",
+      "scope": "Restore the original per-row scroll reveal and stagger using wireframes.",
+      "changedFiles": 3,
+      "changes": [
+        {
+          "path": "src/app/globals.css",
+          "before": "068008e692eed7f28f84caef6a733f98fc6600442965d60692f3115a2ff45728",
+          "after": "107d464cdf4e19c7d2010b0fbefa9bb8a6bcca5ca74caa7b37e8c667acff9d41"
+        },
+        {
+          "path": "src/components/PageMotion.tsx",
+          "before": "12925054d6a1e41f3e0363f59eddad4a9fee84b97ac8ee126334568b70b4e793",
+          "after": "593cd2e126cdd25c9d60ec2caa106e38c39fd096684aff4f7818142737335ed6"
+        },
+        {
+          "path": "src/lib/wireframeReveal.ts",
+          "before": "84f9cf2e0b370ba6a314c36fde363874ed6939a658726ed1eeed0a26ad0227e1",
+          "after": "e3da42d49da91af8813b3549d98a5ca8d37da94e16618c5dd4710fa4202d83fb"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#row-by-row-scroll-wireframes--revision-291"
+    },
+    {
+      "revision": 292,
+      "at": "2026-12-04T11:22:28.803Z",
+      "scope": "Trace the real geometry of wireframe panels, type, controls and the portrait.",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/app/globals.css",
+          "before": "107d464cdf4e19c7d2010b0fbefa9bb8a6bcca5ca74caa7b37e8c667acff9d41",
+          "after": "5332103b71f87c9aa3ce444f92b4678960761a85baa422cbce77b15d26be09f2"
+        },
+        {
+          "path": "src/lib/wireframeReveal.ts",
+          "before": "e3da42d49da91af8813b3549d98a5ca8d37da94e16618c5dd4710fa4202d83fb",
+          "after": "2f1c7dde6843cfb0e1ff3b556b01d0aa34e6bd4d20dffd4728348f88f33d11ea"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#structural-wireframe-geometry--revision-292"
     }
   ],
   "sectionFreezes": {
