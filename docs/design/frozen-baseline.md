@@ -1536,3 +1536,7 @@ The temporary drawing follows its row through ordinary scrolling and sticky posi
 The scroll and hero reveals now trace interface geometry. Headings use the actual outlined letterforms. Short copy uses word-length marks inside the layout. Buttons and links use their measured boundaries and icons, career cards have their rounded perimeter and a second edge, and the Workshop uses a measured viewport with grid guides. The opening portrait uses a grid clipped to its silhouette. These are temporary decorative SVG layers aligned to the page and removed as the content resolves. The scroll trigger, stagger and reveal duration from revision 291 carry forward.
 
 Reference reviewed from the [Analog Chat Panel demo](https://github.com/willdphan/willphan-skills/blob/main/media/analog-chat-panel.mp4). Local Chrome and iPhone-sized WebKit review captures and timing checks are in `.local/qa/wireframe-structure-292/`.
+
+## Wireframe hold before content — revision 293
+
+The opening holds the assembled wireframe for about 135 ms before the first live text fades in. The title, description and portrait fill in during the same opening sequence, which now runs for 1.22 seconds after docking. On scroll, each row begins revealing its content 450 ms after its own drawing starts. This leaves a brief hold after the drawing finishes, with the 85 ms row stagger and 1.7 second row track retained.

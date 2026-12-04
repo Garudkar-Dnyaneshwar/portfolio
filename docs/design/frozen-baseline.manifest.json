@@ -240,7 +240,7 @@
     "src/lib/haptics.ts": "f97f3c480223640ef0e66fe7e972418efb04d54ab04acec59f86e694dfa92f39",
     "src/lib/homepageOpening.ts": "bef9ede34ddd120912dcc73741cbf1f02e77187b1e82f1846b252860e93a63c5",
     "src/lib/rippleWave.ts": "27c17dda5cd0f0c4b6faa4d59fd702888797742752dd1e55fa3b9ce13d7159f2",
-    "src/lib/wireframeReveal.ts": "2f1c7dde6843cfb0e1ff3b556b01d0aa34e6bd4d20dffd4728348f88f33d11ea"
+    "src/lib/wireframeReveal.ts": "e3c5491eb0af95aed0f9f620fed102ccc82b7395e0f9a68e31b79471384876d3"
   },
   "revision": 289,
   "amendments": [
@@ -9003,6 +9003,20 @@
         }
       ],
       "evidence": "docs/design/frozen-baseline.md#structural-wireframe-geometry--revision-292"
+    },
+    {
+      "revision": 293,
+      "at": "2026-12-04T13:19:18.702Z",
+      "scope": "Give the finished opening and scroll wireframes a short hold before revealing content.",
+      "changedFiles": 1,
+      "changes": [
+        {
+          "path": "src/lib/wireframeReveal.ts",
+          "before": "2f1c7dde6843cfb0e1ff3b556b01d0aa34e6bd4d20dffd4728348f88f33d11ea",
+          "after": "e3c5491eb0af95aed0f9f620fed102ccc82b7395e0f9a68e31b79471384876d3"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#wireframe-hold-before-content--revision-293"
     }
   ],
   "sectionFreezes": {

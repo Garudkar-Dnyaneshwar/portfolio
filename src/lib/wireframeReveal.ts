@@ -216,6 +216,8 @@ function createInk(host: HTMLElement, box: DOMRect, kind: 'hero' | 'row') {
 }
 
 const rowDuration = 1700;
+const rowOffset = (milliseconds: number) => milliseconds / rowDuration;
+const heroDuration = 1220;
 
 /** Draw a row in its own reading slot, including inside sticky career cards. */
 export function drawWireframeRow(row: HTMLElement, delay: number, onFinish: () => void) {
@@ -239,8 +241,8 @@ export function drawWireframeRow(row: HTMLElement, delay: number, onFinish: () =
   host.append(svg);
   animations.push(svg.animate([
     { opacity: 1 },
-    { opacity: 1, offset: .27 },
-    { opacity: 0, offset: .56 },
+    { opacity: 1, offset: rowOffset(570) },
+    { opacity: 0, offset: rowOffset(1010) },
     { opacity: 0 },
   ], { duration: rowDuration, delay, fill: 'both' }));
 
@@ -248,9 +250,9 @@ export function drawWireframeRow(row: HTMLElement, delay: number, onFinish: () =
   const mask = (right: string) => fadeOnly ? {} : { clipPath: `inset(-.2em ${right} -.2em -.2em)` };
   const content = row.animate([
     { opacity: 0, ...mask('100%') },
-    { opacity: 0, ...mask('100%'), offset: .18 },
-    { opacity: 1, ...mask('78%'), offset: .28 },
-    { opacity: 1, ...mask('-.25em'), offset: .57 },
+    { opacity: 0, ...mask('100%'), offset: rowOffset(450) },
+    { opacity: 1, ...mask('78%'), offset: rowOffset(640) },
+    { opacity: 1, ...mask('-.25em'), offset: rowOffset(1080) },
     { opacity: 1, ...mask('-.25em') },
   ], { duration: rowDuration, delay, fill: 'backwards' });
   content.onfinish = onFinish;
@@ -333,17 +335,20 @@ export function drawWireframeHero(host: HTMLElement, rows: HTMLElement[], onFini
       drawType(row, ink, title ? 100 : delay);
     }
 
-    const start = row.matches('.hero-identity > *') ? 330 : title ? 375
-      : portrait || action ? 510 : row.matches('.hero-location') ? 550 : 440;
+    // The portrait mesh finishes around 620 ms. Hold the assembled layout before filling it.
+    const start = row.matches('.hero-identity > *') ? 755 : title ? 780
+      : portrait || action ? 850 : row.matches('.hero-location') ? 885 : 820;
     animations.push(row.animate([{ opacity: 0 }, { opacity: 1 }], {
-      delay: start, duration: 310, easing: 'ease-out', fill: 'both',
+      delay: start, duration: 320, easing: 'ease-out', fill: 'both',
     }));
   });
 
   host.append(svg);
-  const dissolve = svg.animate([{ opacity: 1 }, { opacity: 1, offset: .53 }, { opacity: 0 }], {
-    duration: 960, fill: 'both',
-  });
+  const dissolve = svg.animate([
+    { opacity: 1 },
+    { opacity: 1, offset: 830 / heroDuration },
+    { opacity: 0 },
+  ], { duration: heroDuration, fill: 'both' });
   const finish = () => {
     dissolve.onfinish = null;
     dissolve.cancel();
