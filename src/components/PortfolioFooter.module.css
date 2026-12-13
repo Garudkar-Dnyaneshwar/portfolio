@@ -1,8 +1,9 @@
 .footer {
-  --landscape-height: min(clamp(320px, calc(68svh + 60px), 720px), max(172px, calc(100svh - 134px)));
+  --landscape-height: min(clamp(320px, calc(68svh + 60px), 720px), max(132px, calc(100svh - 158px)));
   --ride-intro-height: 90px;
   --ride-travel: clamp(870px, 166svh, 1510px);
-  --ride-wheel-space: clamp(50px, 6vw, 78px);
+  /* Match the 40–48px rim in plotClosingRoute and keep it clear of the incoming rail. */
+  --ride-wheel-space: max(clamp(50px, 7vw + 10px, 58px), min(6vw, 78px));
   position: relative;
 }
 
@@ -113,6 +114,8 @@
 .landscape {
   position: relative;
   height: var(--landscape-height);
+  overflow: clip;
+  mask-image: linear-gradient(to bottom, transparent, black 36%);
 }
 
 .landscape img {
@@ -121,10 +124,10 @@
   height: 100%;
   object-fit: cover;
   object-position: 50% 64%;
-  mask-image: linear-gradient(to bottom, transparent, black 36%);
+  transform-origin: 0 0;
 }
 
-:global(html[data-theme='dark']) .landscape img {
+:global(html[data-theme='dark']) .landscape {
   mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / .74) 29%, black 53%);
 }
 
@@ -142,7 +145,7 @@
 
 @media (max-width: 780px) {
   .footer {
-    --landscape-height: min(clamp(320px, calc(62svh + 60px), 540px), max(172px, calc(100svh - 172px)));
+    --landscape-height: min(clamp(320px, calc(62svh + 60px), 540px), max(132px, calc(100svh - 172px)));
   }
 
   .rideNote {
@@ -150,8 +153,14 @@
   }
 }
 
-@media (max-height: 540px) and (min-aspect-ratio: 2 / 1) {
-  .landscape img { object-position: 50% 89%; }
+/* Reserve space for the two-row phone header above the wheel caption. */
+@media (max-width: 540px) and (max-height: 640px) {
+  .footer { --landscape-height: max(132px, calc(100svh - 190px)); }
+}
+
+/* Keep the final bend in the crop on short landscape screens. */
+@media (max-height: 540px) and (orientation: landscape) {
+  .landscape img { object-position: 50% 98%; }
 }
 
 @media (max-width: 420px) {

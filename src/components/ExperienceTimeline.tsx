@@ -17,6 +17,7 @@ export function ExperienceTimeline({ children }: { children: ReactNode }) {
     const rows = Array.from(element.children) as HTMLLIElement[];
     const chapterLinks = Array.from(element.closest('section')?.querySelectorAll<HTMLAnchorElement>('[data-role-link]') ?? []);
     let frame = 0;
+    let pinned = -1;
     let active = -1;
     let layoutDirty = true;
     let stacking = false;
@@ -136,28 +137,35 @@ export function ExperienceTimeline({ children }: { children: ReactNode }) {
           }
         }
       }
-      if (next !== active) {
-        const animateDot = showRailMarker && active >= 0 && hasInteracted;
+      if (next !== pinned) {
+        const animateDot = showRailMarker && pinned >= 0 && hasInteracted;
         markerAnimation?.cancel();
         if (animateDot) {
-          const from = String(dotScale(active));
+          const from = String(dotScale(pinned));
           const to = String(dotScale(next));
           const peak = String(dotScale(next) + .25);
-          markerAnimation = next > active
+          markerAnimation = next > pinned
             ? activeMarker.animate([
                 { scale: from }, { scale: peak, offset: .22 }, { scale: to, offset: .42 },
                 { scale: peak, offset: .62 }, { scale: to },
               ], { duration: 720, easing: 'ease-in-out' })
             : activeMarker.animate([{ scale: from }, { scale: to }], { duration: 240, easing: 'ease-out' });
         }
+        rows.forEach((row, index) => { row.dataset.pinned = String(index === next); });
+        pinned = next;
+      }
+      // The outgoing title is already behind the header before the next dot
+      // reaches the pin. Transfer reading emphasis halfway through the fade.
+      const reading = incomingTop !== undefined && outgoingOpacity <= .5 ? front + 1 : next;
+      if (reading !== active) {
         rows.forEach((row, index) => {
-          row.dataset.active = String(index === next);
+          row.dataset.active = String(index === reading);
         });
         chapterLinks.forEach((link, index) => {
-          if (index === next) link.setAttribute('aria-current', 'location');
+          if (index === reading) link.setAttribute('aria-current', 'location');
           else link.removeAttribute('aria-current');
         });
-        active = next;
+        active = reading;
       }
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(measure); };
@@ -174,9 +182,16 @@ export function ExperienceTimeline({ children }: { children: ReactNode }) {
         row.scrollIntoView({ block: 'start', behavior: 'instant' });
       }
     };
+    // Keyboard focus or a rapid return to the year links can scroll them into
+    // view before the pending frame. Refresh sticky offsets before native navigation.
+    const alignChapter = () => {
+      cancelAnimationFrame(frame);
+      measure();
+    };
     const interact = () => { hasInteracted = true; };
     const restore = () => { hasInteracted = false; layout(); };
     const resize = new ResizeObserver(layout);
+    chapterLinks.forEach(link => link.addEventListener('click', alignChapter));
     element.addEventListener('focusin', revealFocusedCard);
     resize.observe(element);
     rows.forEach(row => resize.observe(row));
@@ -198,11 +213,14 @@ export function ExperienceTimeline({ children }: { children: ReactNode }) {
       inputEvents.forEach(event => window.removeEventListener(event, interact));
       reducedMotion.removeEventListener('change', layout);
       rows.forEach(row => {
-        delete row.dataset.active; delete row.dataset.covered; delete row.dataset.joining;
+        delete row.dataset.pinned; delete row.dataset.active; delete row.dataset.covered; delete row.dataset.joining;
         clearPush(row);
         ['--career-anchor-offset', '--stack-dot-scale', '--first-dot-inset'].forEach(property => row.style.removeProperty(property));
       });
-      chapterLinks.forEach(link => link.removeAttribute('aria-current'));
+      chapterLinks.forEach(link => {
+        link.removeEventListener('click', alignChapter);
+        link.removeAttribute('aria-current');
+      });
       delete element.dataset.stacking;
       delete element.dataset.railMarker;
       element.style.removeProperty('--career-stack-top');

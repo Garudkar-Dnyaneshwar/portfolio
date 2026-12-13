@@ -159,6 +159,6 @@
 }
 @media (forced-colors: active) {
   .choices input { appearance: auto; }
-  .drawing { color: CanvasText; --sheet: Canvas; --shade: Canvas; }
+  .sketch .drawing { --accent: CanvasText; --pencil: CanvasText; --pen: CanvasText; --sheet: Canvas; --shade: Canvas; color: CanvasText; }
   .drawing text { fill: CanvasText; }
 }

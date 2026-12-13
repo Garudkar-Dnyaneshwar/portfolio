@@ -37,6 +37,60 @@ function navigationType() {
   return (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type;
 }
 
+// The embedded sketch can be on screen while the signature is still drawing.
+// Wait for both the entrance and the entire SVG, including under the sticky header.
+function previewRetry(header: Element | null, reduceMotion: () => boolean) {
+  const form = document.querySelector<HTMLFormElement>('#approach #retry[data-embedded]');
+  const diagram = form?.querySelector(':scope > svg');
+  const choice = form?.querySelector<HTMLInputElement>('input[value="new"]');
+  if (!form || !diagram || !choice || reduceMotion() || form.querySelector(':checked')) return;
+
+  const listeners = new AbortController();
+  const { signal } = listeners;
+  let visible = false;
+  let timer: number | undefined;
+  let viewport: IntersectionObserver;
+  const ready = () => visible && form.dataset.entry === 'shown' && !document.hidden
+    && !signal.aborted && !reduceMotion() && !form.matches(':focus-within') && !form.querySelector(':checked');
+  const schedule = () => {
+    window.clearTimeout(timer);
+    if (!ready()) return;
+    // Let the lost reply register before showing the second sheet.
+    timer = window.setTimeout(() => {
+      if (!ready()) return;
+      stop();
+      // Use the existing radio-driven animation without moving focus or firing a click.
+      choice.checked = true;
+    }, 350);
+  };
+  const entrance = new MutationObserver(schedule);
+  entrance.observe(form, { attributeFilter: ['data-entry'] });
+  const measure = () => {
+    viewport?.disconnect();
+    visible = false;
+    const top = Math.ceil(header?.getBoundingClientRect().height ?? 0);
+    viewport = new IntersectionObserver(entries => {
+      visible = entries.at(-1)!.intersectionRatio >= 1;
+      schedule();
+    }, { rootMargin: `-${top}px 0px 0px`, threshold: 1 });
+    viewport.observe(diagram);
+  };
+  measure();
+  const resize = new ResizeObserver(measure);
+  if (header) resize.observe(header);
+  document.addEventListener('visibilitychange', schedule, { signal });
+  for (const event of ['focusin', 'change', 'reset']) form.addEventListener(event, stop, { signal });
+
+  function stop() {
+    listeners.abort();
+    window.clearTimeout(timer);
+    viewport.disconnect();
+    resize.disconnect();
+    entrance.disconnect();
+  }
+  return stop;
+}
+
 /** Progressive polish for the homepage, with native anchors and scroll timelines. */
 export function PageMotion() {
   useEffect(() => {
@@ -77,6 +131,7 @@ export function PageMotion() {
     };
     let disposed = false;
     const reduceEntrances = () => motion.matches || forcedColors.matches || document.documentElement.dataset.motion === 'reduced';
+    const stopRetry = previewRetry(siteHeader, reduceEntrances);
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => entry.target.setAttribute('data-in-view', String(entry.isIntersecting)));
     }, { threshold: .08 });
@@ -443,6 +498,7 @@ export function PageMotion() {
     });
     return () => {
       disposed = true;
+      stopRetry?.();
       stopOpening?.();
       penObserver.disconnect();
       observer.disconnect();

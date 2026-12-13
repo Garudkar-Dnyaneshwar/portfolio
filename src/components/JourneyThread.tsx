@@ -11,10 +11,13 @@ type Point = { x: number; y: number };
 type Drawing = { before: string; after: string; y: number; row?: number };
 type ClosingRoute = {
   frame: HTMLElement;
+  image: HTMLImageElement;
+  cameraAt: (progress: number) => { scene: string; overlay: string; approach: string };
   top: number;
   height: number;
   wheels: string;
-  wheelHubs: string;
+  wheelCenters: [Point, Point];
+  wheelRadius: number;
   approach: string;
   road: string;
   roadOcclusion: string;
@@ -30,6 +33,7 @@ type Route = {
   path: string;
   guide: string;
   turns: string;
+  penLifts: string;
   drawings: Drawing[];
   sketches: Sketch[];
   careerRail: { start: number; end: number } | null;
@@ -49,9 +53,10 @@ function plotClosingRoute(gutter: number, viewport: number, mainBottom: number, 
   const caption = frame?.querySelector('[data-journey-ride-note]');
   const pass = frame?.parentElement?.getBoundingClientRect();
   const footer = image.closest('footer')?.getBoundingClientRect();
-  const landscape = image.getBoundingClientRect();
+  // Always measure the fixed crop. The image itself may be mid-zoom on resize.
+  const landscape = image.parentElement?.getBoundingClientRect();
   const { width: sourceWidth, height: sourceHeight } = LANDSCAPE_COORDINATES;
-  if (!frame || !caption || !pass || !footer || !landscape.width || !landscape.height || !image.naturalWidth) return null;
+  if (!frame || !caption || !pass || !footer || !landscape?.width || !landscape.height || !image.naturalWidth) return null;
   if (image.naturalWidth * sourceHeight !== image.naturalHeight * sourceWidth) return null;
   const frameBounds = frame.getBoundingClientRect();
   const note = caption.getBoundingClientRect();
@@ -108,11 +113,45 @@ function plotClosingRoute(gutter: number, viewport: number, mainBottom: number, 
   const exitLead = Math.min(110, (landscape.width - frontWheel) * .65);
   const ridgeEntryX = frontWheel < cropX + 1037 * scale ? 969 : 994;
 
+  // Keep the wheel and the first control point anchored. The rest of the
+  // approach follows the same projection as the road and the two outcrops.
+  const approachPath = (project: typeof point) => [
+    `M ${frontWheel} ${wheelBottom}`,
+    // Touch the saddle, turn back across the slope, then disappear before the cliff.
+    `C ${frontWheel + exitLead} ${wheelBottom} ${project(ridgeEntryX, 254)} ${project(1037, 293)}`,
+    `C ${project(1045, 298)} ${project(1056, 298)} ${project(1041, 301)}`,
+    `C ${project(999, 309)} ${project(896, 298)} ${project(892, 331)}`,
+    `C ${project(889, 353)} ${project(947, 345)} ${project(976, 347)}`,
+  ].join(' ');
+  const ease = (t: number) => {
+    const v = Math.max(0, Math.min(1, t));
+    return v * v * (3 - 2 * v);
+  };
+  const cameraAt = (progress: number) => {
+    // Follow the next stretch of road across the hairpins in one sweep.
+    // The wider shot returns before the final hold, in either scroll direction.
+    const pan = ease((progress - .28) / .55);
+    const focusX = cropX + (1136 - 212 * pan) * scale;
+    const focusY = cropY + (427 + 132 * ease(progress)) * scale;
+    const extra = (landscape.width <= 960 ? .08 : .15)
+      * ease(progress / .42) * ease((1 - progress) / .44);
+    const zoom = 1 + extra;
+    const dx = -focusX * extra;
+    const dy = -focusY * extra;
+    // The photo starts below the caption, while the SVG starts at the rail.
+    return {
+      scene: `matrix(${zoom},0,0,${zoom},${dx},${dy + artTop * extra})`,
+      overlay: `matrix(${zoom},0,0,${zoom},${dx},${dy})`,
+      approach: approachPath((x, y) =>
+        `${(cropX + x * scale) * zoom + dx} ${(cropY + y * scale) * zoom + dy}`),
+    };
+  };
+
   const silhouette = (vertices: [number, number][]) =>
     `M ${vertices.map(([x, y]) => point(x, y)).join(' L ')} Z`;
 
   return {
-    frame,
+    frame, image, cameraAt,
     top: -leadHeight,
     height: frameBounds.height + leadHeight,
     wheels: [
@@ -122,15 +161,12 @@ function plotClosingRoute(gutter: number, viewport: number, mainBottom: number, 
       `H ${frontWheel}`,
       wheel(frontWheel),
     ].join(' '),
-    wheelHubs: `M ${rearWheel} ${wheelBottom - wheelRadius} h .01 M ${frontWheel} ${wheelBottom - wheelRadius} h .01`,
-    approach: [
-      `M ${frontWheel} ${wheelBottom}`,
-      // Touch the saddle, turn back across the slope, then disappear before the cliff.
-      `C ${frontWheel + exitLead} ${wheelBottom} ${point(ridgeEntryX, 254)} ${point(1037, 293)}`,
-      `C ${point(1045, 298)} ${point(1056, 298)} ${point(1041, 301)}`,
-      `C ${point(999, 309)} ${point(896, 298)} ${point(892, 331)}`,
-      `C ${point(889, 353)} ${point(947, 345)} ${point(976, 347)}`,
-    ].join(' '),
+    wheelCenters: [
+      { x: rearWheel, y: wheelBottom - wheelRadius },
+      { x: frontWheel, y: wheelBottom - wheelRadius },
+    ],
+    wheelRadius,
+    approach: approachPath(point),
     road: [
       `M ${roadX} ${roadStart}`,
       `L ${entranceLine(1)}`,
@@ -159,110 +195,124 @@ function plotClosingRoute(gutter: number, viewport: number, mainBottom: number, 
 
 function drawChapterStory(
   chapter: 'experience' | 'approach' | 'capabilities' | 'about', gutter: number, top: number, width: number, milestones: number,
+  penLifts: string[],
 ) {
-  const point = (x: number, y: number) => `${Math.round(gutter + x * width / 300)} ${top + y}`;
-  const close = (x: number, y: number) => [
-    `C ${point(x, y + 12)} ${point(x - 13, 72)} ${point(x - 39, 72)}`,
-    `H ${gutter + 12}`, `Q ${gutter} ${top + 72} ${gutter} ${top + 82}`,
+  // Keep the drawing proportional on narrow screens. The two ends always
+  // meet the vertical rail at the same heights, independent of the scale.
+  const scale = Math.min(1, width / 320);
+  const point = (x: number, y: number) =>
+    `${+(gutter + x * scale).toFixed(2)} ${+(top + 38 + (y - 38) * scale).toFixed(2)}`;
+  // The dot travels continuously. Lift the ink between separate glyphs
+  // using the same clip as the sketch sheet, without adding scroll work.
+  const lift = (left: number, right: number, y: number) => {
+    penLifts.push(`M ${point(left, y - 1.5)} L ${point(right, y - 1.5)} ${point(right, y + 1.5)} ${point(left, y + 1.5)} Z`);
+  };
+  const line = (...points: [number, number][]) => 'L ' + points.map(([x, y]) => point(x, y)).join(' ');
+  const bend = (x: number, y: number, endX: number, endY: number) => `Q ${point(x, y)} ${point(endX, endY)}`;
+  const arc = (radius: number, x: number, y: number) => {
+    const r = +(radius * scale).toFixed(2);
+    return `A ${r} ${r} 0 0 1 ${point(x, y)}`;
+  };
+  // Trace the rim instead of cutting through the middle of an open dot.
+  const eye = (x: number, y: number, r: number) => [
+    arc(r, x + r, y), arc(r, x - r, y), arc(r, x + r, y),
+  ];
+  const entry = bend(0, 38, 16, 38);
+  const exit = (x: number, y: number) => [
+    `C ${point(x, 68)} ${point(x - 14, 74)} ${point(x - 36, 74)}`,
+    line([12, 74]), `Q ${point(0, 74)} ${gutter} ${top + 82}`,
   ];
 
   if (chapter === 'experience') {
-    const nodes = Array.from({ length: milestones }, (_, index) => {
-      const progress = milestones > 1 ? index / (milestones - 1) : 0;
-      const x = 44 + progress * 214;
-      const y = Math.round(53 - progress * 35);
-      const radius = 3.5;
-      const cx = Math.round(gutter + x * width / 300);
-      // Pass around each milestone so the pen leaves the center open.
+    // Each promotion raises the line one step. The current role gets the
+    // largest marker, still open so the travelling dot stays distinct.
+    const stride = 222 / Math.max(1, milestones - 1);
+    const rise = 38 / Math.max(1, milestones - 1);
+    const steps = Array.from({ length: milestones }, (_, i) => {
+      const x = 38 + i * stride;
+      const y = 55 - i * rise;
+      const r = i === milestones - 1 ? 6 : 4;
       return [
-        `L ${cx - radius} ${top + y}`,
-        'a 3.5 3.5 0 0 1 7 0 a 3.5 3.5 0 0 1 -7 0 a 3.5 3.5 0 0 1 7 0',
+        ...(i ? [
+          line([x - .72 * stride, y + rise]),
+          `C ${point(x - .5 * stride, y + rise)} ${point(x - .5 * stride, y)} ${point(x - .3 * stride, y)}`,
+        ] : []),
+        line([x - r, y]), ...eye(x, y, r),
       ];
     });
     return [
-      `Q ${point(0, 57)} ${point(16, 57)}`, ...nodes.flat(),
-      `C ${point(277, 15)} ${point(286, 22)} ${point(286, 37)}`,
-      ...close(286, 37),
+      bend(0, 55, 17, 55), ...steps.flat(),
+      bend(301, 17, 301, 44), ...exit(301, 44),
     ];
   }
 
-  const entry = [`Q ${point(0, 38)} ${point(14, 38)}`];
   if (chapter === 'approach') {
+    lift(49, 55, 50);
+    lift(70, 76, 26);
+    const person = (x: number) => [
+      bend(x - 15, 38, x, 38), line([x, 33]),
+      arc(7, x, 19), arc(7, x, 33), line([x, 38]), bend(x + 15, 38, x + 15, 54),
+    ];
     return [
-      ...entry,
-      // Code brackets, a system with two branches, and two people on one path.
-      `L ${point(37, 38)} ${point(49, 27)} ${point(37, 38)} ${point(49, 49)} ${point(37, 38)}`,
-      `L ${point(59, 38)} ${point(65, 23)} ${point(53, 53)} ${point(59, 38)}`,
-      `L ${point(81, 38)} ${point(69, 27)} ${point(81, 38)} ${point(69, 49)} ${point(81, 38)}`,
-      `L ${point(117, 38)} ${point(117, 30)} ${point(134, 30)} ${point(134, 46)} ${point(117, 46)}`,
-      `L ${point(117, 38)} ${point(134, 38)} ${point(146, 38)} ${point(146, 24)} ${point(158, 24)}`,
-      `L ${point(158, 16)} ${point(176, 16)} ${point(176, 32)} ${point(158, 32)} ${point(158, 24)}`,
-      `L ${point(146, 24)} ${point(146, 52)} ${point(158, 52)} ${point(158, 44)} ${point(176, 44)}`,
-      `L ${point(176, 60)} ${point(158, 60)} ${point(158, 52)} ${point(146, 52)} ${point(146, 38)}`,
-      `L ${point(204, 38)}`,
-      `Q ${point(217, 38)} ${point(217, 52)}`,
-      `L ${point(219, 52)}`, `Q ${point(220, 36)} ${point(232, 36)}`,
-      `L ${point(232, 31)}`, 'a 6 6 0 1 0 0 -12 a 6 6 0 1 0 0 12',
-      `L ${point(232, 36)}`, `Q ${point(244, 36)} ${point(245, 52)}`,
-      `Q ${point(246, 36)} ${point(258, 36)}`,
-      `L ${point(258, 31)}`, 'a 6 6 0 1 0 0 -12 a 6 6 0 1 0 0 12',
-      `L ${point(258, 36)}`, `Q ${point(270, 36)} ${point(272, 52)}`,
-      ...close(272, 52),
+      entry,
+      // The slash joins the two chevrons. Split into two paths through
+      // the system and bring them back together at the team.
+      line([34, 38], [48, 26], [34, 38], [48, 50], [56, 50], [69, 26],
+        [77, 26], [91, 38], [77, 50], [91, 38], [116, 38]),
+      bend(123, 38, 123, 31), bend(123, 23, 131, 23),
+      line([145, 23], [145, 15], [167, 15], [167, 31], [145, 31], [145, 23], [145, 15], [167, 15], [167, 23], [181, 23]),
+      bend(189, 23, 189, 31), bend(189, 38, 196, 38),
+      bend(189, 38, 189, 45), bend(189, 53, 181, 53),
+      line([167, 53], [167, 61], [145, 61], [145, 45], [167, 45], [167, 53], [167, 61], [145, 61], [145, 53], [131, 53]),
+      bend(123, 53, 123, 45), bend(123, 38, 116, 38),
+      line([152, 38]), ...eye(156, 38, 4), line([220, 38]), bend(233, 38, 233, 54),
+      ...person(248), ...person(278), ...exit(293, 54),
     ];
   }
 
   if (chapter === 'capabilities') {
+    // Open jaw to box end, then turn the handle's centerline into a signal.
+    const pins = (y: number, tip: number, xs: number[]) =>
+      xs.map(x => line([x, y], [x, tip], [x, y]));
     return [
-      ...entry,
-      // The combination wrench leads into a microchip on the same line.
-      `L ${point(30, 38)}`,
-      `Q ${point(25, 31)} ${point(29, 22)}`,
-      `L ${point(39, 30)} ${point(48, 30)} ${point(51, 22)} ${point(43, 14)}`,
-      `Q ${point(59, 14)} ${point(62, 29)}`,
-      `L ${point(103, 29)}`,
-      `C ${point(109, 16)} ${point(128, 18)} ${point(130, 35)}`,
-      `C ${point(131, 51)} ${point(110, 58)} ${point(103, 43)}`,
-      `L ${point(61, 43)}`,
-      `Q ${point(44, 55)} ${point(30, 38)}`,
-      `Q ${point(44, 55)} ${point(61, 43)}`,
-      `L ${point(103, 43)} ${point(109, 40)}`,
-      `L ${point(109, 32)} ${point(117, 28)} ${point(124, 32)} ${point(124, 40)} ${point(117, 44)} ${point(109, 40)}`,
-      `L ${point(117, 44)} ${point(124, 40)} ${point(168, 40)} ${point(168, 27)}`,
-      `Q ${point(168, 22)} ${point(173, 22)}`,
-      `L ${point(184, 22)} ${point(184, 14)} ${point(184, 22)} ${point(202, 22)} ${point(202, 14)} ${point(202, 22)}`,
-      `L ${point(220, 22)} ${point(220, 14)} ${point(220, 22)} ${point(231, 22)}`,
-      `Q ${point(236, 22)} ${point(236, 27)}`,
-      `L ${point(236, 33)} ${point(248, 33)} ${point(236, 33)} ${point(236, 47)} ${point(248, 47)} ${point(236, 47)} ${point(236, 53)}`,
-      `Q ${point(236, 58)} ${point(231, 58)}`,
-      `L ${point(220, 58)} ${point(220, 66)} ${point(220, 58)} ${point(202, 58)} ${point(202, 66)} ${point(202, 58)}`,
-      `L ${point(184, 58)} ${point(184, 66)} ${point(184, 58)} ${point(173, 58)}`,
-      `Q ${point(168, 58)} ${point(168, 53)}`,
-      `L ${point(168, 40)} ${point(188, 40)} ${point(188, 31)} ${point(216, 31)} ${point(216, 49)} ${point(188, 49)} ${point(188, 40)}`,
-      `L ${point(196, 40)} ${point(200, 36)} ${point(205, 44)} ${point(209, 40)} ${point(236, 40)} ${point(265, 39)}`,
-      ...close(265, 39),
+      entry, line([30, 38]),
+      bend(28, 32, 32, 23), line([43, 33], [53, 30], [56, 20], [46, 10]),
+      bend(68, 9, 71, 31), line([119, 31]),
+      `C ${point(127, 14)} ${point(153, 20)} ${point(153, 38)}`,
+      `C ${point(153, 56)} ${point(127, 62)} ${point(119, 45)}`,
+      line([71, 45]), bend(47, 65, 30, 38), bend(47, 65, 71, 45),
+      line([119, 45], [127, 43], [127, 33], [136, 28], [145, 33], [145, 43],
+        [136, 48], [127, 43], [136, 48], [145, 43], [145, 38], [199, 38]),
+      line([199, 29], [190, 29], [199, 29], [199, 25]), bend(199, 19, 205, 19),
+      ...pins(19, 11, [216, 235, 254]),
+      line([265, 19]), bend(271, 19, 271, 25),
+      line([271, 29], [280, 29], [271, 29], [271, 47], [280, 47], [271, 47], [271, 51]),
+      bend(271, 57, 265, 57), ...pins(57, 65, [254, 235, 216]),
+      line([205, 57]), bend(199, 57, 199, 51),
+      line([199, 47], [190, 47], [199, 47], [199, 38], [220, 38], [226, 32],
+        [232, 48], [239, 27], [245, 41], [249, 38], [296, 38]),
+      bend(304, 38, 304, 46), ...exit(304, 46),
     ];
   }
 
-  const teeth = Array.from({ length: 32 }, (_, index) => {
-    const angle = Math.PI + index * Math.PI / 16;
-    const radius = index % 4 < 2 ? 17 : 23;
-    return point(77 + Math.cos(angle) * radius, Math.round(38 + Math.sin(angle) * radius));
+  // Center the tooth valleys on the axis of the shaft and the prompt.
+  const teeth = Array.from({ length: 8 }, (_, i) => {
+    const polar = (angle: number, radius: number): [number, number] => {
+      const a = Math.PI + (45 * i + angle) * Math.PI / 180;
+      return [70 + radius * Math.cos(a), 38 + radius * Math.sin(a)];
+    };
+    return line(polar(9, 18), polar(15, 24), polar(30, 24), polar(36, 18), polar(45, 18));
   });
+  lift(178, 193, 28);
+  lift(196, 211, 48);
+  lift(238, 264, 48);
   return [
-    ...entry,
-    // A mechanical gear feeds into a terminal prompt.
-    `L ${teeth.join(' ')} ${teeth[0]}`,
-    `L ${point(70, 38)}`, 'a 7 7 0 1 0 14 0 a 7 7 0 1 0 -14 0',
-    `L ${point(60, 38)}`,
-    `C ${point(51, 72)} ${point(108, 71)} ${point(119, 48)}`,
-    `Q ${point(125, 38)} ${point(138, 38)}`,
-    `L ${point(150, 38)} ${point(144, 32)} ${point(150, 38)} ${point(144, 44)} ${point(150, 38)}`,
-    `L ${point(174, 38)} ${point(174, 18)} ${point(272, 18)} ${point(272, 58)} ${point(174, 58)} ${point(174, 38)}`,
-    `L ${point(193, 38)} ${point(187, 29)} ${point(197, 38)} ${point(187, 47)} ${point(197, 38)}`,
-    `L ${point(205, 38)} ${point(205, 47)} ${point(225, 47)} ${point(205, 47)} ${point(205, 38)}`,
-    `L ${point(197, 38)} ${point(174, 38)} ${point(174, 58)}`,
-    `C ${point(174, 68)} ${point(166, 72)} ${point(150, 72)}`,
-    `H ${gutter + 12}`, `Q ${gutter} ${top + 72} ${gutter} ${top + 82}`,
+    entry, line([52, 38]), ...teeth, line([62, 38]), ...eye(70, 38, 8),
+    line([137, 38], [130, 31], [137, 38], [130, 45], [137, 38], [177, 38], [177, 22]),
+    bend(177, 15, 184, 15), line([258, 15]), bend(265, 15, 265, 22),
+    line([265, 54]), bend(265, 61, 258, 61), line([184, 61]), bend(177, 61, 177, 54),
+    line([177, 28], [194, 28], [205, 38], [194, 48], [265, 48], [265, 38], [291, 38]),
+    bend(302, 38, 302, 49), ...exit(302, 49),
   ];
 }
 
@@ -320,6 +370,7 @@ function plotRoute(main: HTMLElement, chapters: HTMLElement[], landscape: HTMLIm
   const drawings: Drawing[] = [];
   const sketches: Route['sketches'] = [];
   const turns: string[] = [];
+  const penLifts: string[] = [];
   let careerRail: Route['careerRail'] = null;
   const add = (...commands: string[]) => {
     path.push(...commands);
@@ -341,23 +392,22 @@ function plotRoute(main: HTMLElement, chapters: HTMLElement[], landscape: HTMLIm
     const middle = top + Math.round(depth / 2);
 
     if (chapter.id === 'contact') {
-      const x = gutter + (narrow ? 46 : 82);
-      const y = top + depth - 32;
-      const wing = narrow ? 42 : 54;
-      const nose = x + wing;
-      const returnY = y + 50;
+      // A loop in the flight trail leads into the folds of the paper plane.
+      const x = gutter + (narrow ? 114 : 146);
+      const y = top + depth - 40;
       add(`V ${y + 2}`);
       const drawingStart = path.length;
-      add(`Q ${gutter} ${y + 21} ${gutter + 20} ${y + 20}`,
-        `Q ${x - 14} ${y + 18} ${x} ${y + 15}`);
-      // Exit from the folded tail and rejoin the gutter above the Contact label.
-      path.push(`L ${nose} ${y}`, `L ${nose - 10} ${y + 29}`,
-        `L ${x + 21} ${y + 22}`, `L ${x + 14} ${y + 28}`,
-        `L ${x + 12} ${y + 19}`, `L ${nose} ${y}`, `L ${x} ${y + 15}`,
-        `L ${x + 12} ${y + 19}`,
-        `C ${x - 7} ${y + 33} ${gutter + 30} ${y + 36} ${gutter + 14} ${y + 36}`,
-        `Q ${gutter} ${y + 36} ${gutter} ${returnY}`);
-      recordDrawing(drawingStart, y + 20);
+      path.push(
+        `Q ${gutter} ${y + 24} ${gutter + 24} ${y + 24}`,
+        `C ${x - 42} ${y + 24} ${x - 43} ${y - 1} ${x - 58} ${y + 3}`,
+        `C ${x - 76} ${y + 7} ${x - 56} ${y + 39} ${x} ${y + 16}`,
+        `L ${x + 52} ${y} ${x + 39} ${y + 32} ${x + 23} ${y + 25} ${x + 15} ${y + 31}`,
+        `L ${x + 14} ${y + 21} ${x} ${y + 16} ${x + 14} ${y + 21} ${x + 52} ${y}`,
+        `L ${x + 14} ${y + 21} ${x + 15} ${y + 31}`,
+        `C ${x - 3} ${y + 40} ${x - 25} ${y + 40} ${x - 49} ${y + 40}`,
+        `H ${gutter + 14} Q ${gutter} ${y + 40} ${gutter} ${y + 54}`,
+      );
+      recordDrawing(drawingStart, y + 24);
       break;
     }
 
@@ -395,7 +445,7 @@ function plotRoute(main: HTMLElement, chapters: HTMLElement[], landscape: HTMLIm
       const milestoneCount = chapter.id === 'experience' ? chapter.querySelectorAll('[data-role-link]').length : 0;
       add(`V ${top + 18}`);
       const drawingStart = path.length;
-      path.push(...drawChapterStory(chapter.id, gutter, top, Math.min(chapterBounds.width, 350), milestoneCount));
+      path.push(...drawChapterStory(chapter.id, gutter, top, chapterBounds.width, milestoneCount, penLifts));
       recordDrawing(drawingStart, top + 40);
       guide.push(`M ${gutter} ${top + 82}`);
       if (chapter.id === 'experience' && singleColumnCareer) {
@@ -419,7 +469,8 @@ function plotRoute(main: HTMLElement, chapters: HTMLElement[], landscape: HTMLIm
   path.push(`V ${height}`);
   const viewportHeight = document.documentElement.clientHeight;
   return {
-    width, height, path: path.join(' '), guide: guide.join(' '), turns: turns.join(' '), drawings, sketches, start, careerRail,
+    width, height, path: path.join(' '), guide: guide.join(' '), turns: turns.join(' '), penLifts: penLifts.join(' '),
+    drawings, sketches, start, careerRail,
     topOnPage: bounds.top + window.scrollY,
     viewportHeight,
     closing: landscape ? plotClosingRoute(gutter, viewportHeight, bounds.bottom, landscape) : null,
@@ -435,6 +486,7 @@ export function JourneyThread() {
   const pageDot = useRef<SVGCircleElement>(null);
   const footerDot = useRef<SVGCircleElement>(null);
   const wheelPath = useRef<SVGPathElement>(null);
+  const roadLayer = useRef<SVGGElement>(null);
   const approachPath = useRef<SVGPathElement>(null);
   const [route, setRoute] = useState<Route | null>(null);
 
@@ -561,11 +613,13 @@ export function JourneyThread() {
       } else if (route.drawings[index - 1]?.row !== undefined) {
         // The phone route crosses the full sheet after the signature. Budget
         // travel by path length, including the horizontal run at constant y.
-        const latest = center - clearance - 32;
+        // Use the spare room below the sticky header for the branches
+        // and people, without starting before the signature is finished.
+        const latest = center - clearance - 52;
         const travel = Math.min((a - last.fraction) * length / 4, (latest - last.scroll) * .6);
         last.drawing = true;
         start = Math.max(start, last.scroll + travel);
-        end = Math.min(endScroll, latest, Math.max(end, start + 120));
+        end = Math.min(endScroll, latest, Math.max(end, start + Math.min(drawingScroll, 240)));
       }
       start = Math.max(last.scroll + (row ? 46 : 1), start);
       if (end <= start) continue;
@@ -627,7 +681,36 @@ export function JourneyThread() {
     const approach = approachPath.current;
     const closing = route.closing;
     const wheelLength = wheels?.getTotalLength() ?? 0;
+    if (wheels && closing && wheelLength) {
+      // After the rear rim closes, only the line between wheels and one
+      // circumference remain. Measure once per layout, never during a swipe.
+      const [rear, front] = closing.wheelCenters;
+      const remaining = front.x - rear.x + 2 * Math.PI * closing.wheelRadius;
+      const span = closing.wheelsEndScroll - closing.startScroll;
+      const rearEnd = closing.wheelsEndScroll - span * remaining / wheelLength;
+      wheels.ownerSVGElement?.style.setProperty('--rear-complete', `${rearEnd}px`);
+    }
+    // Keep one owner for the changing curve. On rotation, measure the
+    // newly framed connector, never the previous zoomed path.
+    if (closing && approach) approach.setAttribute('d', closing.approach);
     const approachLength = approach?.getTotalLength() ?? 0;
+    const canPan = nativeTimeline && CSS.supports('offset-path', 'path("M 0 0 L 1 1")');
+    const layer = roadLayer.current;
+    let cameraProgress = 0;
+    const moveCamera = (progress: number) => {
+      if (!closing || !layer || !approach || progress === cameraProgress) return;
+      cameraProgress = progress;
+      if (!progress) {
+        closing.image.style.removeProperty('transform');
+        layer.removeAttribute('transform');
+        approach.setAttribute('d', closing.approach);
+        return;
+      }
+      const view = closing.cameraAt(progress);
+      closing.image.style.transform = view.scene;
+      layer.setAttribute('transform', view.overlay);
+      approach.setAttribute('d', view.approach);
+    };
     const nativeTiming = nativeTimeline && CSS.supports('animation-timing-function', 'linear(0, 1)');
     const motion = window.matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)');
     const clamp = (value: number) => Math.max(0, Math.min(1, value));
@@ -655,8 +738,11 @@ export function JourneyThread() {
     let frame = 0;
     const update = () => {
       frame = 0;
-      if (!motion.matches) return;
       const scroll = window.scrollY;
+      const riding = motion.matches && canPan && closing && document.documentElement.dataset.motion !== 'reduced'
+        && scroll > closing.rideStartScroll && scroll < closing.endScroll;
+      moveCamera(riding ? (scroll - closing.rideStartScroll) / (closing.endScroll - closing.rideStartScroll) : 0);
+      if (!motion.matches) return;
       if (scroll > endScroll) drawSketches(1);
       if (scroll <= endScroll || !nativeTimeline || !closing || !footerMarker || !wheels || !approach) {
         const position = clamp(scroll / endScroll) * 100;
@@ -683,6 +769,10 @@ export function JourneyThread() {
       markBackground(route.height);
       pageMarker.style.opacity = '0';
       const { startScroll, wheelsEndScroll, rideStartScroll } = closing;
+      if (scroll >= rideStartScroll) {
+        footerMarker.style.opacity = '0';
+        return;
+      }
       if (scroll >= wheelsEndScroll) {
         const progress = clamp((scroll - wheelsEndScroll) / (rideStartScroll - wheelsEndScroll) / .86);
         put(footerMarker, approach.getPointAtLength(progress * approachLength), clamp((1 - progress) / .10));
@@ -704,6 +794,7 @@ export function JourneyThread() {
     window.addEventListener('scroll', schedule, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
+      moveCamera(0);
       path.style.removeProperty('clip-path');
       path.style.removeProperty('stroke-dashoffset');
       svg.removeAttribute('data-manual-ink');
@@ -716,6 +807,7 @@ export function JourneyThread() {
   }, [route]);
 
   const closing = route?.closing;
+  const approachSpan = closing ? closing.rideStartScroll - closing.wheelsEndScroll : 0;
   const rideRange = closing ? `${closing.rideStartScroll}px ${closing.endScroll}px` : '';
   return (<>
     <svg ref={element} className={styles.thread} viewBox={route ? `0 0 ${route.width} ${route.height}` : undefined}
@@ -726,7 +818,7 @@ export function JourneyThread() {
           <path ref={ruler} />
           <clipPath id={`${closingInk}-paper`}>
             <path clipRule="evenodd" d={`M-8 -8H${route.width + 8}V${route.height + 8}H-8Z ` +
-              route.sketches.map(({ x, y, width }) => `M${x} ${y - 5}h${width}v10h-${width}Z`).join(' ')} />
+              route.penLifts + ' ' + route.sketches.map(({ x, y, width }) => `M${x} ${y - 5}h${width}v10h-${width}Z`).join(' ')} />
           </clipPath>
         </defs>
         <g clipPath={`url(#${closingInk}-paper)`}>
@@ -747,6 +839,8 @@ export function JourneyThread() {
         style={{
           top: closing.top,
           height: closing.height,
+          '--front-complete': `${closing.wheelsEndScroll}px`,
+          '--spoke-span': `${approachSpan * .24}px`,
           '--ride-start': `${closing.rideStartScroll}px`,
           '--closing-end': `${closing.endScroll}px`,
         } as CSSProperties}
@@ -770,13 +864,22 @@ export function JourneyThread() {
         <path ref={wheelPath} className={styles.wheelStroke} d={closing.wheels}
           style={{ animationRange: `${closing.startScroll}px ${closing.wheelsEndScroll}px, ${rideRange}` }}
           pathLength={1} vectorEffect="non-scaling-stroke" data-ride-wheels />
-        <path className={styles.wheelHubs} d={closing.wheelHubs}
-          style={{ animationRange: `${closing.captionStartScroll}px ${closing.wheelsEndScroll}px, ${rideRange}` }}
-          vectorEffect="non-scaling-stroke" />
-        <path ref={approachPath} className={styles.approachStroke} d={closing.approach}
+        {closing.wheelCenters.map(({ x, y }, index) => (
+          <g key={index} transform={`translate(${x} ${y})`} className={styles.wheelDetail}
+            data-wheel={index === 0 ? 'rear' : 'front'}>
+            <circle className={styles.hub} r={2.5} />
+            <g className={styles.spokes}>
+              {Array.from({ length: 5 }, (_, i) => (
+                <path key={i} transform={`rotate(${i * 72})`} pathLength={1}
+                  d={`M 0 0 Q -1.75 ${-closing.wheelRadius / 2} 0 ${-closing.wheelRadius}`} />
+              ))}
+            </g>
+          </g>
+        ))}
+        <path ref={approachPath} className={styles.approachStroke}
           style={{ animationRange: `${closing.wheelsEndScroll}px ${closing.rideStartScroll}px, ${rideRange}` }}
           pathLength={1} vectorEffect="non-scaling-stroke" />
-        <g clipPath={`url(#${closingInk}-visible-road)`}>
+        <g ref={roadLayer} clipPath={`url(#${closingInk}-visible-road)`}>
           <path className={styles.roadTrail} d={closing.road} pathLength={1} vectorEffect="non-scaling-stroke" data-road-trail />
           <g className={styles.motorbike} style={{ offsetPath: `path("${closing.road}")` }} data-road-bike>
             <g className={styles.motorbikePerspective}>

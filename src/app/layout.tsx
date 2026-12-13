@@ -6,6 +6,7 @@ import './riso.css';
 import { profile } from '@/content/profile';
 import { appearanceInit, defaultPalette } from '@/lib/appearance';
 import { portfolioPath } from '@/lib/portfolio-path';
+import { PhoneScroll } from '@/components/PhoneScroll';
 import { PortfolioAnalytics } from '@/components/PortfolioAnalytics';
 
 const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
         {children}
+        <PhoneScroll />
         <PortfolioAnalytics />
       </body>
     </html>

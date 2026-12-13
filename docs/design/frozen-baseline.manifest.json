@@ -161,10 +161,10 @@
     "public/resume/dnyaneshwar-garudkar.pdf": "897d7af1ad3737e6ace67982f958d4a4b20308f299b8483b4a079c46aa629947",
     "scripts/generate-resume.mjs": "7a2f2086217126877a91e6a6fcfff1e9a18df5b70754ebf84a394757c366a67d",
     "scripts/generate-resume.py": "1aed54dd9d4d3389003ddf142e4d8c29438a3c0e4f50a307c672fa5bd76cb6a8",
-    "scripts/verify-freeze.mjs": "d3be2d5d49ee0457278a72df221a4b6d12ca3695b8f92db63c2316610fee3662",
-    "src/app/globals.css": "b2520ee2e3a137ffe565bb3e8e35625ffacafe1440fd571fc878a43769c171b1",
+    "scripts/verify-freeze.mjs": "dc1090d08675e9602802836e08dea2382871fffd10c3767f65d7615283ffe999",
+    "src/app/globals.css": "8594261fb73a3042b404559eceebf5aab3930931ae03de58de06b0ff784d6c61",
     "src/app/icon.png/route.tsx": "6fff644657d3e58c5544b8fb66bb489aecb762174c174f3938f2050cbc03095a",
-    "src/app/layout.tsx": "d0a69762df438f49b268361a5fcb62c2a104360c4ea0f77bbc719244e2f9e37e",
+    "src/app/layout.tsx": "11a1e11fe3997254b9cf4a632748c99d5000e416e15149c684f6dbb28c65a943",
     "src/app/not-found.tsx": "c618530a228a504fad36aabd54536d462bcc93efc2c109508681b3eb5044968f",
     "src/app/notes/NotebookArticle.tsx": "8bae0754da68daffdf738179f9e4b6fec5f41af7200932cd492dd6344b6bdca3",
     "src/app/notes/can-i-restore-this-backup/page.tsx": "f9acb32d7db49e4b56fcfcbc85f1fcfc14d77270ccbe592f472363bc85635762",
@@ -205,18 +205,18 @@
     "src/components/EngineeringDiagrams.tsx": "59057560da3ca22125de5622282b6747bf0066359260052763bcd0e68950981b",
     "src/components/EngineeringFocus.module.css": "e3dc744d5d14b40cdaa725d62e6491b7ee2907bf5be3b4459c9998df8150a35b",
     "src/components/EngineeringFocus.tsx": "46d687a1a747a481722110be9211399874c97e56e763c916713366b61548b92f",
-    "src/components/ExperienceTimeline.module.css": "27f7ba2305e2836ee97e047c16c9f720253fd7a6b7fac1f28a0db56c1fc2957d",
-    "src/components/ExperienceTimeline.tsx": "a1ab10595a0690f5ac0236f11827980c600a8841805f1f46273f2a09dc160a32",
+    "src/components/ExperienceTimeline.module.css": "11789d9c68e2d5a7dc2447c2b8ddfbd902e325c810d7e94dd029c67cf0b2618b",
+    "src/components/ExperienceTimeline.tsx": "5877d2732944c2e7999243ba20313145fd63928085d9c273fa3888895a1b2904",
     "src/components/Header.tsx": "086ae5b30229686ef2dd4e4f24fcb061eaaa7dcc5c1cebe13169e45c56d707e0",
     "src/components/HeroPortrait.module.css": "9f2e1a16ec80ec7acfb8f240322f603e3a6d1769591abe36bc8f8005e0e58330",
     "src/components/HeroPortrait.tsx": "5e32abc0caea3551f54c0a366446d5cc6fa13a66e7f0b50d8c7c251be7818900",
-    "src/components/JourneyThread.module.css": "7125cc3a1d7d50c77579aa8958832f887f0a995e339c38aded3e22ee68816130",
-    "src/components/JourneyThread.tsx": "83983f4c308df71066f6abab7bee2cb9d3234650aba1c21665f7c4b02586228c",
+    "src/components/JourneyThread.module.css": "2aabf0dd91380a64f425314e4b2cfcbc529f80f34b4af077b2b432b778593cc7",
+    "src/components/JourneyThread.tsx": "8e13361154519e7354506a6d6bce378b0a6dc7b57753309ad873f9833178e388",
     "src/components/LineArrow.tsx": "d11da2dc2fde61e816507c4645e454b327ff02f6281ad27b24a994f0f3d56c61",
-    "src/components/PageMotion.tsx": "6eff31e449e55acb9c6624ae0fb8680b4963828d131bd3a51a52042cae970c04",
+    "src/components/PageMotion.tsx": "8880aa05cc14b03208acf904ed8ec5cf1fb8653bb4341e4c2d1a4850993bc34e",
     "src/components/ParticleSignature.module.css": "af646f0972929b9b2fc3ff06da413809cd1c942a3a0f8a6fbcf9d239f801a3b6",
     "src/components/ParticleSignature.tsx": "81f00c42a0689557486ac8fec73e7b772b9243dbc178c1aaa741361c6d1691af",
-    "src/components/PortfolioFooter.module.css": "d9bbabf1d108d78f3d17456311f989ddcd7f0bb3854e64aec768183cc04b6d40",
+    "src/components/PortfolioFooter.module.css": "026aa89f7f60628ff8566439e168b23b4ffb4c952b41c74787ed31ca289eba2d",
     "src/components/PortfolioAnalytics.tsx": "e322b6603e85942047052266b7e43cc754926f262c28b348a7469d3fcc422965",
     "src/components/PortfolioFooter.tsx": "3a6f35537232271833e5d1fb3e80fc0aba450f458e5a4d750eb24c3e96e6d919",
     "src/components/SystemStudy.tsx": "7e6b1aac87abeffc815ed13280e93058ed4a2f2e6c5715b5dd89380056e6560c",
@@ -250,16 +250,17 @@
     "src/components/DrawingJourney.module.css": "b8bbd293aa5b3ecf170ea2cf312857ff7b2f5fce16aec463f27347ca5638e414",
     "src/components/DrawingJourney.tsx": "616baa596a6c3f6af4cfb7155ab48918d41e5f2603a1ba5b3cac29e043a5e33e",
     "src/app/notes/NotebookSketch.tsx": "2652dfecf498345a19e52a3ca3dd5da0d4f0c22a4a7e3e163f154260bfa66bf7",
-    "src/app/notes/sketch.module.css": "86d8d4b49584324f91b2d04a52b827518ded7ed807744696e4dac0ed9b189d2e",
+    "src/app/notes/sketch.module.css": "4cf9231028f61ab6dea4f77b9c3a973a899418efe18c3416a26856ef18f0b5ec",
     "src/app/notes/uploads-and-autosave/AutosaveSketch.tsx": "8d8e2be646cf81f9bd157c4b421f209a2760940b4204fe7979a10e1ba3eecb5c",
     "src/app/notes/uploads-and-autosave/autosave.module.css": "32d119e25527b02e2caa7593b397a0e11e4e9e45f222452f287b5f2064348a47",
     "src/app/notes/what-happens-after-you-click-cancel/CancelSketch.tsx": "b7b989b6d5f465b97bfd769bbe8fe99a7adab05ee19bcbf3c9fe340e7a2cbfa1",
     "src/app/notes/what-happens-after-you-click-cancel/cancel.module.css": "4d56221f89a09e5ffce6f9d4bd84f45eaa503f59de87eca8eb0cae80b25a0724",
     "src/app/notes/where-ai-helps-delivery-and-growth/DeliverySketch.tsx": "82acad5eb35cd3693ee64712cf5dfa753464ea5c94851ae5f2477b822a7a6aa7",
     "src/app/notes/where-ai-helps-delivery-and-growth/delivery.module.css": "f5d328315d5342534309367f48190cfd77fa11a5ce67fc53030c7c35ff7406c4",
-    "src/components/sketchPen.ts": "91a892b4db7317cafeb7e35db2b3ebcbf0c5e049dbf4145f4a416d85713a96e7"
+    "src/components/sketchPen.ts": "91a892b4db7317cafeb7e35db2b3ebcbf0c5e049dbf4145f4a416d85713a96e7",
+    "src/components/PhoneScroll.tsx": "f064a1ca087192a413b7ccdeb2c6422b7fff2637d113a40981a613618cfdf262"
   },
-  "revision": 289,
+  "revision": 318,
   "amendments": [
     {
       "at": "2026-11-13T15:55:59.599550+05:30",
@@ -9776,6 +9777,179 @@
         }
       ],
       "evidence": "docs/design/frozen-baseline.md#approach-after-the-signature--revision-311"
+    },
+    {
+      "revision": 312,
+      "at": "2026-12-13T04:58:20.088Z",
+      "scope": "Slow the phone journey with one diagram per row, longer turns, more chapter drawing distance and longer career holds while preserving native touch scrolling.",
+      "changedFiles": 4,
+      "changes": [
+        {
+          "path": "src/app/page.module.css",
+          "before": "1d935c74b4f00fd3d69ce54cb7f8b525f89cd4c12e46c1ff958241713bf8f8d1",
+          "after": "74230f395efc8f067dfd4d6720b426d77a784fc48cd501f058da3b2e8ad9c8d9"
+        },
+        {
+          "path": "src/components/ExperienceTimeline.module.css",
+          "before": "27f7ba2305e2836ee97e047c16c9f720253fd7a6b7fac1f28a0db56c1fc2957d",
+          "after": "f2164a4150c1dd2d53ad364ac904169a59c4ba1a52bde203dea12afaf94953c5"
+        },
+        {
+          "path": "src/components/JourneyThread.tsx",
+          "before": "83983f4c308df71066f6abab7bee2cb9d3234650aba1c21665f7c4b02586228c",
+          "after": "cb746f20768af9c2a504a5ebd7a99a354da719884e0e23f677a08ebc17d7fd03"
+        },
+        {
+          "path": "src/components/DrawingJourney.module.css",
+          "before": "b8bbd293aa5b3ecf170ea2cf312857ff7b2f5fce16aec463f27347ca5638e414",
+          "after": "2f954383aafe9f8b8cc18699e6a93163d87196e4e3155f92ded79082c8b6b1c3"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#mobile-scroll-pacing--revision-312"
+    },
+    {
+      "revision": 313,
+      "at": "2026-12-13T05:04:16.086Z",
+      "scope": "Restore the revision 311 layout and pace vertical phone swipes across all portfolio pages. Keep the line and content synchronized with scroll position.",
+      "changedFiles": 6,
+      "changes": [
+        {
+          "path": "src/app/layout.tsx",
+          "before": "d0a69762df438f49b268361a5fcb62c2a104360c4ea0f77bbc719244e2f9e37e",
+          "after": "11a1e11fe3997254b9cf4a632748c99d5000e416e15149c684f6dbb28c65a943"
+        },
+        {
+          "path": "src/app/page.module.css",
+          "before": "74230f395efc8f067dfd4d6720b426d77a784fc48cd501f058da3b2e8ad9c8d9",
+          "after": "1d935c74b4f00fd3d69ce54cb7f8b525f89cd4c12e46c1ff958241713bf8f8d1"
+        },
+        {
+          "path": "src/components/ExperienceTimeline.module.css",
+          "before": "f2164a4150c1dd2d53ad364ac904169a59c4ba1a52bde203dea12afaf94953c5",
+          "after": "27f7ba2305e2836ee97e047c16c9f720253fd7a6b7fac1f28a0db56c1fc2957d"
+        },
+        {
+          "path": "src/components/JourneyThread.tsx",
+          "before": "cb746f20768af9c2a504a5ebd7a99a354da719884e0e23f677a08ebc17d7fd03",
+          "after": "83983f4c308df71066f6abab7bee2cb9d3234650aba1c21665f7c4b02586228c"
+        },
+        {
+          "path": "src/components/DrawingJourney.module.css",
+          "before": "2f954383aafe9f8b8cc18699e6a93163d87196e4e3155f92ded79082c8b6b1c3",
+          "after": "b8bbd293aa5b3ecf170ea2cf312857ff7b2f5fce16aec463f27347ca5638e414"
+        },
+        {
+          "path": "src/components/PhoneScroll.tsx",
+          "before": null,
+          "after": "f064a1ca087192a413b7ccdeb2c6422b7fff2637d113a40981a613618cfdf262"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#sitewide-phone-scrolling--revision-313"
+    },
+    {
+      "revision": 314,
+      "at": "2026-12-13T05:12:06.034Z",
+      "scope": "Play Send a new ID once when the embedded homepage Retry diagram is fully visible. Preserve manual choices, reset and the Notebook version.",
+      "changedFiles": 1,
+      "changes": [
+        {
+          "path": "src/components/PageMotion.tsx",
+          "before": "6eff31e449e55acb9c6624ae0fb8680b4963828d131bd3a51a52042cae970c04",
+          "after": "8880aa05cc14b03208acf904ed8ec5cf1fb8653bb4341e4c2d1a4850993bc34e"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#homepage-retry-preview--revision-314"
+    },
+    {
+      "revision": 315,
+      "at": "2026-12-13T05:24:50.865Z",
+      "scope": "Refine the five homepage chapter drawings on the existing scroll path and give the Approach illustration more drawing time after the signature.",
+      "changedFiles": 1,
+      "changes": [
+        {
+          "path": "src/components/JourneyThread.tsx",
+          "before": "83983f4c308df71066f6abab7bee2cb9d3234650aba1c21665f7c4b02586228c",
+          "after": "3d1f523731c5959066cfb51f3aa09ef652f15d16c03c8cd834c3ae904db7e6ee"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#chapter-drawings--revision-315"
+    },
+    {
+      "revision": 316,
+      "at": "2026-12-13T05:30:34.834Z",
+      "scope": "Draw the two footer wheel hubs and five fine spokes per rim. Turn them together during the approach to the ride.",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/components/JourneyThread.module.css",
+          "before": "7125cc3a1d7d50c77579aa8958832f887f0a995e339c38aded3e22ee68816130",
+          "after": "2aabf0dd91380a64f425314e4b2cfcbc529f80f34b4af077b2b432b778593cc7"
+        },
+        {
+          "path": "src/components/JourneyThread.tsx",
+          "before": "3d1f523731c5959066cfb51f3aa09ef652f15d16c03c8cd834c3ae904db7e6ee",
+          "after": "05a4776ffab031e293af5a6d3e8d23e0860b19a442a626f675f922839690ce7e"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#footer-wheels--revision-316"
+    },
+    {
+      "revision": 317,
+      "at": "2026-12-13T05:41:01.602Z",
+      "scope": "Follow the footer ride with a gentle zoom and one sweep ahead of the rider. Preserve the fixed wheel anchors and keep the final bend in frame on short screens.",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/components/JourneyThread.tsx",
+          "before": "05a4776ffab031e293af5a6d3e8d23e0860b19a442a626f675f922839690ce7e",
+          "after": "8e13361154519e7354506a6d6bce378b0a6dc7b57753309ad873f9833178e388"
+        },
+        {
+          "path": "src/components/PortfolioFooter.module.css",
+          "before": "d9bbabf1d108d78f3d17456311f989ddcd7f0bb3854e64aec768183cc04b6d40",
+          "after": "6a4fabc7dc1d0f94a23935983d839f26ffdff84c84ea0e3423ffef347edbc709"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#footer-camera--revision-317"
+    },
+    {
+      "revision": 318,
+      "at": "2026-12-13T06:35:24.610Z",
+      "scope": "Freeze the current portfolio. Align the Experience reading state and year anchors, protect rear wheel clearance and restore contrast in system colors. Validate the manifest revision against the latest amendment.",
+      "changedFiles": 6,
+      "changes": [
+        {
+          "path": "scripts/verify-freeze.mjs",
+          "before": "d3be2d5d49ee0457278a72df221a4b6d12ca3695b8f92db63c2316610fee3662",
+          "after": "dc1090d08675e9602802836e08dea2382871fffd10c3767f65d7615283ffe999"
+        },
+        {
+          "path": "src/app/globals.css",
+          "before": "b2520ee2e3a137ffe565bb3e8e35625ffacafe1440fd571fc878a43769c171b1",
+          "after": "8594261fb73a3042b404559eceebf5aab3930931ae03de58de06b0ff784d6c61"
+        },
+        {
+          "path": "src/components/ExperienceTimeline.module.css",
+          "before": "27f7ba2305e2836ee97e047c16c9f720253fd7a6b7fac1f28a0db56c1fc2957d",
+          "after": "11789d9c68e2d5a7dc2447c2b8ddfbd902e325c810d7e94dd029c67cf0b2618b"
+        },
+        {
+          "path": "src/components/ExperienceTimeline.tsx",
+          "before": "a1ab10595a0690f5ac0236f11827980c600a8841805f1f46273f2a09dc160a32",
+          "after": "5877d2732944c2e7999243ba20313145fd63928085d9c273fa3888895a1b2904"
+        },
+        {
+          "path": "src/components/PortfolioFooter.module.css",
+          "before": "6a4fabc7dc1d0f94a23935983d839f26ffdff84c84ea0e3423ffef347edbc709",
+          "after": "026aa89f7f60628ff8566439e168b23b4ffb4c952b41c74787ed31ca289eba2d"
+        },
+        {
+          "path": "src/app/notes/sketch.module.css",
+          "before": "86d8d4b49584324f91b2d04a52b827518ded7ed807744696e4dac0ed9b189d2e",
+          "after": "4cf9231028f61ab6dea4f77b9c3a973a899418efe18c3416a26856ef18f0b5ec"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#long-term-freeze--revision-318"
     }
   ],
   "sectionFreezes": {

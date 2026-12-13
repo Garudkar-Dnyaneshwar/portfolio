@@ -21,6 +21,10 @@ function filesWithin(directory) {
 const current = new Set([...configuration, ...scopes.flatMap(filesWithin)]);
 const expected = manifest.files;
 const differences = [];
+const latest = manifest.amendments.at(-1);
+if (manifest.revision !== latest.revision) {
+  differences.push(`REVISION expected ${latest.revision} from the latest amendment, received ${manifest.revision}`);
+}
 const requiredNode = readFileSync(join(root, '.nvmrc'), 'utf8').trim().replace(/^v/, '');
 if (process.versions.node !== requiredNode) {
   differences.push(`RUNTIME expected Node ${requiredNode}, received ${process.versions.node}; run nvm use`);

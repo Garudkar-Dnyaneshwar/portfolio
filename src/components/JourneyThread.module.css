@@ -30,7 +30,11 @@
   stroke-dasharray:1 1;
 }
 .approachStroke { stroke-width:2.75; }
-.wheelHubs { stroke:var(--accent); stroke-width:5; stroke-linecap:round; }
+.wheelDetail { --rim-end:var(--front-complete); }
+.wheelDetail[data-wheel='rear'] { --rim-end:var(--rear-complete); }
+.hub { fill:var(--accent); }
+.spokes { stroke:var(--accent); stroke-width:1.2; opacity:.75; }
+.spokes path { stroke-dasharray:1 1; }
 .roadTrail { stroke-width:2.25; }
 .motorbike {
   display:none;
@@ -76,7 +80,7 @@
       :global(html[data-page-motion=ready]:not([data-motion=reduced])) [data-has-dots] .dots {
         display:block;
       }
-      .thread[data-has-dots] .tip, .closing[data-has-dots] .wheelHubs { visibility:hidden; }
+      .thread[data-has-dots] .tip { visibility:hidden; }
       :global(main:has([data-stair-journey])) .thread .dots { opacity:0; }
       .thread .dots { transition:opacity .14s linear; }
       .closing[data-has-dots] .headlightCore { display:block; }
@@ -89,7 +93,7 @@
     :global(html[data-page-motion=ready]:not([data-motion=reduced])) .closing {
       display:block;
     }
-    :global(html[data-page-motion=ready]:not([data-motion=reduced])) :is(.wheelStroke, .wheelHubs, .approachStroke) {
+    :global(html[data-page-motion=ready]:not([data-motion=reduced])) :is(.wheelStroke, .approachStroke) {
       animation-timeline:scroll(root block), scroll(root block);
     }
     :global(html[data-page-motion=ready]:not([data-motion=reduced])) .wheelStroke {
@@ -97,10 +101,25 @@
       animation-timing-function:linear;
       animation-fill-mode:both, forwards;
     }
-    :global(html[data-page-motion=ready]:not([data-motion=reduced])) .wheelHubs {
-      animation-name:reveal-hubs, recede;
-      animation-timing-function:linear;
-      animation-fill-mode:both, forwards;
+    .wheelDetail {
+      animation:recede linear both;
+      animation-timeline:scroll(root block);
+      animation-range:var(--ride-start) var(--closing-end);
+    }
+    .hub {
+      animation:seat-hub ease-out both;
+      animation-timeline:scroll(root block);
+      animation-range:var(--rim-end) calc(var(--rim-end) + var(--spoke-span) * .25);
+    }
+    /* Each set of spokes shares one dash offset. Both wheels roll together
+       only after the front spokes reach the rim. */
+    .spokes {
+      transform-origin:0 0;
+      animation:trace ease-out both, roll ease-in-out both;
+      animation-timeline:scroll(root block), scroll(root block);
+      animation-range:
+        var(--rim-end) calc(var(--rim-end) + var(--spoke-span)),
+        calc(var(--front-complete) + var(--spoke-span)) var(--ride-start);
     }
     :global(html[data-page-motion=ready]:not([data-motion=reduced])) .approachStroke {
       animation-name:meet-road, recede;
@@ -143,7 +162,8 @@
   from { stroke-dashoffset:1; }
   to { stroke-dashoffset:0; }
 }
-@keyframes reveal-hubs { from { opacity:0; } to { opacity:var(--journey-ink-opacity); } }
+@keyframes seat-hub { from { transform:scale(0); } to { transform:scale(1); } }
+@keyframes roll { from { transform:rotate(-12deg); } to { transform:rotate(20deg); } }
 @keyframes meet-road {
   0% { stroke-dashoffset:1; opacity:0; }
   15% { opacity:var(--journey-ink-opacity); }
