@@ -90,8 +90,16 @@ export function PageMotion() {
       wireframes.delete(element);
       entrances.unobserve(element);
     };
+    // Captions start with their own sketch. The whole Approach example
+    // waits for the final stroke, even if it already fits in the viewport.
+    const signature = document.querySelector('[data-pen="signature"]')?.closest('[data-sketch-caption]');
+    // Tall tablets can also see the start of Skills below the hidden example.
+    const followingSections = Array.from(document.querySelectorAll('#approach, #capabilities'));
+    const aheadOfPen = (element: HTMLElement) => element.parentElement?.dataset.sketch === 'waiting'
+      || (signature?.hasAttribute('data-sketch') && !signature.hasAttribute('data-drawn')
+        && followingSections.some(section => section.contains(element)));
     const enter = (element: HTMLElement, viewportDelay = 0) => {
-      if (disposed || document.hidden || element.dataset.entry !== 'waiting') return;
+      if (disposed || document.hidden || element.dataset.entry !== 'waiting' || aheadOfPen(element)) return;
       entrances.unobserve(element);
       if (reduceEntrances() || typeof element.animate !== 'function' || element.contains(document.activeElement)) {
         showImmediately(element);
@@ -160,6 +168,28 @@ export function PageMotion() {
     };
     let entranceOptions = entranceBounds();
     let entrances = new IntersectionObserver(handleEntrances, entranceOptions);
+    // Re-arm the affected rows on rewind, cancelling any ink still running
+    // from the previous pass. Observe milestones instead of polling on scroll.
+    const captions = document.querySelectorAll<HTMLElement>('[data-sketch-caption]');
+    const syncPenRows = (group: Element) => {
+      group.querySelectorAll<HTMLElement>('[data-appear]').forEach(row => {
+        if (reduceEntrances()) return;
+        if (aheadOfPen(row)) {
+          showImmediately(row);
+          row.dataset.entry = 'waiting';
+        } else if (row.dataset.entry === 'waiting') {
+          entrances.observe(row);
+        }
+      });
+    };
+    const penObserver = new MutationObserver(records => {
+      const groups = new Set<Element>();
+      for (const { target, attributeName } of records) {
+        if (attributeName === 'data-sketch') groups.add(target as Element);
+        if (target === signature) followingSections.forEach(section => groups.add(section));
+      }
+      groups.forEach(syncPenRows);
+    });
     const updateEntranceBounds = () => {
       if (reduceEntrances()) return;
       const next = entranceBounds();
@@ -168,7 +198,7 @@ export function PageMotion() {
       entranceOptions = next;
       entrances = new IntersectionObserver(handleEntrances, entranceOptions);
       items.forEach(element => {
-        if (element.dataset.entry === 'waiting') entrances.observe(element);
+        if (element.dataset.entry === 'waiting' && !aheadOfPen(element)) entrances.observe(element);
       });
     };
     // Let native hash links own the URL and scroll destination. Smoothness is
@@ -216,7 +246,7 @@ export function PageMotion() {
     const restoreVisible = () => {
       items.forEach(element => {
         const rect = element.getBoundingClientRect();
-        if (rect.top < window.innerHeight && rect.bottom > 0) showImmediately(element);
+        if (rect.top < window.innerHeight && rect.bottom > 0 && !aheadOfPen(element)) showImmediately(element);
       });
     };
     const restorePage = (event: PageTransitionEvent) => { clearAnchorScroll(); if (event.persisted) { resolveHero(); restoreVisible(); } };
@@ -346,6 +376,9 @@ export function PageMotion() {
         entrances.disconnect();
         resolveHero();
         items.forEach(showImmediately);
+      } else {
+        captions.forEach(syncPenRows);
+        followingSections.forEach(syncPenRows);
       }
     };
     const visibilityChanged = () => {
@@ -395,11 +428,15 @@ export function PageMotion() {
       items.forEach(el => {
         const bounds = el.getBoundingClientRect();
         const alreadyPassed = bounds.height > 0 && bounds.bottom <= 0;
-        const visibleOnArrival = restored && (bounds.top < window.innerHeight || linkedChapter?.contains(el));
+        const visibleOnArrival = restored && !aheadOfPen(el) && !el.parentElement?.hasAttribute('data-sketch-caption')
+          && (bounds.top < window.innerHeight || linkedChapter?.contains(el));
         el.dataset.entry = reduceEntrances() || (nativeScroll && el.dataset.appear === 'flow')
           || alreadyPassed || visibleOnArrival ? 'shown' : 'waiting';
-        if (el.dataset.entry === 'waiting') entrances.observe(el);
+        if (el.dataset.entry === 'waiting' && !aheadOfPen(el)) entrances.observe(el);
       });
+      captions.forEach(group => penObserver.observe(group, {
+        attributeFilter: group === signature ? ['data-sketch', 'data-drawn'] : ['data-sketch'],
+      }));
       document.documentElement.dataset.pageMotion = 'ready';
       if (docked && !restored) revealHero(brief);
       schedulePaths();
@@ -407,6 +444,7 @@ export function PageMotion() {
     return () => {
       disposed = true;
       stopOpening?.();
+      penObserver.disconnect();
       observer.disconnect();
       entrances.disconnect();
       animations.forEach(animation => animation.cancel());

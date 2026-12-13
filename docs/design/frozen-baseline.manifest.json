@@ -186,7 +186,7 @@
     "src/app/notes/what-happens-after-you-click-cancel/page.tsx": "d6b4e718f100b1ff14e71c356af41e74b4de814b9855e3f7020074ff75545567",
     "src/app/notes/where-ai-helps-delivery-and-growth/page.tsx": "8c59a97071947a3f61d0f06738d0f34d7cbd565791dbc6a4df712064a8d075be",
     "src/app/opengraph-image.png/route.tsx": "7b0b3eb1b6c7e668c0114ce62d39a047cffeac6e58c6c614520a2f1976e3b3d5",
-    "src/app/page.module.css": "0edd27a551e1f4ed84aa2b97de84d20a018c7eccca3c3e00a8290dccbade1768",
+    "src/app/page.module.css": "1d935c74b4f00fd3d69ce54cb7f8b525f89cd4c12e46c1ff958241713bf8f8d1",
     "src/app/page.tsx": "a8633e94da3473141ff3453223322191dc2a6c79475dbd4fb420b445ffa27181",
     "src/app/resume/page.tsx": "c9d1fa840ee8bf19ac7d09b842e18692681198024b4473cbb8776786a1d9179b",
     "src/app/riso.css": "7515d62af979bfe43b7e84af3ef6bc65ae2923a9a8f051d6327f219afec60232",
@@ -210,10 +210,10 @@
     "src/components/Header.tsx": "086ae5b30229686ef2dd4e4f24fcb061eaaa7dcc5c1cebe13169e45c56d707e0",
     "src/components/HeroPortrait.module.css": "9f2e1a16ec80ec7acfb8f240322f603e3a6d1769591abe36bc8f8005e0e58330",
     "src/components/HeroPortrait.tsx": "5e32abc0caea3551f54c0a366446d5cc6fa13a66e7f0b50d8c7c251be7818900",
-    "src/components/JourneyThread.module.css": "8cf6ee7a3a5d4eb3039dfa701c82b37a115d09f7e8fea140ed582374fc785b60",
-    "src/components/JourneyThread.tsx": "31bce7434c5d2024991b14b908fb635e1907fecd65d80777f636c9f6cd9f88bc",
+    "src/components/JourneyThread.module.css": "7125cc3a1d7d50c77579aa8958832f887f0a995e339c38aded3e22ee68816130",
+    "src/components/JourneyThread.tsx": "83983f4c308df71066f6abab7bee2cb9d3234650aba1c21665f7c4b02586228c",
     "src/components/LineArrow.tsx": "d11da2dc2fde61e816507c4645e454b327ff02f6281ad27b24a994f0f3d56c61",
-    "src/components/PageMotion.tsx": "6c8e5a5161eab9cea0b77b174a48b3430ce34170e0986305864a1450640c6c7e",
+    "src/components/PageMotion.tsx": "6eff31e449e55acb9c6624ae0fb8680b4963828d131bd3a51a52042cae970c04",
     "src/components/ParticleSignature.module.css": "af646f0972929b9b2fc3ff06da413809cd1c942a3a0f8a6fbcf9d239f801a3b6",
     "src/components/ParticleSignature.tsx": "81f00c42a0689557486ac8fec73e7b772b9243dbc178c1aaa741361c6d1691af",
     "src/components/PortfolioFooter.module.css": "d9bbabf1d108d78f3d17456311f989ddcd7f0bb3854e64aec768183cc04b6d40",
@@ -247,8 +247,8 @@
     "src/lib/wireframeReveal.ts": "3d6be1fbaaa3a6e4f027d10c3b1cf4ead9354b479af3875ab06624c449ac14a4",
     "src/app/notes/how-ai-changed-software-development/RetrySketch.tsx": "89a0a273c1d6e8df8d08f3727f0de5db46305e55cf3e86e326392903479da998",
     "src/app/notes/how-ai-changed-software-development/retry.module.css": "99222250e6f7be53790565070ec312e3e239ccf6d786f48905382238d8cdaeb5",
-    "src/components/DrawingJourney.module.css": "7e8c1feddf1ee306d7bbc3a7ef0fc7295bb1e364c52e78918a2d73492fa7ff2f",
-    "src/components/DrawingJourney.tsx": "5fb40d7bf381a551b2480b968a2607aa5feed0dd1e95aeb2dee4f10d5377bd83",
+    "src/components/DrawingJourney.module.css": "b8bbd293aa5b3ecf170ea2cf312857ff7b2f5fce16aec463f27347ca5638e414",
+    "src/components/DrawingJourney.tsx": "616baa596a6c3f6af4cfb7155ab48918d41e5f2603a1ba5b3cac29e043a5e33e",
     "src/app/notes/NotebookSketch.tsx": "2652dfecf498345a19e52a3ca3dd5da0d4f0c22a4a7e3e163f154260bfa66bf7",
     "src/app/notes/sketch.module.css": "86d8d4b49584324f91b2d04a52b827518ded7ed807744696e4dac0ed9b189d2e",
     "src/app/notes/uploads-and-autosave/AutosaveSketch.tsx": "8d8e2be646cf81f9bd157c4b421f209a2760940b4204fe7979a10e1ba3eecb5c",
@@ -256,7 +256,8 @@
     "src/app/notes/what-happens-after-you-click-cancel/CancelSketch.tsx": "b7b989b6d5f465b97bfd769bbe8fe99a7adab05ee19bcbf3c9fe340e7a2cbfa1",
     "src/app/notes/what-happens-after-you-click-cancel/cancel.module.css": "4d56221f89a09e5ffce6f9d4bd84f45eaa503f59de87eca8eb0cae80b25a0724",
     "src/app/notes/where-ai-helps-delivery-and-growth/DeliverySketch.tsx": "82acad5eb35cd3693ee64712cf5dfa753464ea5c94851ae5f2477b822a7a6aa7",
-    "src/app/notes/where-ai-helps-delivery-and-growth/delivery.module.css": "f5d328315d5342534309367f48190cfd77fa11a5ce67fc53030c7c35ff7406c4"
+    "src/app/notes/where-ai-helps-delivery-and-growth/delivery.module.css": "f5d328315d5342534309367f48190cfd77fa11a5ce67fc53030c7c35ff7406c4",
+    "src/components/sketchPen.ts": "91a892b4db7317cafeb7e35db2b3ebcbf0c5e049dbf4145f4a416d85713a96e7"
   },
   "revision": 289,
   "amendments": [
@@ -9664,6 +9665,117 @@
         }
       ],
       "evidence": "docs/design/frozen-baseline.md#sketch-return-links--revision-307"
+    },
+    {
+      "revision": 308,
+      "at": "2026-12-13T04:17:02.497Z",
+      "scope": "Draw every part of the six journey illustrations with the running dot in both scroll directions.",
+      "changedFiles": 5,
+      "changes": [
+        {
+          "path": "src/components/DrawingJourney.module.css",
+          "before": "7e8c1feddf1ee306d7bbc3a7ef0fc7295bb1e364c52e78918a2d73492fa7ff2f",
+          "after": "5fd9934b73adbcf51356b0ec7bbb3ed7b71ddee2d7fd84bb2359d7af831b716c"
+        },
+        {
+          "path": "src/components/DrawingJourney.tsx",
+          "before": "5fb40d7bf381a551b2480b968a2607aa5feed0dd1e95aeb2dee4f10d5377bd83",
+          "after": "4b142ee41a4665b7f0e28fac0aca4119ccff32e22db88838b88b347674330433"
+        },
+        {
+          "path": "src/components/JourneyThread.module.css",
+          "before": "8cf6ee7a3a5d4eb3039dfa701c82b37a115d09f7e8fea140ed582374fc785b60",
+          "after": "7125cc3a1d7d50c77579aa8958832f887f0a995e339c38aded3e22ee68816130"
+        },
+        {
+          "path": "src/components/JourneyThread.tsx",
+          "before": "31bce7434c5d2024991b14b908fb635e1907fecd65d80777f636c9f6cd9f88bc",
+          "after": "8e087bdd864c049ca4b232f9b0d417a7a69d49e5b5a70c4969355c7d641d5de6"
+        },
+        {
+          "path": "src/components/sketchPen.ts",
+          "before": null,
+          "after": "f5772b8b58900828625bb49b9da4ddd99d324e27d6e01531d601105150e4eaf8"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#drawing-with-the-page-dot--revision-308"
+    },
+    {
+      "revision": 309,
+      "at": "2026-12-13T04:27:08.829Z",
+      "scope": "Start journey links at Drafting, fit short screens and synchronize the chart and signature exit.",
+      "changedFiles": 4,
+      "changes": [
+        {
+          "path": "src/components/JourneyThread.tsx",
+          "before": "8e087bdd864c049ca4b232f9b0d417a7a69d49e5b5a70c4969355c7d641d5de6",
+          "after": "83983f4c308df71066f6abab7bee2cb9d3234650aba1c21665f7c4b02586228c"
+        },
+        {
+          "path": "src/components/DrawingJourney.module.css",
+          "before": "5fd9934b73adbcf51356b0ec7bbb3ed7b71ddee2d7fd84bb2359d7af831b716c",
+          "after": "e9f5395bd3d04bd0bad1186ea17efbf2f9989b121c61971c277c1a87bf77e47f"
+        },
+        {
+          "path": "src/components/DrawingJourney.tsx",
+          "before": "4b142ee41a4665b7f0e28fac0aca4119ccff32e22db88838b88b347674330433",
+          "after": "64acb5eb95fa831e6dd3dbb6ce797814f2d587ace5e4b0a7dc55407965cef269"
+        },
+        {
+          "path": "src/components/sketchPen.ts",
+          "before": "f5772b8b58900828625bb49b9da4ddd99d324e27d6e01531d601105150e4eaf8",
+          "after": "75698a518a078cb9a33a5f756a7933259a55d76267d9e5cda375de0495b9edb2"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#drawing-cross-check--revision-309"
+    },
+    {
+      "revision": 310,
+      "at": "2026-12-13T04:32:42.300Z",
+      "scope": "Use the homepage wireframe reveal for each sketch number, title and caption when the pen arrives.",
+      "changedFiles": 4,
+      "changes": [
+        {
+          "path": "src/components/PageMotion.tsx",
+          "before": "6c8e5a5161eab9cea0b77b174a48b3430ce34170e0986305864a1450640c6c7e",
+          "after": "e136fbb33fbb68302e0ce2c452d98cb05e1552bd16111986a1e01926b630b867"
+        },
+        {
+          "path": "src/components/DrawingJourney.module.css",
+          "before": "e9f5395bd3d04bd0bad1186ea17efbf2f9989b121c61971c277c1a87bf77e47f",
+          "after": "b8bbd293aa5b3ecf170ea2cf312857ff7b2f5fce16aec463f27347ca5638e414"
+        },
+        {
+          "path": "src/components/DrawingJourney.tsx",
+          "before": "64acb5eb95fa831e6dd3dbb6ce797814f2d587ace5e4b0a7dc55407965cef269",
+          "after": "616baa596a6c3f6af4cfb7155ab48918d41e5f2603a1ba5b3cac29e043a5e33e"
+        },
+        {
+          "path": "src/components/sketchPen.ts",
+          "before": "75698a518a078cb9a33a5f756a7933259a55d76267d9e5cda375de0495b9edb2",
+          "after": "91a892b4db7317cafeb7e35db2b3ebcbf0c5e049dbf4145f4a416d85713a96e7"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#wireframe-captions--revision-310"
+    },
+    {
+      "revision": 311,
+      "at": "2026-12-13T04:40:21.238Z",
+      "scope": "Wait for the finished signature before revealing Approach and the embedded Retry exercise.",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/app/page.module.css",
+          "before": "0edd27a551e1f4ed84aa2b97de84d20a018c7eccca3c3e00a8290dccbade1768",
+          "after": "1d935c74b4f00fd3d69ce54cb7f8b525f89cd4c12e46c1ff958241713bf8f8d1"
+        },
+        {
+          "path": "src/components/PageMotion.tsx",
+          "before": "e136fbb33fbb68302e0ce2c452d98cb05e1552bd16111986a1e01926b630b867",
+          "after": "6eff31e449e55acb9c6624ae0fb8680b4963828d131bd3a51a52042cae970c04"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#approach-after-the-signature--revision-311"
     }
   ],
   "sectionFreezes": {

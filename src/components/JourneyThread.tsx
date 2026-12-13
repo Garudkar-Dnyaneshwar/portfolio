@@ -4,10 +4,11 @@ import { portfolioPath } from '@/lib/portfolio-path';
 import { type CSSProperties, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { scrollLineDotRadius } from '@/lib/journeyDots';
+import { prepareSketch, type Sketch } from './sketchPen';
 import styles from './JourneyThread.module.css';
 
 type Point = { x: number; y: number };
-type Drawing = { before: string; after: string; y: number };
+type Drawing = { before: string; after: string; y: number; row?: number };
 type ClosingRoute = {
   frame: HTMLElement;
   top: number;
@@ -30,7 +31,7 @@ type Route = {
   guide: string;
   turns: string;
   drawings: Drawing[];
-  sketches: { item: HTMLLIElement; prefix: string }[];
+  sketches: Sketch[];
   careerRail: { start: number; end: number } | null;
   start: Point;
   topOnPage: number;
@@ -286,32 +287,17 @@ function plotCareerRail(chapter: HTMLElement, main: DOMRect, gutter: number, aft
   ] };
 }
 
-// Convert the six pen strokes from their shared viewBox to page coordinates.
-// Reversing the control points keeps lettering upright on right-to-left rows.
+// Each illustration occupies a straight interval in the page distance map.
+// Clip that interval out of the page stroke and paint its actual strokes locally.
 function drawingRows(chapter: HTMLElement, bounds: DOMRect) {
-  const rows: { y: number; strokes: { item: HTMLLIElement; commands: string[] }[] }[] = [];
-  for (const stroke of chapter.querySelectorAll<SVGPathElement>('path[data-pen]')) {
-    const box = stroke.ownerSVGElement!.getBoundingClientRect();
+  const rows: { y: number; sketches: Sketch[] }[] = [];
+  for (const svg of chapter.querySelectorAll<SVGSVGElement>('svg[data-pen]')) {
+    const box = svg.getBoundingClientRect();
+    if (!box.width) continue;
     const y = box.top + box.height / 2 - bounds.top;
-    if (!rows.length || Math.abs(rows.at(-1)!.y - y) > 1) rows.push({ y, strokes: [] });
-    const scale = box.width / 260;
-    const commands = stroke.getAttribute('d')!.split(/ (?=[MLQC])/).map(segment => {
-      const [op, ...values] = segment.split(' ');
-      const points: string[] = [];
-      for (let i = 0; i < values.length; i += 2) {
-        const x = box.left - bounds.left + Number(values[i]) * scale;
-        const v = box.top - bounds.top + Number(values[i + 1]) * scale;
-        points.push(x.toFixed(2) + ' ' + v.toFixed(2));
-      }
-      return { op: op === 'M' ? 'L' : op, points };
-    });
-    const forward = commands.map(({ op, points }) => op + points.join(' '));
-    const backward = commands.map(({op, points}, index) => index === 0
-      ? 'L' + commands.at(-1)!.points.at(-1)
-      : op + [...points.slice(0,-1).reverse(), commands[index-1].points.at(-1)].join(' '));
-    const item = stroke.closest('li');
-    if (item) rows.at(-1)!.strokes.push({
-      item, commands: rows.length % 2 ? forward : [backward[0], ...backward.slice(1).reverse()],
+    if (!rows.length || Math.abs(rows.at(-1)!.y - y) > 1) rows.push({ y, sketches: [] });
+    rows.at(-1)!.sketches.push({
+      svg, x: box.left - bounds.left, y, width: box.width, reverse: rows.length % 2 === 0, prefix: '',
     });
   }
   return rows;
@@ -339,8 +325,8 @@ function plotRoute(main: HTMLElement, chapters: HTMLElement[], landscape: HTMLIm
     path.push(...commands);
     guide.push(...commands);
   };
-  const recordDrawing = (start: number, y: number) => {
-    drawings.push({ before: path.slice(0, start).join(' '), after: path.join(' '), y });
+  const recordDrawing = (start: number, y: number, row?: number) => {
+    drawings.push({ before: path.slice(0, start).join(' '), after: path.join(' '), y, row });
   };
 
   for (const chapter of chapters) {
@@ -380,29 +366,27 @@ function plotRoute(main: HTMLElement, chapters: HTMLElement[], landscape: HTMLIm
       if (rows.length) {
         const right = chapterBounds.right - bounds.left;
         add(`V ${rows[0].y - 18}`);
-        const drawingStart = path.length;
         for (const [index, row] of rows.entries()) {
           const x = index % 2 ? gutter : right;
           const sign = index % 2 ? -1 : 1;
           const start = path.length;
           const nextY = rows[index+1]?.y ?? chapterBounds.bottom - bounds.top - 24;
           if (index === 0) path.push(`q 0 18 18 18`);
-          for (const { item, commands } of row.strokes) {
-            // The first command joins the previous sketch to this one's entrance.
-            path.push(commands[0]);
-            sketches.push({ item, prefix: path.join(' ') });
-            path.push(...commands.slice(1));
+          for (const sketch of row.sketches) {
+            path.push(`H ${sketch.reverse ? sketch.x + sketch.width : sketch.x}`);
+            sketches.push({ ...sketch, prefix: path.join(' ') });
+            path.push(`h ${sign * sketch.width}`);
           }
           if (index < rows.length - 1) {
             turns.push(`M ${x-sign*16} ${row.y} q ${sign*16} 0 ${sign*16} 16 V ${nextY-16} q 0 16 ${-sign*16} 16`);
           }
           path.push(`H ${x-sign*16} q ${sign*16} 0 ${sign*16} 16`);
-          recordDrawing(start, row.y + 60);
+          recordDrawing(start, row.y, index);
           path.push(`V ${nextY-16}`);
           if (index < rows.length-1 || x === right) path.push(`q 0 16 ${-sign*16} 16`);
           if (index === rows.length-1 && x === right) path.push(`H ${gutter+16} q -16 0 -16 16`);
         }
-        guide.push(...path.slice(drawingStart));
+        guide.push(`M ${gutter} ${chapterBounds.bottom - bounds.top - (rows.length % 2 ? 8 : 40)}`);
         continue;
       }
     }
@@ -526,7 +510,8 @@ export function JourneyThread() {
     const svg = element.current;
     const path = ink.current;
     const measurePath = ruler.current;
-    if (!svg || !path || !measurePath || !route || !CSS.supports('animation-timeline', 'scroll()')) return;
+    if (!svg || !path || !measurePath || !route) return;
+    const nativeTimeline = CSS.supports('animation-timeline', 'scroll()');
 
     const length = path.getTotalLength();
     const viewport = route.viewportHeight;
@@ -546,25 +531,62 @@ export function JourneyThread() {
       return measurePath.getTotalLength() / length;
     };
     // Measure on reflow only. Use the pen's existing scroll map in both directions.
-    const diagram = route.sketches.at(-1)?.item.closest('section');
-    const diagramEnd = diagram ? diagram.getBoundingClientRect().bottom + window.scrollY - originOnPage : 0;
-    const milestones = route.sketches.map(({ item, prefix }) => ({ item, at: fractionAt(prefix) }));
-    let reached = 0;
-    const markSketches = (fraction: number) => {
-      while (reached < milestones.length && fraction >= milestones[reached].at) {
-        milestones[reached++].item.setAttribute('data-drawn', '');
-      }
-      while (reached && fraction < milestones[reached - 1].at) {
-        milestones[--reached].item.removeAttribute('data-drawn');
-      }
+    const diagram = route.sketches.at(-1)?.svg.closest('section');
+    const paper = diagram?.getBoundingClientRect();
+    const diagramEnd = paper ? paper.bottom + window.scrollY - originOnPage : 0;
+    const clearance = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const landing = diagram && paper
+      ? paper.top + window.scrollY - clearance - parseFloat(getComputedStyle(diagram).scrollMarginTop) : 0;
+    const halfHeight = (route.sketches[0]?.svg.getBoundingClientRect().height ?? 0) / 2;
+    const sketches = route.sketches.map(sketch => prepareSketch(sketch, fractionAt(sketch.prefix), length));
+    const drawSketches = (fraction: number) => {
+      let tip: Point | undefined;
+      for (const sketch of sketches) tip = sketch.draw(fraction) ?? tip;
+      return tip;
     };
     const anchors = [{ fraction: 0, scroll: 0, drawing: false }];
-    for (const { before, after, y } of route.drawings) {
-      const end = Math.min(endScroll, originOnPage + y - viewport * .36);
-      const start = Math.max(anchors.at(-1)!.scroll + 1, end - drawingScroll);
+    for (const [index, { before, after, y, row }] of route.drawings.entries()) {
+      const last = anchors.at(-1)!;
+      const a = fractionAt(before);
+      const center = originOnPage + y;
+      let end = Math.min(endScroll, center - viewport * .36);
+      let start = end - drawingScroll;
+      if (row !== undefined) {
+        // Keep the whole pen stroke inside the visible paper on short screens.
+        // A tall viewport must not advance past Drafting on a direct visit.
+        const entry = viewport - halfHeight - 10;
+        const exit = Math.max(clearance + halfHeight, Math.min(218, viewport * .25));
+        end = Math.min(endScroll, center - Math.min(exit, entry - 48));
+        start = Math.max(center - entry, end - 580, row === 0 ? landing - 42 : 0);
+      } else if (route.drawings[index - 1]?.row !== undefined) {
+        // The phone route crosses the full sheet after the signature. Budget
+        // travel by path length, including the horizontal run at constant y.
+        const latest = center - clearance - 32;
+        const travel = Math.min((a - last.fraction) * length / 4, (latest - last.scroll) * .6);
+        last.drawing = true;
+        start = Math.max(start, last.scroll + travel);
+        end = Math.min(endScroll, latest, Math.max(end, start + 120));
+      }
+      start = Math.max(last.scroll + (row ? 46 : 1), start);
       if (end <= start) continue;
-      anchors.push({ fraction: fractionAt(before), scroll: start, drawing: true });
-      anchors.push({ fraction: after === route.path ? 1 : fractionAt(after), scroll: end, drawing: false });
+      const b = after === route.path ? 1 : fractionAt(after);
+      anchors.push({ fraction: a, scroll: start, drawing: true });
+      if (row !== undefined) {
+        // Spend more scroll on ink than on the straight gaps. The gears get
+        // proportionally more time than the simpler browser next to them.
+        const parts = sketches.filter(part => part.start >= a && part.end <= b);
+        const weight = (part: typeof sketches[number]) => Math.sqrt(part.distance) * 18 / length;
+        const extra = parts.reduce((sum, part) => sum + weight(part), 0);
+        let spent = 0;
+        for (const part of parts) {
+          for (const fraction of [part.start, part.end]) {
+            if (fraction === part.end) spent += weight(part);
+            const scroll = start + (end - start) * ((fraction - a) + spent) / (b - a + extra);
+            anchors.push({ fraction, scroll, drawing: true });
+          }
+        }
+      }
+      anchors.push({ fraction: b, scroll: end, drawing: false });
     }
     measurePath.removeAttribute('d');
     if (anchors.at(-1)!.fraction < 1) anchors.push({ fraction: 1, scroll: endScroll, drawing: false });
@@ -606,7 +628,7 @@ export function JourneyThread() {
     const closing = route.closing;
     const wheelLength = wheels?.getTotalLength() ?? 0;
     const approachLength = approach?.getTotalLength() ?? 0;
-    const hasShapedTiming = CSS.supports('animation-timing-function', 'linear(0, 1)');
+    const nativeTiming = nativeTimeline && CSS.supports('animation-timing-function', 'linear(0, 1)');
     const motion = window.matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)');
     const clamp = (value: number) => Math.max(0, Math.min(1, value));
     // On phones the page pen passes directly through the education milestones.
@@ -635,17 +657,17 @@ export function JourneyThread() {
       frame = 0;
       if (!motion.matches) return;
       const scroll = window.scrollY;
-      if (scroll > endScroll && reached < milestones.length) markSketches(1);
-      if (scroll <= endScroll || !closing || !footerMarker || !wheels || !approach) {
+      if (scroll > endScroll) drawSketches(1);
+      if (scroll <= endScroll || !nativeTimeline || !closing || !footerMarker || !wheels || !approach) {
         const position = clamp(scroll / endScroll) * 100;
         // Follow the same scroll-to-distance map as the ink.
         const next = stops.findIndex(stop => stop.position > position);
         const from = stops[next - 1];
         const to = stops[next];
-        const fraction = !hasShapedTiming ? position / 100 : next < 0 ? 1
+        const fraction = next < 0 ? 1
           : from.fraction + (to.fraction - from.fraction) * (position - from.position) / (to.position - from.position);
-        markSketches(fraction);
-        const pen = path.getPointAtLength(fraction * length);
+        if (!nativeTiming) path.style.strokeDashoffset = String(1 - fraction);
+        const pen = drawSketches(fraction) ?? path.getPointAtLength(fraction * length);
         // WebKit can paint the dash past the measured pen after many curves.
         // Leave the diagram and looping chapter drawings free to double back.
         const onRail = pen.y >= diagramEnd && !anchors.some((anchor, i) => anchor.drawing
@@ -675,6 +697,7 @@ export function JourneyThread() {
     syncBackground();
     motion.addEventListener('change', syncBackground);
     svg.dataset.hasDots = 'true';
+    svg.toggleAttribute('data-manual-ink', !nativeTiming);
     footerMarker?.ownerSVGElement?.setAttribute('data-has-dots', 'true');
     update();
     motion.addEventListener('change', schedule);
@@ -682,7 +705,9 @@ export function JourneyThread() {
     return () => {
       cancelAnimationFrame(frame);
       path.style.removeProperty('clip-path');
-      markSketches(0);
+      path.style.removeProperty('stroke-dashoffset');
+      svg.removeAttribute('data-manual-ink');
+      sketches.forEach(sketch => sketch.reset());
       motion.removeEventListener('change', syncBackground);
       background?.removeAttribute('data-follows-pen');
       motion.removeEventListener('change', schedule);
@@ -697,13 +722,21 @@ export function JourneyThread() {
       preserveAspectRatio="none" aria-hidden="true" focusable="false" data-journey-thread
       data-continues={closing ? 'true' : undefined} data-joins-career={route?.careerRail ? 'true' : undefined}>
       {route && <>
-        <defs><path ref={ruler} /></defs>
-        <path className={styles.base} d={route.path} vectorEffect="non-scaling-stroke" />
-        <path className={styles.guide} d={route.guide} vectorEffect="non-scaling-stroke" />
-        <path className={styles.turns} d={route.turns} vectorEffect="non-scaling-stroke" />
-        <circle className={styles.endpoint} cx={route.start.x} cy={route.start.y} r={3} data-journey-origin />
-        <path ref={ink} className={styles.progress} d={route.path} pathLength={1} vectorEffect="non-scaling-stroke" data-journey-progress />
-        <path className={styles.tip} d={route.path} pathLength={1} vectorEffect="non-scaling-stroke" data-journey-tip />
+        <defs>
+          <path ref={ruler} />
+          <clipPath id={`${closingInk}-paper`}>
+            <path clipRule="evenodd" d={`M-8 -8H${route.width + 8}V${route.height + 8}H-8Z ` +
+              route.sketches.map(({ x, y, width }) => `M${x} ${y - 5}h${width}v10h-${width}Z`).join(' ')} />
+          </clipPath>
+        </defs>
+        <g clipPath={`url(#${closingInk}-paper)`}>
+          <path className={styles.base} d={route.path} vectorEffect="non-scaling-stroke" />
+          <path className={styles.guide} d={route.guide} vectorEffect="non-scaling-stroke" />
+          <path className={styles.turns} d={route.turns} vectorEffect="non-scaling-stroke" />
+          <circle className={styles.endpoint} cx={route.start.x} cy={route.start.y} r={3} data-journey-origin />
+          <path ref={ink} className={styles.progress} d={route.path} pathLength={1} vectorEffect="non-scaling-stroke" data-journey-progress />
+          <path className={styles.tip} d={route.path} pathLength={1} vectorEffect="non-scaling-stroke" data-journey-tip />
+        </g>
         <g className={styles.dots} data-journey-dots="page">
           <circle ref={pageDot} r={scrollLineDotRadius} data-journey-dot="lead" />
         </g>

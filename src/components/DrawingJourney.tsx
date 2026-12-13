@@ -1,122 +1,77 @@
 import styles from './DrawingJourney.module.css';
 
-// These uninterrupted pen strokes use absolute coordinate pairs. JourneyThread
-// follows the same paths, in reverse on alternate rows, at the rendered scale.
-const sketches = [
-  [
-    'Drafting',
-    'I studied mechanical engineering in 2013–17.',
-    'M 0 80 L 41 80 C 41 15 139 15 139 80 C 139 145 41 145 41 80 L 63 80 C 63 44 117 44 117 80 C 117 116 63 116 63 80 L 90 80 L 164 54 C 164 12 228 12 228 54 C 228 96 164 96 164 54 L 196 54 L 240 80 L 260 80',
-  ],
-  [
-    'My first role',
-    'In 2018 I built e-commerce features in React.',
-    'M 0 80 L 30 80 L 30 37 Q 30 20 47 20 L 213 20 Q 230 20 230 37 L 230 123 Q 230 140 213 140 L 47 140 Q 30 140 30 123 L 30 80 L 30 49 L 230 49 L 230 80 L 260 80',
-  ],
-  [
-    'Dashboards',
-    'I maintained screens that showed stock levels.',
-    'M 0 80 L 53 80 L 53 22 Q 53 10 65 10 L 195 10 Q 207 10 207 22 L 207 138 Q 207 150 195 150 L 65 150 Q 53 150 53 138 L 53 80 L 207 80 L 260 80',
-  ],
-  [
-    'Working with AI',
-    'I ask AI for edge cases and test them myself.',
-    'M 0 80 L 45 80 L 130 20 L 215 80 L 130 140 L 45 80 L 130 80 L 130 20 L 45 42 L 130 80 L 215 118 L 130 140 L 130 80 L 215 42 L 130 20 L 130 140 L 45 118 L 130 80 L 215 80 L 260 80',
-  ],
-  [
-    'Leading a team',
-    'I help sales and development agree on priorities.',
-    'M 0 80 L 45 80 Q 45 48 75 48 Q 105 48 105 80 L 130 80 L 130 55 C 91 55 91 3 130 3 C 169 3 169 55 130 55 L 130 80 L 155 80 Q 155 48 185 48 Q 215 48 215 80 L 185 80 L 185 105 Q 185 123 165 123 L 95 123 Q 75 123 75 105 L 75 80 L 260 80',
-  ],
-  [
-    'Dnyaneshwar Garudkar',
-    'Still asking how things fit together.',
-    'M 0 80 C 53 79 80 49 90 22 C 97 4 43 144 59 129 C 227 23 44 2 32 60 C 22 96 156 79 189 38 C 199 6 122 35 118 98 C 113 146 192 61 180 76 C 143 186 103 157 179 103 C 225 75 184 93 205 98 Q 215 99 222 88 Q 223 98 230 94 L 260 80',
-  ],
-] as const;
+// Each path is one uninterrupted pen stroke. The same geometry is both the
+// finished illustration and the route for the page marker.
+type Stroke = [d: string, style?: string, control?: 'trend' | 'knob'];
 
-function Gear({ teeth, r }: { teeth: number; r: number }) {
-  const points = Array.from({ length: teeth * 4 }, (_, n) => {
-    const a = (Math.PI * n) / (2 * teeth);
-    const radius = n % 4 < 2 ? r : r - 9;
-    return [Math.cos(a) * radius, Math.sin(a) * radius].map((v) => v.toFixed(2)).join(',');
+function circle(x: number, y: number, r: number): string {
+  return `M${x - r} ${y}a${r} ${r} 0 1 1 ${2 * r} 0a${r} ${r} 0 1 1 ${-2 * r} 0`;
+}
+
+function gear(x: number, y: number, r: number, teeth: number, style: string, phase = 0): Stroke[] {
+  const point = (a: number, radius: number) =>
+    `${(x + Math.cos(a + phase) * radius).toFixed(2)} ${(y + Math.sin(a + phase) * radius).toFixed(2)}`;
+  const rim = Array.from({ length: teeth * 4 }, (_, i) =>
+    point(Math.PI + i * Math.PI / (2 * teeth), i % 4 < 2 ? r : r - 9));
+  const spokes = Array.from({ length: 6 }, (_, i) => {
+    const angle = Math.PI + i * Math.PI / 3;
+    const a = point(angle, r * .41);
+    const b = point(angle, r * .73);
+    return i % 2 ? `M${a}L${b}` : `M${b}L${a}`;
   });
-  return (
-    <g className={styles.cog}>
-      <polygon points={points.join(' ')} />
-      <circle r={r * 0.41} />
-      <circle r={r * 0.17} />
-      {[0, 60, 120, 180, 240, 300].map((a) => (
-        <path key={a} transform={`rotate(${a})`} d={`M0 ${r * 0.48}V${r * 0.72}`} />
-      ))}
-    </g>
-  );
+  return [`M${rim.join('L')}Z`, circle(x, y, r * .73), ...spokes,
+    circle(x, y, r * .41), circle(x, y, r * .17)].map(d => [d, style]);
 }
 
-function Detail({ index }: { index: number }) {
-  switch (index) {
-    case 0:
-      return (
-        <>
-          <path className={styles.fine} d="M14 80H245M90 0V157M196 2V105M43 110v38h99v-38M38 153l11-11m86 11 11-11" />
-          <g transform="translate(90 80)">
-            <Gear teeth={16} r={67} />
-          </g>
-          <g transform="translate(196 54) rotate(-6)">
-            <Gear teeth={12} r={51} />
-          </g>
-        </>
-      );
-    case 1:
-      return (
-        <>
-          {[50, 64, 78].map((x) => (
-            <circle key={x} cx={x} cy="35" r="3" fill="currentColor" />
-          ))}
-          <path d="M95 77 72 96l23 19m53-38 23 19-23 19m-13-49-26 58" />
-          <path className={styles.caret} d="M190 76v39" />
-        </>
-      );
-    case 2:
-      return (
-        <>
-          <path d="M72 63V51h15v12m12 0V41h15v22m12 0V30h15v33m12 0V47h15v16" />
-          <path className={styles.trend} pathLength="1" d="M77 43 105 32 132 20 164 34 185 23" />
-          <path className={styles.fine} d="M65 63h123M69 27h31" />
-        </>
-      );
-    case 3:
-      return (
-        <>
-          <path className={styles.fine} d="M45 42V118M215 42V118M45 42 215 118M45 118 215 42" />
-          {[
-            [45, 42],
-            [45, 80],
-            [45, 118],
-            [130, 20],
-            [130, 80],
-            [130, 140],
-            [215, 42],
-            [215, 80],
-            [215, 118],
-          ].map(([x, y]) => (
-            <circle key={x + ',' + y} cx={x} cy={y} r={x === 130 ? 10 : 7} fill="var(--background)" />
-          ))}
-        </>
-      );
-    case 4:
-      return (
-        <>
-          <circle cx="75" cy="30" r="17" />
-          <circle cx="185" cy="30" r="17" />
-          <circle cx="130" cy="123" r="24" fill="var(--background)" />
-          <path className={styles.tick} pathLength="1" d="m119 122 8 9 16-17" />
-        </>
-      );
-    default:
-      return <path className={styles.fine} d="M22 129 244 108M48 140l141-14" />;
-  }
-}
+const sketches: [string, string, Stroke[]][] = [
+  ['Drafting', 'I studied mechanical engineering in 2013–17.', [
+    ['M0 80H90', styles.trace], ['M90 5V155', styles.fine],
+    ['M90 148H43V110', styles.fine], ['M38 153l11-11', styles.fine],
+    ...gear(90, 80, 67, 16, styles.driver),
+    ['M90 80L196 54', styles.fine], ['M196 4V105', styles.fine],
+    ...gear(196, 54, 51, 12, styles.follower, -.105),
+    ['M142 110V148H90', styles.fine], ['M136 153l11-11', styles.fine],
+    ['M196 54L240 80H260', styles.trace],
+  ]],
+  ['My first role', 'In 2018 I built e-commerce features in React.', [
+    ['M0 80H30', styles.trace],
+    ['M30 80V37Q30 20 47 20H213Q230 20 230 37V123Q230 140 213 140H47Q30 140 30 123Z', styles.trace],
+    ['M30 49H230', styles.trace],
+    ...[78, 64, 50].map((x): Stroke => [circle(x, 35, 2.8), styles.pin]),
+    ['M95 77 72 96l23 19'], ['M109 124l26-58'], ['M148 77l23 19-23 19'],
+    ['M190 115V76'], ['M230 80H260', styles.trace],
+  ]],
+  ['Dashboards', 'I maintained screens that showed stock levels.', [
+    ['M0 80H53', styles.trace],
+    ['M53 80V22Q53 10 65 10H195Q207 10 207 22V138Q207 150 195 150H65Q53 150 53 138Z', styles.trace],
+    ['M53 80H207', styles.trace], ['M188 63H65', styles.fine],
+    ['M72 63V51h15v12'], ['M99 63V41h15v22'], ['M126 63V30h15v33'], ['M153 63V47h15v16'],
+    ['M185 23 164 34 132 20 105 32 77 43', styles.trend, 'trend'],
+    ['M162 115a16 16 0 0 1-16 16h-32a16 16 0 0 1 0-32h32a16 16 0 0 1 16 16', styles.track],
+    [circle(146, 115, 12), styles.knob, 'knob'], ['M207 80H260', styles.trace],
+  ]],
+  ['Working with AI', 'I ask AI for edge cases and test them myself.', [
+    ['M0 80H45', styles.trace],
+    ['M45 80 130 20 215 80 130 140 45 80 130 80 130 20 45 42 130 80 215 118 130 140', styles.trace],
+    ['M130 140V80L215 42 130 20', styles.trace],
+    ['M130 140 45 118 130 80H215', styles.trace],
+    ['M215 118V42', styles.fine], ['M45 42V118', styles.fine],
+    ...[[45,118],[45,80],[45,42],[130,20],[130,80],[130,140],[215,118],[215,80],[215,42]]
+      .map(([x,y]): Stroke => [circle(x,y,x === 130 ? 10 : 7), styles.node]),
+    ['M215 80H260', styles.trace],
+  ]],
+  ['Leading a team', 'I help sales and development agree on priorities.', [
+    ['M0 80H45', styles.trace], ['M45 80Q45 48 75 48T105 80', styles.trace],
+    [circle(75, 30, 17)], [circle(130, 29, 26), styles.trace], ['M130 55V80', styles.trace],
+    ['M45 80H215', styles.trace], ['M215 80Q215 48 185 48T155 80', styles.trace],
+    [circle(185, 30, 17)], ['M185 80V105Q185 123 165 123H95Q75 123 75 105V80', styles.trace],
+    [circle(130, 123, 24), styles.node], ['M119 122l8 9 16-17'], ['M215 80H260', styles.trace],
+  ]],
+  ['Dnyaneshwar Garudkar', 'Still asking how things fit together.', [
+    ['M0 80C53 79 80 49 90 22C97 4 43 144 59 129C227 23 44 2 32 60C22 96 156 79 189 38C199 6 122 35 118 98C113 146 192 61 180 76C143 186 103 157 179 103C225 75 184 93 205 98Q215 99 222 88Q223 98 230 94L260 80'],
+    ['M244 108 22 129', styles.fine], ['M48 140 189 126', styles.fine],
+  ]],
+];
 
 export function DrawingJourney() {
   return (
@@ -134,22 +89,22 @@ export function DrawingJourney() {
         </p>
       </header>
       <ol className={styles.paper} role="list">
-        {sketches.map(([title, caption, path], index) => (
-          <li key={title}>
+        {sketches.map(([title, caption, strokes], index) => (
+          <li key={title} data-appear-group data-sketch-caption>
             <div className={styles.drawing}>
-              <svg viewBox="0 0 260 160" aria-hidden="true" focusable="false">
-                <path data-pen d={path} className={styles.trace} />
-                <Detail index={index} />
+              <svg data-pen={index === 5 ? 'signature' : 'diagram'} viewBox="0 0 260 160" aria-hidden="true" focusable="false">
+                {strokes.map(([d, style, control]) => (
+                  <path key={d} d={d} className={style} data-chart={control} pathLength="1" />
+                ))}
               </svg>
               {index === 2 && (
                 <label className={styles.check}>
-                  <input type="checkbox" aria-label="Show trend in the chart" />
-                  <span aria-hidden="true" />
+                  <input type="checkbox" defaultChecked aria-label="Show trend in the chart" />
                 </label>
               )}
             </div>
-            <h3><span aria-hidden="true">0{index + 1}</span>{title}</h3>
-            <p>{caption}</p>
+            <h3 data-appear="heading" data-draft><span aria-hidden="true">0{index + 1}</span>{title}</h3>
+            <p data-appear="copy" data-draft>{caption}</p>
           </li>
         ))}
       </ol>

@@ -177,6 +177,9 @@
 .page :global(.perspective-intro h2 span) { color:var(--accent); }
 .page :global(.perspective-intro > p:not(.folio-note)) { max-width:64ch; font-size:16px; }
 .approach { display:grid; gap:20px; }
+/* Keep invisible Retry choices and links out of pointer hit testing.
+   Keyboard focus still reveals the focused row through PageMotion. */
+.page :is(:global(#approach), :global(#capabilities)) [data-appear][data-entry="waiting"] { pointer-events:none; }
 .approachLinks { display:flex; flex-wrap:wrap; gap:0 20px; justify-content:center; }
 .approachLinks a { margin-top:0; gap:10px; }
 .approachLinks a:hover { color:var(--accent); }

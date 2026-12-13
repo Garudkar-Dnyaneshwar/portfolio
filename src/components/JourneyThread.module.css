@@ -173,3 +173,13 @@
   13%, 24%, 41%, 100% { opacity:1; }
 }
 @media(forced-colors:active),print { .thread, .closing { display:none!important; } }
+
+/* Older mobile browsers can use the same measured frame as the marker. */
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  :global(html[data-page-motion=ready]:not([data-motion=reduced])) .thread[data-has-dots] .turns { display:none; }
+  :global(html[data-page-motion=ready]:not([data-motion=reduced])) .thread[data-manual-ink] {
+    & .base, & .tip { display:none; }
+    & .guide, & .dots, & .progress { display:block; }
+    & .progress { stroke-dasharray:1 1; animation:none; }
+  }
+}
