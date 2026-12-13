@@ -466,14 +466,13 @@ export function PageMotion() {
       resolveHero();
       wireframes.forEach((_, element) => showImmediately(element));
     }
-    const revealHero = (brief = false) => {
+    const revealHero = () => {
       if (!opening || document.hidden || window.scrollY > 12 || reduceEntrances()) return;
       resolveHero();
-      clearHero = drawWireframeHero(opening, heroRows, resolveHero, brief);
+      clearHero = drawWireframeHero(opening, heroRows, resolveHero);
     };
-    const replayHero = () => revealHero();
-    document.addEventListener(homepageReplayDocked, replayHero);
-    const stopOpening = playHomepageOpening((docked, brief) => {
+    document.addEventListener(homepageReplayDocked, revealHero);
+    const stopOpening = playHomepageOpening(docked => {
       const fragment = window.location.hash;
       const restored = navigationType() === 'back_forward' || window.scrollY > 12
         || Boolean(fragment && fragment !== '#main');
@@ -493,7 +492,7 @@ export function PageMotion() {
         attributeFilter: group === signature ? ['data-sketch', 'data-drawn'] : ['data-sketch'],
       }));
       document.documentElement.dataset.pageMotion = 'ready';
-      if (docked && !restored) revealHero(brief);
+      if (docked && !restored) revealHero();
       schedulePaths();
     });
     return () => {
@@ -534,7 +533,7 @@ export function PageMotion() {
       forcedColors.removeEventListener('change', motionChanged);
       finePointer.removeEventListener('change', preferencesChanged);
       document.removeEventListener('visibilitychange', visibilityChanged);
-      document.removeEventListener(homepageReplayDocked, replayHero);
+      document.removeEventListener(homepageReplayDocked, revealHero);
       window.removeEventListener('resize', preferencesChanged);
       window.removeEventListener('resize', updateEntranceBounds);
       window.removeEventListener('scroll', preferencesChanged);

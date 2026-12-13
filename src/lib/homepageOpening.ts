@@ -8,7 +8,6 @@ import {
 export const openingMotion = '(prefers-reduced-motion: no-preference) and (forced-colors: none)';
 const openingStartBudget = 1400;
 const openingDuration = 1840;
-const seenKey = 'portfolio-opening-seen';
 export const homepageReplayDocked = 'portfolio:opening-replay-docked';
 
 // Use matching vertices so the pointed silhouette can round out at impact.
@@ -46,12 +45,8 @@ export const homepageOpeningInit = `(() => {
   }
   if ((!location.hash || location.hash === '#main') && scrollY <= 12 && !document.hidden
     && navigation?.type !== 'back_forward'
-    && !(navigation?.type === 'navigate' && document.referrer.startsWith(location.origin + '/'))
     && root.dataset.motion !== 'reduced' && matchMedia(${JSON.stringify(openingMotion)}).matches) {
-    let start = String(performance.now());
-    try {
-      if (sessionStorage.getItem('${seenKey}')) start = 'brief';
-    } catch { /* The opening works without storage. */ }
+    const start = String(performance.now());
     root.dataset.homepageOpening = start;
     setTimeout(() => {
       if (root.dataset.homepageOpening === start) delete root.dataset.homepageOpening;
@@ -60,7 +55,7 @@ export const homepageOpeningInit = `(() => {
 })()`;
 
 /** Join the temporary opening dot to the real start of the scroll drawing. */
-export function playHomepageOpening(onReady: (docked: boolean, brief?: boolean) => void, replay = false) {
+export function playHomepageOpening(onReady: (docked: boolean) => void, replay = false) {
   const root = document.documentElement;
   const veil = document.querySelector<HTMLElement>('[data-opening-veil]');
   const backdrop = veil?.querySelector('[data-opening-backdrop]');
@@ -81,8 +76,7 @@ export function playHomepageOpening(onReady: (docked: boolean, brief?: boolean) 
     root.dataset.homepageOpening = 'replaying';
   }
   const openingRequestedAt = replay ? String(performance.now()) : root.dataset.homepageOpening;
-  const brief = openingRequestedAt === 'brief';
-  const startDeadline = brief ? openingStartBudget : Number(openingRequestedAt) + openingStartBudget;
+  const startDeadline = Number(openingRequestedAt) + openingStartBudget;
   const remaining = startDeadline - performance.now();
   if (!veil || !backdrop || !dot || !route || !motion.matches || root.dataset.motion === 'reduced'
     || document.hidden || window.scrollY > 12 || remaining <= 0 || !Number.isFinite(remaining)
@@ -114,10 +108,7 @@ export function playHomepageOpening(onReady: (docked: boolean, brief?: boolean) 
     cleanup();
     delete root.dataset.homepageOpening;
     rememberSettledPalette();
-    if (!brief && droplet) {
-      try { sessionStorage.setItem(seenKey, '1'); } catch { /* Storage is optional. */ }
-    }
-    onReady(docked, brief);
+    onReady(docked);
     if (replay && docked) document.dispatchEvent(new Event(homepageReplayDocked));
   };
   const startOpening = () => {
@@ -125,12 +116,6 @@ export function playHomepageOpening(onReady: (docked: boolean, brief?: boolean) 
     if (!origin || droplet) return;
     if (performance.now() >= startDeadline) {
       finish();
-      return;
-    }
-    // On reload the real pen is already at its starting point. Wait for the
-    // measured route before handing it to the shorter wireframe animation.
-    if (brief) {
-      settle(true);
       return;
     }
     const destination = origin.getBoundingClientRect();

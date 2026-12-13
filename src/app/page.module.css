@@ -1,7 +1,7 @@
 /* One spatial language: open frames, changing planes, native reading. */
 .openingVeil, .openingPulse { display: none; }
 @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  :global(html[data-homepage-opening]:not([data-motion='reduced'], [data-homepage-opening='brief'])) .openingVeil {
+  :global(html[data-homepage-opening]:not([data-motion='reduced'])) .openingVeil {
     display: block;
     position: fixed;
     z-index: 80;

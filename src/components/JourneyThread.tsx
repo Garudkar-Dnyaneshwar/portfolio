@@ -20,6 +20,7 @@ type ClosingRoute = {
   wheelRadius: number;
   approach: string;
   road: string;
+  roadScale: number;
   roadOcclusion: string;
   startScroll: number;
   captionStartScroll: number;
@@ -73,7 +74,7 @@ function plotClosingRoute(gutter: number, viewport: number, mainBottom: number, 
   const cropY = artTop + (landscape.height - height) * positionY;
   const point = (x: number, y: number) => `${cropX + x * scale} ${cropY + y * scale}`;
   // Start just behind the distant cliff and follow the road as it emerges.
-  const entrance = { x: 1124, y: 397 };
+  const entrance = { x: 1124, y: 395.5 };
   const roadX = cropX + entrance.x * scale;
   const roadStart = cropY + entrance.y * scale;
   // Follow the road's initial heading as it emerges from the cliff.
@@ -167,15 +168,20 @@ function plotClosingRoute(gutter: number, viewport: number, mainBottom: number, 
     ],
     wheelRadius,
     approach: approachPath(point),
+    roadScale: scale,
     road: [
       `M ${roadX} ${roadStart}`,
       `L ${entranceLine(1)}`,
-      `C ${entranceLine(1.65)} ${point(1184, 399)} ${point(1184, 406)}`,
-      `C ${point(1184, 413)} ${point(1148, 417)} ${point(1130, 422)}`,
-      `C ${point(1118, 426)} ${point(1108, 429)} ${point(1108, 436)}`,
-      `C ${point(1108, 443)} ${point(1124, 444)} ${point(1141, 450)}`,
-      `C ${point(1155, 455)} ${point(1178, 459)} ${point(1178, 467)}`,
-      `C ${point(1178, 477)} ${point(1144, 480)} ${point(1120, 485)}`,
+      `C ${entranceLine(1.65)} ${point(1162, 399.3)} ${point(1170, 400.7)}`,
+      `C ${point(1177, 401.925)} ${point(1182, 403.4)} ${point(1182, 406.4)}`,
+      `C ${point(1182, 409.4)} ${point(1177, 410.9)} ${point(1170, 412.1)}`,
+      `C ${point(1156, 414.5)} ${point(1143, 415.4)} ${point(1130, 419.6)}`,
+      `C ${point(1118, 423.6)} ${point(1108, 428)} ${point(1108, 435)}`,
+      `C ${point(1108, 442)} ${point(1124, 446)} ${point(1141, 452)}`,
+      `C ${point(1149, 454.8)} ${point(1158, 456)} ${point(1166, 458.4)}`,
+      `C ${point(1174, 460.8)} ${point(1179, 463)} ${point(1179, 468)}`,
+      `C ${point(1179, 473)} ${point(1173, 476)} ${point(1164, 478)}`,
+      `C ${point(1155, 480)} ${point(1134, 483.2)} ${point(1120, 486)}`,
       `C ${point(1080, 493)} ${point(1043, 498)} ${point(1000, 510)}`,
       `C ${point(970, 518)} ${point(937, 527)} ${point(914, 542)}`,
       `C ${point(891, 557)} ${point(865, 568)} ${point(854, 586)}`,
@@ -190,6 +196,81 @@ function plotClosingRoute(gutter: number, viewport: number, mainBottom: number, 
     wheelsEndScroll,
     rideStartScroll,
     endScroll,
+  };
+}
+
+// The two axle centres in the 36-unit artwork sit 13.5 units either side
+// of the origin. Place both tyres on the road rather than rotating about
+// a single point, which lets the front wheel swing over the verge.
+const wheelbase = 27;
+
+function prepareRide(road: SVGPathElement, roadScale: number, bikeSize: number) {
+  const steps = 512;
+  const length = road.getTotalLength();
+  const points = Array.from({ length: steps + 1 }, (_, i) => road.getPointAtLength(length * i / steps));
+
+  // Undo the foreshortening of the distant road when measuring wheel spacing.
+  // The same distance along the ground spans fewer pixels toward the camera.
+  const ground = [0];
+  for (let i = 1; i <= steps; i++) {
+    const dx = points[i].x - points[i - 1].x;
+    const dy = points[i].y - points[i - 1].y;
+    const depth = .52 + .25 * i / steps;
+    ground.push(ground[i - 1] + Math.hypot(dx, dy / depth));
+  }
+  const tyre = (i: number, offset: number) => {
+    const distance = ground[i] + offset;
+    i = Math.min(steps - 1, i);
+    // Extend the first and last tangent for the half-wheelbase beyond the trace.
+    while (i > 0 && ground[i] > distance) i--;
+    while (i < steps - 1 && ground[i + 1] < distance) i++;
+    const t = (distance - ground[i]) / (ground[i + 1] - ground[i]);
+    return {
+      fraction: (i + t) / steps,
+      x: points[i].x + t * (points[i + 1].x - points[i].x),
+      y: points[i].y + t * (points[i + 1].y - points[i].y),
+    };
+  };
+  const poses = points.map((_, i) => {
+    const fraction = i / steps;
+    // Limit the original size ramp to the pictured road on short screens.
+    const perspective = fraction < .32 ? .52 + .24 * fraction / .32 : .76 + .24 * (fraction - .32) / .68;
+    const size = Math.min(roadScale * (.56 + 1.15 * fraction), bikeSize * perspective);
+    const rear = tyre(i, -wheelbase * size / 2);
+    const front = tyre(i, wheelbase * size / 2);
+    const angle = Math.atan2(front.y - rear.y, front.x - rear.x);
+    return { rear, front, angle, width: size * (.68 + .32 * fraction) };
+  });
+
+  // Pace the ride by distance on the ground, with extra time for steering.
+  // Even at the apex, where projected movement is tiny, rotation takes time.
+  const timing = [0];
+  for (let i = 1; i <= steps; i++) {
+    const distance = (ground[i] - ground[i - 1]) / ground[steps];
+    const turn = Math.abs(poses[i].angle - poses[i - 1].angle);
+    timing.push(timing[i - 1] + distance + .04 * turn);
+  }
+  return (progress: number) => {
+    const target = progress * timing[steps];
+    const to = Math.max(1, timing.findIndex(t => t >= target));
+    const from = to - 1;
+    const mix = (target - timing[from]) / (timing[to] - timing[from]);
+    const lerp = (a: number, b: number) => a + mix * (b - a);
+    const a = poses[from];
+    const b = poses[to];
+    const x = lerp(a.rear.x, b.rear.x);
+    const y = lerp(a.rear.y, b.rear.y);
+    const dx = lerp(a.front.x, b.front.x) - x;
+    const dy = lerp(a.front.y, b.front.y) - y;
+    return {
+      fraction: (from + mix) / steps,
+      // The midpoint cuts inside the curve. Stop the ink at the rear tyre.
+      trail: Math.max(0, lerp(a.rear.fraction, b.rear.fraction)),
+      x: x + dx / 2, y: y + dy / 2,
+      angle: Math.atan2(dy, dx) * 180 / Math.PI,
+      scaleX: Math.hypot(dx, dy) / wheelbase,
+      scaleY: lerp(a.width, b.width),
+    };
   };
 }
 
@@ -694,19 +775,33 @@ export function JourneyThread() {
     // newly framed connector, never the previous zoomed path.
     if (closing && approach) approach.setAttribute('d', closing.approach);
     const approachLength = approach?.getTotalLength() ?? 0;
-    const canPan = nativeTimeline && CSS.supports('offset-path', 'path("M 0 0 L 1 1")');
     const layer = roadLayer.current;
-    let cameraProgress = 0;
-    const moveCamera = (progress: number) => {
-      if (!closing || !layer || !approach || progress === cameraProgress) return;
-      cameraProgress = progress;
-      if (!progress) {
+    const road = layer?.querySelector<SVGPathElement>('[data-road-trail]');
+    const bike = layer?.querySelector<SVGGElement>('[data-road-bike]');
+    const bikeSize = route.width <= 780 ? .91 : 1.06;
+    let rideAt: ReturnType<typeof prepareRide> | undefined;
+    let rideProgress = -1;
+    const moveRide = (progress: number) => {
+      if (!closing || !layer || !approach || !road || !bike || progress === rideProgress) return;
+      rideProgress = progress;
+      if (progress === 0 || progress === 1) {
         closing.image.style.removeProperty('transform');
         layer.removeAttribute('transform');
         approach.setAttribute('d', closing.approach);
+      }
+      if (!progress) {
+        road.style.removeProperty('stroke-dashoffset');
+        bike.removeAttribute('transform');
+        bike.style.removeProperty('opacity');
         return;
       }
-      const view = closing.cameraAt(progress);
+      rideAt ??= prepareRide(road, closing.roadScale, bikeSize);
+      const { x, y, angle, scaleX, scaleY, fraction, trail } = rideAt(progress);
+      road.style.strokeDashoffset = String(1 - trail);
+      bike.style.opacity = String(Math.min(1, fraction / .04));
+      bike.setAttribute('transform', `translate(${x} ${y}) rotate(${angle}) scale(${scaleX} ${scaleY})`);
+      if (progress === 1) return;
+      const view = closing.cameraAt(fraction);
       closing.image.style.transform = view.scene;
       layer.setAttribute('transform', view.overlay);
       approach.setAttribute('d', view.approach);
@@ -736,12 +831,40 @@ export function JourneyThread() {
       marker.style.opacity = String(opacity);
     };
     let frame = 0;
-    const update = () => {
+    let lastFrame = 0;
+    let rideLead = 0;
+    let lastScroll = -1;
+    const update = (now = performance.now()) => {
       frame = 0;
       const scroll = window.scrollY;
-      const riding = motion.matches && canPan && closing && document.documentElement.dataset.motion !== 'reduced'
-        && scroll > closing.rideStartScroll && scroll < closing.endScroll;
-      moveCamera(riding ? (scroll - closing.rideStartScroll) / (closing.endScroll - closing.rideStartScroll) : 0);
+      const active = motion.matches && nativeTimeline && closing && document.documentElement.dataset.motion !== 'reduced';
+      const target = active ? clamp((scroll - closing.rideStartScroll) / (closing.endScroll - closing.rideStartScroll)) : 0;
+      // Touch and wheel events can skip most of a bend. Ease one shared
+      // playhead between inputs, without changing the page's native scroll.
+      if (!active || rideProgress < 0 || scroll <= closing.startScroll) {
+        rideLead = target;
+        moveRide(target);
+      } else if (target !== rideProgress || target !== rideLead) {
+        const dt = lastFrame ? Math.min(32, now - lastFrame) : 16;
+        const ease = 1 - Math.exp(-dt / 40);
+        // Let a fast flick catch up gradually. The long straight after
+        // the last turn can cover more ground without skipping a pose.
+        const catchUp = clamp((Math.abs(target - rideLead) - .09) / .2);
+        const straight = clamp((rideLead - .59) / .19);
+        const limit = dt * (.00048 + .00032 * catchUp + .0008 * straight);
+        rideLead += Math.max(-limit, Math.min(limit, (target - rideLead) * ease));
+        const next = rideProgress + (rideLead - rideProgress) * ease;
+        if (Math.abs(target - next) < .0001 && Math.abs(target - rideLead) < .0001) {
+          rideLead = target;
+          moveRide(target);
+        } else {
+          moveRide(next);
+          frame = requestAnimationFrame(update);
+        }
+      }
+      lastFrame = frame ? now : 0;
+      if (scroll === lastScroll && frame) return;
+      lastScroll = scroll;
       if (!motion.matches) return;
       if (scroll > endScroll) drawSketches(1);
       if (scroll <= endScroll || !nativeTimeline || !closing || !footerMarker || !wheels || !approach) {
@@ -794,7 +917,7 @@ export function JourneyThread() {
     window.addEventListener('scroll', schedule, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
-      moveCamera(0);
+      moveRide(0);
       path.style.removeProperty('clip-path');
       path.style.removeProperty('stroke-dashoffset');
       svg.removeAttribute('data-manual-ink');
@@ -851,12 +974,6 @@ export function JourneyThread() {
             <stop offset=".48" stopColor="#fff2d2" stopOpacity=".24" />
             <stop offset="1" stopColor="#fff2d2" stopOpacity="0" />
           </radialGradient>
-          <g id={`${closingInk}-rider`}>
-            <ellipse className={styles.headlight} cx="18" cy="-4" rx="11" ry="3.7" fill={`url(#${closingInk}-headlight)`} data-ride-headlight />
-            {/* The origin is the midpoint between the tire contact patches. */}
-            <image href={portfolioPath('/images/footer-motorbike.webp')} x={-18.7} y={-12.5} width={36} height={16.2} className={styles.motorbikePhoto} />
-            <circle className={styles.headlightCore} cx="13" cy="-4" r="1.7" data-journey-dot="lead" />
-          </g>
           <clipPath id={`${closingInk}-visible-road`}>
             <path d={`M 0 0 H ${route.width} V ${closing.height} H 0 Z ${closing.roadOcclusion}`} clipRule="evenodd" />
           </clipPath>
@@ -880,12 +997,12 @@ export function JourneyThread() {
           style={{ animationRange: `${closing.wheelsEndScroll}px ${closing.rideStartScroll}px, ${rideRange}` }}
           pathLength={1} vectorEffect="non-scaling-stroke" />
         <g ref={roadLayer} clipPath={`url(#${closingInk}-visible-road)`}>
-          <path className={styles.roadTrail} d={closing.road} pathLength={1} vectorEffect="non-scaling-stroke" data-road-trail />
-          <g className={styles.motorbike} style={{ offsetPath: `path("${closing.road}")` }} data-road-bike>
-            <g className={styles.motorbikePerspective}>
-              <use href={`#${closingInk}-rider`} className={styles.riderRight} data-road-rider="right" />
-              <use href={`#${closingInk}-rider`} className={styles.riderLeft} data-road-rider="left" />
-            </g>
+          {/* Scale the dash with the road. Non-scaling strokes fall behind the rider during zoom in WebKit. */}
+          <path className={styles.roadTrail} d={closing.road} pathLength={1} data-road-trail />
+          <g className={styles.motorbike} data-road-bike>
+            <ellipse className={styles.headlight} cx="18" rx="11" ry="3.7" fill={`url(#${closingInk}-headlight)`} data-ride-headlight />
+            <image href={portfolioPath('/images/footer-motorbike.webp')} x={-18.7} y={-8.1} width={36} height={16.2} className={styles.motorbikePhoto} data-road-rider />
+            <circle className={styles.headlightCore} cx="13" r="1.7" data-journey-dot="lead" />
           </g>
         </g>
         <g className={styles.dots} data-journey-dots="footer">

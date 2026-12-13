@@ -186,7 +186,7 @@
     "src/app/notes/what-happens-after-you-click-cancel/page.tsx": "d6b4e718f100b1ff14e71c356af41e74b4de814b9855e3f7020074ff75545567",
     "src/app/notes/where-ai-helps-delivery-and-growth/page.tsx": "8c59a97071947a3f61d0f06738d0f34d7cbd565791dbc6a4df712064a8d075be",
     "src/app/opengraph-image.png/route.tsx": "7b0b3eb1b6c7e668c0114ce62d39a047cffeac6e58c6c614520a2f1976e3b3d5",
-    "src/app/page.module.css": "1d935c74b4f00fd3d69ce54cb7f8b525f89cd4c12e46c1ff958241713bf8f8d1",
+    "src/app/page.module.css": "39086153ce8647897d18659bc8430b7a633cb4f71d49ef97e51a47eca0a6f894",
     "src/app/page.tsx": "a8633e94da3473141ff3453223322191dc2a6c79475dbd4fb420b445ffa27181",
     "src/app/resume/page.tsx": "c9d1fa840ee8bf19ac7d09b842e18692681198024b4473cbb8776786a1d9179b",
     "src/app/riso.css": "7515d62af979bfe43b7e84af3ef6bc65ae2923a9a8f051d6327f219afec60232",
@@ -210,10 +210,10 @@
     "src/components/Header.tsx": "086ae5b30229686ef2dd4e4f24fcb061eaaa7dcc5c1cebe13169e45c56d707e0",
     "src/components/HeroPortrait.module.css": "9f2e1a16ec80ec7acfb8f240322f603e3a6d1769591abe36bc8f8005e0e58330",
     "src/components/HeroPortrait.tsx": "5e32abc0caea3551f54c0a366446d5cc6fa13a66e7f0b50d8c7c251be7818900",
-    "src/components/JourneyThread.module.css": "2aabf0dd91380a64f425314e4b2cfcbc529f80f34b4af077b2b432b778593cc7",
-    "src/components/JourneyThread.tsx": "8e13361154519e7354506a6d6bce378b0a6dc7b57753309ad873f9833178e388",
+    "src/components/JourneyThread.module.css": "e8545c18a9e840f374a189aa587d1d77f1341b0e28351143f37950b62302e4eb",
+    "src/components/JourneyThread.tsx": "70da32019b22f55d91591a6788858751929017788971fd836bd0690912381d15",
     "src/components/LineArrow.tsx": "d11da2dc2fde61e816507c4645e454b327ff02f6281ad27b24a994f0f3d56c61",
-    "src/components/PageMotion.tsx": "8880aa05cc14b03208acf904ed8ec5cf1fb8653bb4341e4c2d1a4850993bc34e",
+    "src/components/PageMotion.tsx": "313c0984b946366f0225e64259857676bf5da9f688e6f6612cb1f3e982291ffc",
     "src/components/ParticleSignature.module.css": "af646f0972929b9b2fc3ff06da413809cd1c942a3a0f8a6fbcf9d239f801a3b6",
     "src/components/ParticleSignature.tsx": "81f00c42a0689557486ac8fec73e7b772b9243dbc178c1aaa741361c6d1691af",
     "src/components/PortfolioFooter.module.css": "026aa89f7f60628ff8566439e168b23b4ffb4c952b41c74787ed31ca289eba2d",
@@ -242,9 +242,9 @@
     "src/components/PortfolioMark.tsx": "99a56c918dcbd80d865a25ec7ab86d0795e27f68e3de973cfb15a5151221ac39",
     "assets/identity/og-portrait.png": "e4c2c6d2901a65fd5b80aba51c14c979853e8319556880db6278d773e303b09e",
     "src/lib/haptics.ts": "f97f3c480223640ef0e66fe7e972418efb04d54ab04acec59f86e694dfa92f39",
-    "src/lib/homepageOpening.ts": "35b1ad73220fd84068541fa845799249dde05bea36eb4dee4af7432c039e314e",
+    "src/lib/homepageOpening.ts": "8adc703d0a9ef56a5efe183fc1b60ec285fda7e0f94aee29115b6b6ec3a918a0",
     "src/lib/rippleWave.ts": "27c17dda5cd0f0c4b6faa4d59fd702888797742752dd1e55fa3b9ce13d7159f2",
-    "src/lib/wireframeReveal.ts": "3d6be1fbaaa3a6e4f027d10c3b1cf4ead9354b479af3875ab06624c449ac14a4",
+    "src/lib/wireframeReveal.ts": "e3c5491eb0af95aed0f9f620fed102ccc82b7395e0f9a68e31b79471384876d3",
     "src/app/notes/how-ai-changed-software-development/RetrySketch.tsx": "89a0a273c1d6e8df8d08f3727f0de5db46305e55cf3e86e326392903479da998",
     "src/app/notes/how-ai-changed-software-development/retry.module.css": "99222250e6f7be53790565070ec312e3e239ccf6d786f48905382238d8cdaeb5",
     "src/components/DrawingJourney.module.css": "b8bbd293aa5b3ecf170ea2cf312857ff7b2f5fce16aec463f27347ca5638e414",
@@ -260,7 +260,7 @@
     "src/components/sketchPen.ts": "91a892b4db7317cafeb7e35db2b3ebcbf0c5e049dbf4145f4a416d85713a96e7",
     "src/components/PhoneScroll.tsx": "f064a1ca087192a413b7ccdeb2c6422b7fff2637d113a40981a613618cfdf262"
   },
-  "revision": 318,
+  "revision": 322,
   "amendments": [
     {
       "at": "2026-11-13T15:55:59.599550+05:30",
@@ -9950,6 +9950,82 @@
         }
       ],
       "evidence": "docs/design/frozen-baseline.md#long-term-freeze--revision-318"
+    },
+    {
+      "revision": 319,
+      "at": "2026-12-13T07:45:29.584Z",
+      "scope": "Play the full droplet and wireframe on every eligible homepage load, including repeat visits and reloads.",
+      "changedFiles": 4,
+      "changes": [
+        {
+          "path": "src/app/page.module.css",
+          "before": "1d935c74b4f00fd3d69ce54cb7f8b525f89cd4c12e46c1ff958241713bf8f8d1",
+          "after": "39086153ce8647897d18659bc8430b7a633cb4f71d49ef97e51a47eca0a6f894"
+        },
+        {
+          "path": "src/components/PageMotion.tsx",
+          "before": "8880aa05cc14b03208acf904ed8ec5cf1fb8653bb4341e4c2d1a4850993bc34e",
+          "after": "313c0984b946366f0225e64259857676bf5da9f688e6f6612cb1f3e982291ffc"
+        },
+        {
+          "path": "src/lib/homepageOpening.ts",
+          "before": "35b1ad73220fd84068541fa845799249dde05bea36eb4dee4af7432c039e314e",
+          "after": "8adc703d0a9ef56a5efe183fc1b60ec285fda7e0f94aee29115b6b6ec3a918a0"
+        },
+        {
+          "path": "src/lib/wireframeReveal.ts",
+          "before": "3d6be1fbaaa3a6e4f027d10c3b1cf4ead9354b479af3875ab06624c449ac14a4",
+          "after": "e3c5491eb0af95aed0f9f620fed102ccc82b7395e0f9a68e31b79471384876d3"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#repeat-the-homepage-opening--revision-319"
+    },
+    {
+      "revision": 320,
+      "at": "2026-12-13T10:45:26.749Z",
+      "scope": "Steer one rider through the footer hairpins and keep the trail attached during camera zoom.",
+      "changedFiles": 2,
+      "changes": [
+        {
+          "path": "src/components/JourneyThread.module.css",
+          "before": "2aabf0dd91380a64f425314e4b2cfcbc529f80f34b4af077b2b432b778593cc7",
+          "after": "e8545c18a9e840f374a189aa587d1d77f1341b0e28351143f37950b62302e4eb"
+        },
+        {
+          "path": "src/components/JourneyThread.tsx",
+          "before": "8e13361154519e7354506a6d6bce378b0a6dc7b57753309ad873f9833178e388",
+          "after": "46ae644b5aad1bd64baa4d0e820e0b3408c27a41829fe0b66ef896d5b6a5f464"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#smooth-footer-turns--revision-320"
+    },
+    {
+      "revision": 321,
+      "at": "2026-12-13T10:52:14.312Z",
+      "scope": "Keep both motorcycle wheels on the photographed bends and end the trail at the rear tyre.",
+      "changedFiles": 1,
+      "changes": [
+        {
+          "path": "src/components/JourneyThread.tsx",
+          "before": "46ae644b5aad1bd64baa4d0e820e0b3408c27a41829fe0b66ef896d5b6a5f464",
+          "after": "53cdd4e974cf548c9f0c1283284e266b6ffb60d1d5eb23ca5c9e234f8b31cfc1"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#wheel-placement-on-the-road--revision-321"
+    },
+    {
+      "revision": 322,
+      "at": "2026-12-13T11:10:37.826Z",
+      "scope": "Round both footer bends and ease steering, trail and camera between scroll samples.",
+      "changedFiles": 1,
+      "changes": [
+        {
+          "path": "src/components/JourneyThread.tsx",
+          "before": "53cdd4e974cf548c9f0c1283284e266b6ffb60d1d5eb23ca5c9e234f8b31cfc1",
+          "after": "70da32019b22f55d91591a6788858751929017788971fd836bd0690912381d15"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#continuous-footer-motion--revision-322"
     }
   ],
   "sectionFreezes": {
