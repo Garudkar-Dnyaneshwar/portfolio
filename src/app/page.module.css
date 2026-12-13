@@ -101,7 +101,7 @@
 :global(html):has(.page) { scroll-snap-type:none; }
 .page :global(.page-width) { max-width:1200px; }
 .page > section { position:relative; isolation:isolate; padding-block:var(--page-section-inset) calc(var(--page-section-inset) + var(--page-section-extra)); scroll-margin-top:calc(0px - var(--page-section-inset)); min-height:0; }
-.page > :is(:global(#workshop), :global(#contact)) {
+.page > :is(:global(#one-line), :global(#contact)) {
   /* Keep the drawings below the sticky header when visitors follow a chapter link. */
   scroll-margin-top:min(0px, calc(58px - var(--page-section-inset)));
 }
@@ -225,9 +225,6 @@
   .page :global(.folio-note) { margin-bottom:18px; font-size:.875rem; }
   .page :global(.section-intro > p:not(.folio-note)) { margin-top:16px; }
   .page :global(.experience-layout) { margin-top:32px; }
-}
-@media(max-width:359px) {
-  .page > :global(#workshop) { scroll-margin-top:-12px; }
 }
 /* Pair the chapter premise with its explanation on wider reading surfaces. */
 @media (min-width: 960px) {

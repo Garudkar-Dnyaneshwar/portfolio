@@ -13,7 +13,8 @@ export default function VisualStoryNote() {
       <section aria-labelledby="the-opening">
         <h2 id="the-opening">The first version made sense to me</h2>
         <p>I replaced the abstract 3D opening with my portrait and gave 3D a clearer role in the Workshop.</p>
-        <p>I’d been at the same company through several roles, so I put those rooms on one connected floor. You can walk through the rooms in order or open the one you’re curious about. That gave the layout a reason to be the way it is.</p>
+        <p>I’d been at the same company through several roles, so I put those rooms on one connected floor. Visitors could walk through the rooms in order or pick one to explore.</p>
+        <p>The timeline already listed my roles. I wanted to show what connected them. Now the same line that draws a pair of gears goes on to draw a code editor, a dashboard and the people I work with.</p>
       </section>
 
       <section aria-labelledby="draw-the-relationship">

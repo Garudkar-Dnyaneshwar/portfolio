@@ -9,7 +9,7 @@ const rideCaption = rideLines.join(' ');
 const navigation = [
   { label: 'Approach', href: '#approach' },
   { label: 'Internal tools', href: '/work/internal-tools' },
-  { label: 'Workshop', href: '#workshop' },
+  { label: 'My journey', href: '#one-line' },
   { label: 'Experience', href: '#experience' },
   { label: 'Notebook', href: '/notes' },
   { label: 'Résumé', href: '/resume' },

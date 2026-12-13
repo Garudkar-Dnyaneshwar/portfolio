@@ -13,7 +13,7 @@ export default function CareerChangeNote() {
       <section aria-labelledby="the-switch">
         <h2 id="the-switch">How I made the switch</h2>
         <p>I finished my Mechanical Engineering degree in 2017. In 2018, I spent six months studying Advanced Computing at SunBeam and started my first software engineering role that September. The course gave me time to work on programming, data structures, databases, and the web together.</p>
-        <p>When I designed the workshop on this site, I put Mechanical Engineering on the ground floor and my software roles upstairs. I used the subjects I studied as labels on the steps. That course was how I got from one floor to the other.</p>
+        <p>In an earlier version of this site, I put Mechanical Engineering on the ground floor and my software roles upstairs. I used the subjects I studied as labels on the steps. That course was how I got from one floor to the other.</p>
       </section>
 
       <section aria-labelledby="one-project">
@@ -29,7 +29,7 @@ export default function CareerChangeNote() {
       <section aria-labelledby="explain-it">
         <h2 id="explain-it">Get comfortable explaining what you built</h2>
         <p>AI helps me get to a first version faster. I still want to know where the code makes a decision, how the data changes, and what happens when something goes wrong. If you can explain those three things with a project you’ve built, you have something concrete to talk through in an interview.</p>
-        <a className={styles.returnLink} href={portfolioPath('/#workshop')}>Explore the career workshop <span aria-hidden="true"><LineArrow /></span></a>
+        <a className={styles.returnLink} href={portfolioPath('/#one-line')}>Follow my journey into software <span aria-hidden="true"><LineArrow /></span></a>
       </section>
     </NotebookArticle>
   );

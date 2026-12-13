@@ -5,7 +5,7 @@ import styles from './page.module.css';
 import { ContactSection } from '@/components/ContactSection';
 import { PortfolioFooter } from '@/components/PortfolioFooter';
 import { ParticleSignature } from '@/components/ParticleSignature';
-import { VerticalAtelier } from '@/components/VerticalAtelier';
+import { DrawingJourney } from '@/components/DrawingJourney';
 import { Header } from '@/components/Header';
 import { HeroPortrait } from '@/components/HeroPortrait';
 import { PageMotion } from '@/components/PageMotion';
@@ -61,7 +61,7 @@ export default function Home() {
             <p className="hero-description" data-appear="copy" data-appear-delay="180" data-draft>I build software and help teams decide what’s worth building and how to deliver it.</p>
             <div className="hero-actions" data-appear-group>
               {/* Lucide arrow-down-right / file-text; notices: public/lucide-license.txt. */}
-              <a className="hero-action hero-action-experience" href="#workshop" data-appear="fade" data-draft>
+              <a className="hero-action hero-action-experience" href="#one-line" data-appear="fade" data-draft>
                 <span>Explore my world</span>
                 <span className="hero-action-arrow" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m7 7 10 10" /><path d="M17 7v10H7" /></svg>
@@ -83,7 +83,7 @@ export default function Home() {
           </figure>
         </section>
 
-        <VerticalAtelier />
+        <DrawingJourney />
 
         <section id="approach" className="section-space page-width" aria-labelledby="approach-title" data-reveal>
           <div className="perspective-intro" data-appear-group>

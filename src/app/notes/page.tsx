@@ -1,6 +1,6 @@
 import { portfolioPath } from '@/lib/portfolio-path';
 import type { Metadata } from 'next';
-import { footerImageNote, notebookTopics } from '@/content/engineering-notes';
+import { aiDevelopmentNote, footerImageNote, notebookTopics } from '@/content/engineering-notes';
 import styles from './notes.module.css';
 
 const description = 'Things I’ve learned while building software, working with teams, and finding my way into engineering.';
@@ -23,6 +23,13 @@ export default function NotesPage() {
               <span>The footer road <span aria-hidden="true">↗</span></span>
             </a>
           </figure>
+          <a className={styles.sketchLink} href={`${aiDevelopmentNote.href}#retry`}>
+            <svg width="42" height="43" viewBox="0 0 42 43" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M35 16C30 0 6 5 6 22c0 15 19 20 28 8 6-8 0-19-7-15-5 3-1 11 10 4l-5-1m5 1-2 6" />
+              <circle cx="6" cy="22" r="3" fill="currentColor" />
+            </svg>
+            <span>Try the sketch<strong>What should Retry do?</strong></span>
+          </a>
         </header>
         <div className={styles.contents}>
           <h2 id="notebook-contents">Contents</h2>

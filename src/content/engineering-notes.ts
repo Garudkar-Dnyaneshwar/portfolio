@@ -91,6 +91,34 @@ export const autosaveNote = makeEntry(
   'An upload and a text edit can finish in either order. I use one save queue so they can land together while edits from another tab still get conflict protection.',
 );
 
+export const aiIndustryNote = makeEntry(
+  'how-ai-changed-industry',
+  'How AI changed',
+  'the way industries work',
+  'AI can make a first draft quicker to produce. The harder question is which jobs get easier all the way through.',
+);
+
+export const aiDevelopmentNote = makeEntry(
+  'how-ai-changed-software-development',
+  'When writing code',
+  'gets faster',
+  'AI can get me to a working draft sooner. I still judge the change by what it takes to review, release, and support it.',
+);
+
+export const aiManagementNote = makeEntry(
+  'managing-a-team-that-builds-with-ai',
+  'Managing a team',
+  'that builds with AI',
+  'A team can explore more options in less time. I want the reasoning behind the decision to travel with the work.',
+);
+
+export const aiDeliveryNote = makeEntry(
+  'where-ai-helps-delivery-and-growth',
+  'Where AI helps',
+  'delivery and growth',
+  'Time saved on a task matters when it removes a delay customers feel or gives the company room to serve them better.',
+);
+
 const footerComparison = {
   previous: portfolioPath('/images/notes/footer-road-previous.webp'),
   current: portfolioPath('/images/notes/footer-road-current.webp'),
@@ -118,6 +146,11 @@ export const notebookTopics: readonly { id: string; title: string; notes: readon
     id: 'career-and-teams',
     title: 'Career & teams',
     notes: [careerChangeNote, handoffNote, gradualMigrationNote],
+  },
+  {
+    id: 'ai-and-work',
+    title: 'AI & work',
+    notes: [aiIndustryNote, aiDevelopmentNote, aiManagementNote, aiDeliveryNote],
   },
   {
     id: 'software-reliability',

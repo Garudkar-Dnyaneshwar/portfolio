@@ -1540,3 +1540,47 @@ Reference reviewed from the [Analog Chat Panel demo](https://github.com/willdpha
 ## Wireframe hold before content — revision 293
 
 The opening holds the assembled wireframe for about 135 ms before the first live text fades in. The title, description and portrait fill in during the same opening sequence, which now runs for 1.22 seconds after docking. On scroll, each row begins revealing its content 450 ms after its own drawing starts. This leaves a brief hold after the drawing finishes, with the 85 ms row stagger and 1.7 second row track retained.
+
+## AI and work notebook notes — revision 294
+
+The Notebook groups four new articles under **AI & work**. They cover industry adoption, software development, team management, and how delivery improvements can contribute to growth. Each route uses the existing article template with author credit, linked primary research, and previous and next navigation. The examples are illustrative.
+
+The research cross-check uses the revised Census paper, the published teamwork paper’s analysis population, both METR experiment write-ups, and the published support study. The two journal articles link directly to full-text copies from their authors.
+
+Local Chrome at 1440px, iPhone-sized WebKit at 390px, and Chrome at 320px with JavaScript disabled verified the contents jump, all four articles, citation destinations, and return links. Desktop and phone checks also exercised previous and next navigation.
+
+## Retry sketch — revision 295
+
+The open creative brief is scoped to an interactive example in the local draft of “When writing code gets faster” and a native link on the Notebook contents page. At `/notes/how-ai-changed-software-development#retry`, a lost reply leaves job #42 running. Readers can compare starting a second job with recovering the first by its request ID. The paper machine is an illustration of a server that enforces this rule. No actual export, data collection or employer claim is involved.
+
+The server-rendered sketch uses native radio controls, CSS and inline SVG. The dot follows the two drawn paths only after a choice. Switching choices replays both legs. Reduced motion and forced colors show immediate outcomes. Print includes both explanations. The homepage, professional facts and the other articles are preserved.
+
+Local checks on December 12 covered the contents link, both choices, rapid changes, reset, layout stability and Back in Chrome at 1280px, iPhone-sized WebKit at 390px and Chrome at 320px with JavaScript disabled and reduced motion. Desktop checks included keyboard selection, forced colors and print output text. Frame sampling verified both trips on desktop and WebKit. The recording and phone captures in `.local/qa/retry-295/` are for design review until accepted or superseded. Hosted and physical-device review remain separate.
+
+## Notebook text sizing — revision 296
+
+At 320px with the root font size doubled, the contents page measured 329px across and the photo caption spilled past the paper. The four topic links now use two columns or a single column when necessary. The photo can grow with the caption. The index and all four AI articles fit at 320, 390 and 768px in the enlarged-text Chrome check. The full path from the topic to the article, both choices, Reset, Notebook contents and the direct sketch link passed locally in Chrome at 1280px, WebKit at 390px and Chrome at 320px with JavaScript off.
+
+## Anatomy of a click — revision 297
+
+The role timeline already covers the career history. The new homepage drawing at #workshop connects mechanical drafting to six decisions behind a fictional Sales request. The original VerticalAtelier and its scene remain in source and are no longer mounted. A signal pulse replaces the stair drawing. The key opens from a wireframe, supports direct selection and buttons, then assembles for a local simulation of the lost reply and retry for job #42. No real export, model request or customer data is involved. The sample request and Notebook retry sketch remain independent links.
+
+Verified on the actual standalone portfolio at http://127.0.0.1:3175/ via Explore my world and /#workshop. Desktop Chrome 1440×900 and touch WebKit 390×664 covered key and layer selection, timeout, retry and reset. Chromium at 320×568, 768×1024, 870×660 and 1280×800 covered reduced motion, all six choices and wraparound with touch or keyboard. Checked the sample request and the reused-ID path in the linked note. At 390px with JavaScript off the heading and five additional native disclosures were present. The short-screen pass corrected the offscreen explanation and the clipped top layer. Desktop motion capture at 1376×864 and selected stills are in .local/qa/click-297/ for design review until accepted or superseded. Local browser evidence only. No hosted or physical-device verification.
+
+## Four homepage concepts — revision 298
+
+Review arrangement requested December 12. The existing #workshop key stays first. #one-line uses the page dot to draw a serpentine path through six sketches, with an illustrative hand-drawn monogram and a working chart toggle. #glasses lets visitors inspect the same illustrative report from four perspectives. #desk loads the local Three.js model near the viewport with on-demand rendering, seven selectable objects and a whole-desk view. Text and object buttons stay available without WebGL. No decision about which sections to keep permanently has been made.
+
+Checked the actual standalone homepage at http://127.0.0.1:3175/ with Chrome 1440×900 and WebKit 390×664 through the hero, retry, chart, moving lenses and perspectives, camera selections, reset and Experience navigation. Chromium at 320×568, 768×1024 and 1280×800 checked reduced motion, keyboard, width and direct picking for all seven objects. The caliper now has a selection area between its jaws, retested in mobile WebKit as well. Chromium without JavaScript at 390px exposed the seven desk stories and four perspective descriptions. Local comparison video at 1376×944 and selected stills in .local/qa/four-298/ remain for review until the selection is accepted or superseded. No hosted or physical-device verification.
+
+## Export and drawing pair — revision 299
+
+The owner narrowed the comparison to #workshop and #one-line. The glasses and desk sections and their dedicated source are removed. The keycap starts a local example, retries with the original ID and resets. Equivalent buttons also allow a new ID and switching outcomes. Job #42 produces one report, while a new ID starts #43 and produces a second copy. These are illustrative results with no file transfer. Layer selection survives reset. Six numbered sketches now tell a first-person story. The page dot triggers the details at measured stroke entrances, including when the grid changes direction. Ordinary scrolling and the accessible chart toggle remain available.
+
+Local standalone homepage at http://127.0.0.1:3175/ with no account or backend. Chrome 1440×900 light and touch WebKit 390×664 dark covered Explore my world, pressing the cap, both results, reset, Team selection, chart, six scroll milestones, reverse to zero and navigation to Experience. Chromium 320×568, 768×1024, 870×700 and 1280×700 covered reduced motion, keyboard layer selection and wrap, retry choices, reset and chart. Verified the sample request and retry note destinations. Chromium 390×800 without scripts exposed the five additional disclosures and all six captions. The 1376×944 recording and selected stills in .local/qa/pair-299/ are for comparison until accepted or superseded. No hosted or physical-device verification or final selection implied.
+
+## Drawing selection — revision 300
+
+The owner selected the six-sketch drawing. The hero now leads straight to #one-line, followed by Approach. The Export demo, its dedicated code and its keypress stroke are removed. The footer and the mechanical engineering note point to the drawing. The design note describes the selected artwork. Old #workshop bookmarks resolve to its header. The separate Notebook retry example remains available.
+
+Standalone localhost at http://127.0.0.1:3175/ with no account or backend. Desktop Chrome 1440×900 light and touch WebKit 390×664 dark covered hero navigation, six scroll milestones, chart toggle, Experience and footer return with chart state retained. Chromium reduced motion at 320×568, 768×800 and 1280×800 covered old bookmarks, the Notebook return link and keyboard chart activation. Local screenshots in .local/qa/journey-300/ are retained until review or replacement. No hosted or hardware test.
