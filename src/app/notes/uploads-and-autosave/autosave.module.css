@@ -1,0 +1,18 @@
+.draft { --answer-delay: 710ms; }
+.old { color: var(--pencil); }
+.old, .print, .draft:has([value="replace"]:checked) .current { display: none; }
+.draft:has(:checked) .print, .draft:has([value="replace"]:checked) .old { display: inline; }
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .draft:has([value="replace"]:checked) .print { animation: overwrite 700ms both; }
+  .draft:has([value="attach"]:checked) .print { animation: attach 700ms both; }
+  .old { animation: write 340ms 440ms both; }
+}
+@keyframes overwrite {
+  from { opacity: 0; transform: translate(-302px, -39px); }
+  50% { transform: translate(-145px, -65px) rotate(-4deg); }
+}
+@keyframes attach {
+  from { opacity: 0; transform: translate(-302px, -39px); }
+  50% { transform: translate(-145px, -65px); }
+}
+@keyframes write { from { clip-path: inset(0 100% 0 0); } }

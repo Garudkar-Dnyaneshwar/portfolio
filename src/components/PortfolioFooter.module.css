@@ -68,6 +68,9 @@
   color: var(--text);
 }
 
+.social .craft { margin-inline-end:auto; color:var(--muted); text-decoration:underline; text-underline-offset:5px; }
+@media (max-width:420px) { .social .craft { flex-basis:100%; } }
+
 .social svg {
   width: 32px;
   height: 32px;

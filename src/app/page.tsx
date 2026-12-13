@@ -1,3 +1,5 @@
+import { RetrySketch } from './notes/how-ai-changed-software-development/RetrySketch';
+import { aiDevelopmentNote } from '@/content/engineering-notes';
 import { LineArrow } from '@/components/LineArrow';
 import { portfolioPath } from '@/lib/portfolio-path';
 import { homepageOpeningInit } from '@/lib/homepageOpening';
@@ -25,6 +27,11 @@ function CareerRole({ job, index }: { job: typeof profile.experience[number]; in
         <h3 data-appear="heading" data-draft>{job.title}</h3>
         <p className="role-dates" data-appear="copy" data-draft>{job.from} - {job.to}</p>
         {job.story && <p className="role-story" data-appear="copy" data-draft>{job.story}</p>}
+        {index === 0 && (
+          <a className={styles.workLink} href={portfolioPath('/work/internal-tools')} data-appear="fade" data-draft>
+            How the tool works <span aria-hidden="true"><LineArrow /></span>
+          </a>
+        )}
       </div>
     </li>
   );
@@ -58,11 +65,11 @@ export default function Home() {
               <span className="hero-statement-middle">is how I see</span>{' '}
               <span className="hero-statement-world">the world.</span>
             </p>
-            <p className="hero-description" data-appear="copy" data-appear-delay="180" data-draft>I build software and help teams decide what’s worth building and how to deliver it.</p>
+            <p className="hero-description" data-appear="copy" data-appear-delay="180" data-draft>I lead development, design and support at Relfor Labs. I also build the tools we use to plan delivery.</p>
             <div className="hero-actions" data-appear-group>
               {/* Lucide arrow-down-right / file-text; notices: public/lucide-license.txt. */}
               <a className="hero-action hero-action-experience" href="#one-line" data-appear="fade" data-draft>
-                <span>Explore my world</span>
+                <span>Trace my journey</span>
                 <span className="hero-action-arrow" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m7 7 10 10" /><path d="M17 7v10H7" /></svg>
                 </span>
@@ -86,13 +93,16 @@ export default function Home() {
         <DrawingJourney />
 
         <section id="approach" className="section-space page-width" aria-labelledby="approach-title" data-reveal>
-          <div className="perspective-intro" data-appear-group>
-            <p className="chapter-label folio-note" data-appear="fade" data-draft>Approach</p>
-            <h2 id="approach-title" data-appear="heading" data-draft>Start with <span>the problem.</span></h2>
-            <p data-appear="copy" data-draft>I trace where work gets stuck and agree with the team on what needs to change.</p>
+          <div className={styles.approach}>
+            <div className="perspective-intro" data-appear-group>
+              <p className="chapter-label folio-note" data-appear="fade" data-draft>Approach · Fictional example</p>
+              <h2 id="approach-title" data-appear="heading" data-draft>Start with <span>the problem.</span></h2>
+              <p id="timeout" data-appear="copy" data-draft>Sales needs a monthly CSV. The export starts, but the browser never gets a reply. If someone clicks Retry, how do we avoid creating two files?</p>
+            </div>
+            <RetrySketch embedded />
             <div className={styles.approachLinks} data-appear-group>
-              <a className="perspective-career" href={portfolioPath('/work/internal-tools')} data-appear="fade" data-draft>Internal tools <span aria-hidden="true"><LineArrow /></span></a>
-              <a className="perspective-career" href={portfolioPath('/notes')} data-appear="fade" data-draft>Notebook <span aria-hidden="true"><LineArrow /></span></a>
+              <a className="perspective-career" href={portfolioPath('/work/internal-tools#sample-request')} data-appear="fade" data-draft>See the request <span aria-hidden="true"><LineArrow /></span></a>
+              <a className="perspective-career" href={aiDevelopmentNote.href} data-appear="fade" data-draft>Read my review notes <span aria-hidden="true"><LineArrow /></span></a>
             </div>
           </div>
         </section>

@@ -1,3 +1,4 @@
+import { DeliverySketch } from './DeliverySketch';
 import type { Metadata } from 'next';
 import { aiDeliveryNote as note } from '@/content/engineering-notes';
 import { NotebookArticle } from '../NotebookArticle';
@@ -7,7 +8,7 @@ export const metadata: Metadata = { title: note.title, description: note.summary
 
 export default function AiDeliveryNote() {
   return (
-    <NotebookArticle note={note}>
+    <NotebookArticle note={note} illustration={<DeliverySketch />}>
       <section aria-labelledby="delay">
         <h2 id="delay">Start with a delay a customer can feel</h2>
         <p>Imagine a new customer gets stuck during setup and waits for a support reply. I’d test whether an assistant can find the relevant instructions and draft a reply for the support team to verify. If customers get a correct answer sooner, that’s a delivery improvement. If more of them then finish setup and keep using the product, we have a reason to investigate a growth effect.</p>

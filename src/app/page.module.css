@@ -1,7 +1,7 @@
 /* One spatial language: open frames, changing planes, native reading. */
 .openingVeil, .openingPulse { display: none; }
 @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  :global(html[data-homepage-opening]:not([data-motion='reduced'])) .openingVeil {
+  :global(html[data-homepage-opening]:not([data-motion='reduced'], [data-homepage-opening='brief'])) .openingVeil {
     display: block;
     position: fixed;
     z-index: 80;
@@ -32,7 +32,9 @@
     overflow: hidden;
     background:
       repeating-linear-gradient(transparent 0 3px, rgb(4 12 17 / .24) 3px 4px),
-      radial-gradient(ellipse at 75% 23%, rgb(201 255 255 / .44), transparent 50%),
+      radial-gradient(ellipse 11% 17% at 72% 52%, #eaffff, transparent 90%),
+      radial-gradient(ellipse 24% 12% at 33% 81%, rgb(114 246 255 / .48), transparent),
+      radial-gradient(ellipse at 75% 38%, rgb(201 255 255 / .5), transparent 50%),
       linear-gradient(110deg, var(--opening-fringe), transparent 21%),
       linear-gradient(155deg, #14252b, color-mix(in srgb, var(--opening-ink) 59%, #14252b) 49%, #14252b);
   }
@@ -139,15 +141,21 @@
 /* Opening: one title composition. The frame turns; the links stay still. */
 .page > :global(.hero) { grid-template-columns:1.3fr 1fr; gap:28px 40px; align-items:center; padding-block:32px calc(48px + var(--page-section-extra)); min-height:0; }
 .page :global(.hero-identity) { grid-column:1/-1; display:flex; justify-content:space-between; align-items:center; gap:24px; padding-bottom:24px; border-bottom:1px solid var(--grid-rule); }
-.page :global(.hero h1) { font-size:18px; font-weight:500; line-height:1.4; white-space:normal; letter-spacing:-.025em; }
-.page :global(.hero-role) { margin:0; display:flex; align-items:center; flex-wrap:wrap; gap:6px 20px; font-size:13px; color:var(--accent); }
-.page :global(.hero-tenure) { color:var(--muted); font-size:12px; }
+.page :global(.hero h1) { font-size:clamp(1.25rem,1.7vw,1.5rem); font-weight:550; line-height:1.4; white-space:normal; letter-spacing:-.025em; }
+.page :global(.hero-role) { margin:0; display:flex; align-items:center; flex-wrap:wrap; gap:6px 20px; flex:1; font-size:1rem; color:var(--accent); }
+.page :global(.hero-tenure) { color:var(--muted); font-size:.875rem; }
+@media(min-width:801px) {
+  .page :global(.hero-tenure) { margin-inline-start:auto; }
+}
+.workLink { display:inline-flex; min-height:44px; gap:10px; align-items:center; color:var(--accent); font-size:.9375rem; text-decoration:underline; text-underline-offset:5px; }
+.workLink:hover { color:var(--text); }
+.workLink:focus-visible { outline-offset:0; padding-inline:5px; margin-inline:-5px; }
 .page :global(.hero-copy) { position:relative; z-index:2; min-width:0; }
 .page :global(.hero-statement) { font-size:clamp(2.75rem,6.35vw,6rem); line-height:.96; letter-spacing:-.075em; font-weight:520; margin:12px 0 0; overflow-wrap:anywhere; }
 .page :global(.hero-statement > span) { display:block; }
 .page :global(.hero-statement-middle) { margin-top:6px; color:var(--muted); font-size:.82em; letter-spacing:-.065em; }
 .page :global(.hero-statement-world) { font-size:1.38em; color:var(--accent); }
-.page :global(.hero-description) { margin-top:24px; max-width:44ch; font-size:clamp(1rem,1.25vw,1.125rem); line-height:1.6; text-wrap:pretty; color:var(--muted); }
+.page :global(.hero-description) { margin-top:24px; max-width:49ch; font-size:clamp(1rem,1.25vw,1.125rem); line-height:1.6; text-wrap:balance; color:var(--muted); }
 .page :global(.hero-actions) { margin-top:22px; }
 .page :global(.hero-location) { font-size:12px; margin-top:20px; }
 .page :global(.hero-portrait) { width:100%; max-width:440px; justify-self:end; margin:0; padding:24px 16px 0; min-width:0; }
@@ -168,7 +176,18 @@
 .page :global(.perspective-intro h2) { font-size:clamp(44px,6vw,84px); }
 .page :global(.perspective-intro h2 span) { color:var(--accent); }
 .page :global(.perspective-intro > p:not(.folio-note)) { max-width:64ch; font-size:16px; }
-.approachLinks { display:flex; flex-wrap:wrap; gap:0 24px; }
+.approach { display:grid; gap:20px; }
+.approachLinks { display:flex; flex-wrap:wrap; gap:0 20px; justify-content:center; }
+.approachLinks a { margin-top:0; gap:10px; }
+.approachLinks a:hover { color:var(--accent); }
+@media(min-width:801px) {
+  .approach { grid-template-columns:1fr 1fr; gap:14px 5%; }
+  .approach :global(.perspective-intro) { align-self:end; }
+  .approach > form { grid-area:1 / 2 / 3; align-self:center; }
+  .approachLinks { align-self:start; justify-content:flex-start; }
+  .approach h2 span { display:block; }
+  .page .approach :global(.perspective-intro > p:not(.folio-note)) { max-width:43ch; font-size:clamp(1rem,1.25vw,1.125rem); }
+}
 .page > :global(#capabilities) :global(h2) { font-size:clamp(2.125rem,3.6vw,3.25rem); letter-spacing:-.05em; }
 .page :global(.engineering-focus) { margin-top:28px; }
 .page :global(.focus-support) { gap:0; border-top:1px solid var(--grid-rule); }
@@ -220,30 +239,33 @@
   .page :global(.portrait-backdrop) { inset:8% 7% 2%; transform:rotate(-5deg); }
   .page > :global(#about) { grid-template-columns:1fr; gap:28px; }
   .page > :global(#about) :global(h2) { font-size:var(--type-phone-section); }
-  .page :global(.background-path) { padding-inline-start:12px; }
-  .page :global(.background-step)::after { left:-1px; top:27.5px; }
+  /* The vertical milestones sit on the page gutter, including before hydration. */
+  .page :global(.background-path) { margin-inline-start:calc(var(--grid-edge) - max(20px, 3vw)); }
+  .page :global(.background-step) { border-left:0; }
+  .page :global(.background-step)::before { left:0; transform:translateX(-50%); }
+  .page :global(.background-step)::after { display:none; }
   .page :global(.folio-note) { margin-bottom:18px; font-size:.875rem; }
   .page :global(.section-intro > p:not(.folio-note)) { margin-top:16px; }
   .page :global(.experience-layout) { margin-top:32px; }
 }
 /* Pair the chapter premise with its explanation on wider reading surfaces. */
 @media (min-width: 960px) {
-  .page :is(:global(.perspective-intro), :global(.about-copy)) {
+  .page :global(.about-copy) {
     display: grid;
     grid-template-columns: var(--milestone-columns);
     column-gap: var(--milestone-gap);
     align-items: start;
   }
-  .page :is(:global(.perspective-intro), :global(.about-copy)) > :global(.folio-note) {
+  .page :global(.about-copy) > :global(.folio-note) {
     grid-column: 1 / -1;
   }
-  .page :is(:global(.perspective-intro), :global(.about-copy)) h2 {
+  .page :global(.about-copy) h2 {
     grid-column: 1 / span 2;
     grid-row: 2 / span 2;
     margin-top: 0;
     text-wrap: balance;
   }
-  .page :global(.perspective-intro > p:not(.folio-note)), .page .backgroundContext {
+  .page .backgroundContext {
     grid-column: 3;
     margin-top: .25em;
     max-width: 42ch;
@@ -251,8 +273,7 @@
     line-height: 1.6;
     text-wrap: pretty;
   }
-  .approachLinks { grid-column: 3; }
-  .approachLinks a { margin-top: 12px; }
+
 }
 
 /* View timelines animate only contained decorative art; unsupported browsers

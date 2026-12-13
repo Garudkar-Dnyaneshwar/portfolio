@@ -1,3 +1,4 @@
+import { AutosaveSketch } from './AutosaveSketch';
 import type { Metadata } from 'next';
 import { autosaveNote as note } from '@/content/engineering-notes';
 import { NotebookArticle } from '../NotebookArticle';
@@ -7,7 +8,7 @@ export const metadata: Metadata = { title: note.title, description: note.summary
 
 export default function AutosaveNote() {
   return (
-    <NotebookArticle note={note}>
+    <NotebookArticle note={note} illustration={<AutosaveSketch />}>
       <section aria-labelledby="two-actions">
         <h2 id="two-actions">Two actions, one draft</h2>
         <p>Imagine attaching a photo to a draft and editing the title while it uploads. Autosave can commit the title first. If the upload finishes with a snapshot taken before that edit, its save can conflict with the editor’s own work. An unconditional retry could overwrite the newer title.</p>

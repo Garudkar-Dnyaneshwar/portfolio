@@ -70,15 +70,15 @@ export const profile = {
     },
     {
       title: 'Project Lead', from: 'February 2023', to: 'May 2026', year: '2023',
-      story: 'Moved from senior product development into leading software projects.',
+      story: 'I moved from building features to leading projects. One question I ask now is “What can we leave out and still solve the problem?”',
     },
     {
       title: 'Senior Product Developer', from: 'January 2022', to: 'February 2023', year: '2022',
-      story: 'Across my senior roles, I documented client requirements and worked with designers to turn wireframes into working interfaces.',
+      story: 'My work across both senior roles included documenting client needs and turning wireframes into working interfaces with designers.',
     },
     {
       title: 'Senior Software Engineer', from: 'September 2021', to: 'January 2022', year: '2021',
-      story: 'Across my senior roles, I co-designed a digital catalog’s architecture and led frontend development on an admin dashboard.',
+      story: 'Between 2021 and 2023, I co-designed a digital catalog’s architecture and led frontend development on an admin dashboard.',
     },
     {
       title: 'Associate Product Developer', from: 'April 2019', to: 'September 2021', year: '2019',

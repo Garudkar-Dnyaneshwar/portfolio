@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
-import Script from 'next/script';
 import './globals.css';
 import './themes.css';
 import './riso.css';
@@ -43,9 +42,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={inter.variable} data-scroll-behavior="smooth" data-theme="dark" data-palette={defaultPalette} suppressHydrationWarning>
+      <head>
+        {/* Resolve the paper and ink before first paint, even while Next loads. */}
+        <script id="portfolio-theme-init" dangerouslySetInnerHTML={{ __html: appearanceInit }} />
+      </head>
       <body>
-        {/* Next owns initialization before hydration, including client recovery. */}
-        <Script id="portfolio-theme-init" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: appearanceInit }} />
         <a className="skip-link" href="#main">Skip to content</a>
         {children}
         <PortfolioAnalytics />

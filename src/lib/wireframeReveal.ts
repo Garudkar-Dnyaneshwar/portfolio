@@ -264,7 +264,7 @@ export function drawWireframeRow(row: HTMLElement, delay: number, onFinish: () =
   };
 }
 
-export function drawWireframeHero(host: HTMLElement, rows: HTMLElement[], onFinish: () => void) {
+export function drawWireframeHero(host: HTMLElement, rows: HTMLElement[], onFinish: () => void, brief = false) {
   host.dataset.wireframeActive = '';
   const ink = createInk(host, host.getBoundingClientRect(), 'hero');
   const { svg, origin, stroke, animations } = ink;
@@ -349,6 +349,10 @@ export function drawWireframeHero(host: HTMLElement, rows: HTMLElement[], onFini
     { opacity: 1, offset: 830 / heroDuration },
     { opacity: 0 },
   ], { duration: heroDuration, fill: 'both' });
+  if (brief) {
+    // Keep the wave, type, drawing and final fill on one clock.
+    for (const animation of [...animations, dissolve]) animation.playbackRate = 2;
+  }
   const finish = () => {
     dissolve.onfinish = null;
     dissolve.cancel();

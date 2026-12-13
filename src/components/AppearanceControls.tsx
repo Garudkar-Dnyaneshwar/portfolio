@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { defaultPalette, isPalette, palettes, rememberSettledPalette, tabPaletteKey, type Palette } from '@/lib/appearance';
-import { hapticPreference, supportsHaptics } from '@/lib/haptics';
-import { playHomepageOpening } from '@/lib/homepageOpening';
+import { openingMotion, playHomepageOpening } from '@/lib/homepageOpening';
 import { DinosaurArtwork, DinosaurCompanion } from './DinosaurCompanion';
 import styles from './AppearanceControls.module.css';
 
@@ -60,8 +59,8 @@ export function AppearanceControls({ companion = false }: { companion?: boolean 
 
   useEffect(() => {
     if (!companion) return;
-    const media = hapticPreference();
-    const sync = () => setReplayAvailable(supportsHaptics());
+    const media = matchMedia(openingMotion);
+    const sync = () => setReplayAvailable(media.matches && document.documentElement.dataset.motion !== 'reduced');
     sync();
     media.addEventListener('change', sync);
     return () => {
@@ -71,7 +70,7 @@ export function AppearanceControls({ companion = false }: { companion?: boolean 
   }, [companion]);
 
   const replayOpening = () => {
-    if (!supportsHaptics() || stopReplay.current) return;
+    if (!replayAvailable || stopReplay.current) return;
     if (picker.current) picker.current.open = false;
     trigger.current?.focus({ preventScroll: true });
     stopReplay.current = playHomepageOpening(() => { stopReplay.current = undefined; }, true);

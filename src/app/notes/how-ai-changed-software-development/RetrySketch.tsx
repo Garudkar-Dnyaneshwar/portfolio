@@ -1,3 +1,4 @@
+import { NotebookSketch } from '../NotebookSketch';
 import styles from './retry.module.css';
 
 function Sheet({ number, duplicate = false }: { number: number; duplicate?: boolean }) {
@@ -26,10 +27,16 @@ function Exchange({ fresh }: { fresh: boolean }) {
   );
 }
 
-function ExportMachine() {
+export function RetrySketch({ embedded = false }: { embedded?: boolean }) {
   return (
-    <svg className={styles.drawing} aria-hidden="true" viewBox="0 0 540 202" fill="none"
-      stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+    <NotebookSketch id="retry" className={styles.sketch} embedded={embedded}
+      title="What should Retry do?"
+      scenario="Your CSV export started, but the reply never reached your browser."
+      prompt="Try both choices and watch the paper."
+      choices={[
+        { value: 'new', label: 'Send a new ID', result: <><strong>Two exports.</strong> Job #42 is still running. The new ID starts job #43 for the same file.</> },
+        { value: 'same', label: 'Reuse the ID', result: <><strong>One export.</strong> The server recognizes the request ID and returns the status of job #42.</> },
+      ]}>
       <path d={requestPath} strokeDasharray="5 7" />
       <path d={replyPath} strokeDasharray="4 7" />
       <path d="m164 119-12 6 10 9m188-42 12 8-13 7" />
@@ -65,26 +72,6 @@ function ExportMachine() {
         <path d="M490 111v10m0 10v10m-15-15h10m10 0h10" />
       </g>
       <path d="m357 70-10-6m23-5-6-11m146 12 5-11m-1 21 11-5" />
-    </svg>
-  );
-}
-
-export function RetrySketch() {
-  return (
-    <form className={styles.sketch} id="retry" aria-labelledby="retry-title">
-      <h2 id="retry-title">What should Retry do?</h2>
-      <p id="timeout">Your CSV export started, but the reply never reached your browser.</p>
-      <ExportMachine />
-      <div role="radiogroup" aria-labelledby="retry-title" aria-describedby="timeout" className={styles.choices}>
-        <label><input type="radio" name="retry" value="new" />Send a new ID</label>
-        <label><input type="radio" name="retry" value="same" />Reuse the ID</label>
-      </div>
-      <div className={styles.result} role="status" aria-atomic="true">
-        <p className={styles.prompt}>Try both choices and watch the paper.</p>
-        <p className={styles.two}><strong>Two exports.</strong> Job #42 is still running. The new ID starts job #43 for the same file.</p>
-        <p className={styles.one}><strong>One export.</strong> The server recognizes the request ID and returns the status of job #42.</p>
-      </div>
-      <button type="reset" className={styles.reset}>Reset sketch</button>
-    </form>
+    </NotebookSketch>
   );
 }

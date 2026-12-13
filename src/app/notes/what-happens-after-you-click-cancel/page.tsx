@@ -1,3 +1,4 @@
+import { CancelSketch } from './CancelSketch';
 import type { Metadata } from 'next';
 import { cancellationNote as note } from '@/content/engineering-notes';
 import { NotebookArticle } from '../NotebookArticle';
@@ -7,7 +8,7 @@ export const metadata: Metadata = { title: note.title, description: note.summary
 
 export default function CancellationNote() {
   return (
-    <NotebookArticle note={note}>
+    <NotebookArticle note={note} illustration={<CancelSketch />}>
       <section aria-labelledby="ask-the-worker">
         <h2 id="ask-the-worker">I follow the click to the worker</h2>
         <p>When I review a background job, I want to know what happens after the person clicks Cancel. Take a slow report export. The screen can acknowledge the request while the worker is still writing a batch of rows. Showing “Cancelling” gives the person an honest update while the export reaches a point where it can stop.</p>

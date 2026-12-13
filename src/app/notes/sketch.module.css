@@ -1,0 +1,164 @@
+.sketch {
+  --pen: color-mix(in srgb, var(--accent) 32%, #1b241b);
+  --sheet: color-mix(in srgb, var(--paper-light) 70%, white);
+  --shade: color-mix(in srgb, var(--pen) 17%, var(--sheet));
+  --graph: color-mix(in srgb, var(--pen) 7%, transparent);
+  --pencil: #9a3d27;
+  position: relative;
+  margin: 6px 0 clamp(32px, 5vw, 52px);
+  padding: clamp(19px, 3vw, 30px) clamp(12px, 3vw, 32px) 18px;
+  background:
+    linear-gradient(var(--graph) 1px, transparent 1px) center / 18px 18px,
+    linear-gradient(90deg, var(--graph) 1px, transparent 1px) center / 18px 18px,
+    var(--sheet);
+  box-shadow: 0 1px 1px #55321526, 1px 6px 12px -5px #55321538;
+  text-align: center;
+  scroll-margin-top: 20px;
+}
+
+.sketch::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 22%;
+  height: 19px;
+  background: #d9bd7d73;
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+.sketch h2 {
+  color: var(--pen);
+  font: 400 clamp(28px, 3vw, 38px)/1.2 var(--notebook-hand);
+}
+
+.sketch p { font-size: .9375rem; line-height: 1.5; text-wrap: pretty; }
+.sketch > p { margin: 6px auto 0; text-wrap: balance; }
+
+.drawing {
+  display: block;
+  width: min(100%, 490px);
+  margin: 12px auto 15px;
+  color: var(--pen);
+}
+.drawing text { font: 26px var(--notebook-hand); fill: currentColor; stroke: none; }
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 432px;
+  margin-inline: auto;
+}
+
+.choices label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 8px;
+  color: var(--pen);
+  border: 1.5px solid;
+  border-radius: 4px 7px 3px 6px;
+  background: var(--sheet);
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+  cursor: pointer;
+}
+.choices input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  color: inherit;
+  cursor: inherit;
+}
+.choices input:checked { background: radial-gradient(circle, currentColor 42%, transparent 46%); }
+.choices label:hover { background: var(--shade); }
+.choices label:has(:checked) { background: var(--pen); color: var(--sheet); border-color: var(--pen); }
+.choices label:has(:focus-visible), .actions button:focus-visible { outline: 2px solid var(--pen); outline-offset: 3px; }
+
+.result { display: grid; align-items: center; margin: 14px auto 0; max-width: 51ch; }
+.result p { grid-area: 1 / 1; }
+.result .first strong { color: var(--pencil); }
+.result strong { font-weight: 650; }
+.result .prompt { color: var(--pen); font: 400 1.35rem/1.2 var(--notebook-hand); }
+.first, .second, .sketch:has(:checked) .prompt { visibility: hidden; }
+.sketch:has(label:first-child input:checked) .first,
+.sketch:has(label:last-child input:checked) .second { visibility: visible; }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 6px;
+  margin-bottom: -9px;
+}
+.actions :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  border: none;
+  background: none;
+  color: var(--pen);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  font-size: .85rem;
+}
+
+/* The same exercise is drawn directly on the homepage, in the active palette. */
+.sketch[data-embedded] {
+  --pen: var(--text);
+  --pencil: var(--accent);
+  --sheet: var(--backdrop-paper);
+  --shade: color-mix(in srgb, var(--accent) 12%, var(--sheet));
+  --notebook-hand: var(--font-body);
+  background: none;
+  padding: 0;
+  margin: 0 auto;
+  width: min(100%, 490px);
+  box-shadow: none;
+}
+.sketch[data-embedded]::before { display: none; }
+.sketch[data-embedded] h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 540; letter-spacing: -.03em; }
+.sketch[data-embedded] .drawing { color: var(--accent); max-width: 390px; }
+.sketch[data-embedded] .prompt { font: inherit; color: var(--muted); }
+.sketch[data-embedded] .choices label { border-radius: var(--radius-control); }
+.sketch[data-embedded] .choices label:has(:checked) { --pen: var(--accent); }
+.sketch[data-embedded] .actions { margin-bottom: 0; }
+.sketch[data-embedded] .actions button { color: var(--muted); }
+
+@media (max-width: 520px) {
+  .choices { gap: 7px; }
+  .choices label { font-size: .875rem; padding: 7px 4px; gap: 4px; }
+  .drawing text { font-size: 29px; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .sketch:has(label:first-child input:checked) .first,
+  .sketch:has(label:last-child input:checked) .second { animation: show 250ms var(--answer-delay, 480ms) both; }
+}
+
+@keyframes show { from { opacity: 0; } }
+
+@media print, (forced-colors: active) {
+  .sketch { background: none; box-shadow: none; break-inside: avoid; }
+  .sketch::before { display: none; }
+}
+@media print {
+  .choices, .actions, .result .prompt { display: none; }
+  .result { display: block; }
+  .sketch .result p { visibility: visible; }
+  .drawing { display: none; }
+}
+@media (forced-colors: active) {
+  .choices input { appearance: auto; }
+  .drawing { color: CanvasText; --sheet: Canvas; --shade: Canvas; }
+  .drawing text { fill: CanvasText; }
+}

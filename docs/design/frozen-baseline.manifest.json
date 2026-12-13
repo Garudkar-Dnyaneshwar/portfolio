@@ -162,9 +162,9 @@
     "scripts/generate-resume.mjs": "7a2f2086217126877a91e6a6fcfff1e9a18df5b70754ebf84a394757c366a67d",
     "scripts/generate-resume.py": "1aed54dd9d4d3389003ddf142e4d8c29438a3c0e4f50a307c672fa5bd76cb6a8",
     "scripts/verify-freeze.mjs": "d3be2d5d49ee0457278a72df221a4b6d12ca3695b8f92db63c2316610fee3662",
-    "src/app/globals.css": "5332103b71f87c9aa3ce444f92b4678960761a85baa422cbce77b15d26be09f2",
+    "src/app/globals.css": "b2520ee2e3a137ffe565bb3e8e35625ffacafe1440fd571fc878a43769c171b1",
     "src/app/icon.png/route.tsx": "6fff644657d3e58c5544b8fb66bb489aecb762174c174f3938f2050cbc03095a",
-    "src/app/layout.tsx": "8993c95a8cd3f4644b084c2158afc3b0366fa86cef6fc47aad5368c1d1aaad8d",
+    "src/app/layout.tsx": "d0a69762df438f49b268361a5fcb62c2a104360c4ea0f77bbc719244e2f9e37e",
     "src/app/not-found.tsx": "c618530a228a504fad36aabd54536d462bcc93efc2c109508681b3eb5044968f",
     "src/app/notes/NotebookArticle.tsx": "8bae0754da68daffdf738179f9e4b6fec5f41af7200932cd492dd6344b6bdca3",
     "src/app/notes/can-i-restore-this-backup/page.tsx": "f9acb32d7db49e4b56fcfcbc85f1fcfc14d77270ccbe592f472363bc85635762",
@@ -177,24 +177,24 @@
     "src/app/notes/layout.tsx": "e86d3495da9f6e48845e6e2617a972ae199ef9715b58687a62cbb333055ffdef",
     "src/app/notes/managing-a-team-that-builds-with-ai/page.tsx": "2807ee91ca6665620177c9c81b279c54713090ceb628f86016553882c7fd29b6",
     "src/app/notes/moving-to-react-one-screen-at-a-time/page.tsx": "b229be3282a2f3f1dd481024d6ca0fa5b57c778cca1484a6b425a1645eaaa0ad",
-    "src/app/notes/notes.module.css": "e378ef9c40b0be2aba585f871f9e3179b3f511f17fb90ee286f072e96495523c",
-    "src/app/notes/page.tsx": "7488f0214890bf4f84ee163d960167f9973e96b25e7ab7825dc39efb75483e6b",
+    "src/app/notes/notes.module.css": "bfff056d00f98f931066f496b954f928077aba78241de8ef99700276f781cc6f",
+    "src/app/notes/page.tsx": "3441c2d4630a38a4027bbcdd987ff85e5a93f0713b14759b5d374e2625b698b8",
     "src/app/notes/start-with-the-handoff/page.tsx": "cb39ce2698277c70a61262eed36b3a8c3f1661c891d83819033bc017f7d63971",
     "src/app/notes/the-request-timed-out/page.tsx": "994c347985d37a6edc3f63b0670b067e8e08fe2431feca2dc7e671498a210b07",
     "src/app/notes/upgrading-an-image-without-moving-the-animation/page.tsx": "ebd59dd38ae39da8c6a22eb2eaadc28d88f1dec620f173457a7b4387756a2281",
-    "src/app/notes/uploads-and-autosave/page.tsx": "609a4e22c1084439d201b5449a1b71422827ef2de592938bcb12eed74843532f",
-    "src/app/notes/what-happens-after-you-click-cancel/page.tsx": "319e2531f5f0906891258c7d2d063bd568359c1b38eb976aec2680e698d283aa",
-    "src/app/notes/where-ai-helps-delivery-and-growth/page.tsx": "e04751815dac415089dfd74c2c55729179340b1bd5a4cbf07dd3202a2769781d",
+    "src/app/notes/uploads-and-autosave/page.tsx": "3bb9d431ee009be5eb80042cee56dd4b5b51699282531cd69c278c797310d3ac",
+    "src/app/notes/what-happens-after-you-click-cancel/page.tsx": "d6b4e718f100b1ff14e71c356af41e74b4de814b9855e3f7020074ff75545567",
+    "src/app/notes/where-ai-helps-delivery-and-growth/page.tsx": "8c59a97071947a3f61d0f06738d0f34d7cbd565791dbc6a4df712064a8d075be",
     "src/app/opengraph-image.png/route.tsx": "7b0b3eb1b6c7e668c0114ce62d39a047cffeac6e58c6c614520a2f1976e3b3d5",
-    "src/app/page.module.css": "37949e8e85e37303779f69723426f275abaea09a5c0dc8fdbb17955a548b50d9",
-    "src/app/page.tsx": "6e61379399ccd423497956a096e4945de1208b5803671fd4a7b387b8609165f1",
+    "src/app/page.module.css": "0edd27a551e1f4ed84aa2b97de84d20a018c7eccca3c3e00a8290dccbade1768",
+    "src/app/page.tsx": "a8633e94da3473141ff3453223322191dc2a6c79475dbd4fb420b445ffa27181",
     "src/app/resume/page.tsx": "c9d1fa840ee8bf19ac7d09b842e18692681198024b4473cbb8776786a1d9179b",
     "src/app/riso.css": "7515d62af979bfe43b7e84af3ef6bc65ae2923a9a8f051d6327f219afec60232",
     "src/app/themes.css": "d36a9c32f842d27c7bb10db2595610278074e05a4ae0668b049cfbbd9ca6f201",
-    "src/app/work/internal-tools/case.module.css": "b5acea6872ce744aa5bc1182ce07da9adacf1494ce232359c1bcaf7564386267",
-    "src/app/work/internal-tools/page.tsx": "f39954e9e054055b34ecc03ac8211b9a26ac0884cb03b23b8f3ee466f0704aa1",
+    "src/app/work/internal-tools/case.module.css": "9c55f866c04d3ef7b99a8b40cb2aee6983285e4a1cce73b2ae6b09e26d353fce",
+    "src/app/work/internal-tools/page.tsx": "5f3a67e5eb495f20cd128952795a9607995bf68b3d0677aa32f045c040ba13a1",
     "src/components/AppearanceControls.module.css": "88b8bdf8cd8997a06b945cefdd1b30f0f30414593a8dd427305a20eec76d4fcb",
-    "src/components/AppearanceControls.tsx": "bf292dcc0fdfc5381432b9e49bc35e8d7da03a8c8743dba29d118c431ec5bbf3",
+    "src/components/AppearanceControls.tsx": "c5bdbe457592b69a984604eb5c2cf062a7ea123d8215423e0cfc7fe4bf39f3de",
     "src/components/CapabilityExplorer.tsx": "cc8c49d828cab1a0532a549185ea8de3277514373bff21a808e19dfce4428677",
     "src/components/CareerVillage.module.css": "8b237b052713f82977c86f3da65af06ade00cadbfd3756d4e5e772f69297f670",
     "src/components/CareerVillage.tsx": "6ca8ea1f104f93bcfec77516ad0c0b840a4ea7c1dc2633e4364ffb43f88c00f6",
@@ -203,29 +203,29 @@
     "src/components/DinosaurCompanion.module.css": "e75908f168794b79cdcab374635bad0093ab24926349424257a61b731e45a31e",
     "src/components/DinosaurCompanion.tsx": "7d5a0a044220f433af8f8fe7da11c2a4da8cea83df2388f5c69ee75f5771634e",
     "src/components/EngineeringDiagrams.tsx": "59057560da3ca22125de5622282b6747bf0066359260052763bcd0e68950981b",
-    "src/components/EngineeringFocus.module.css": "40f8e18d6a1a26025a9970e06e1f527d219d97809cb90d74abd6e45620a02635",
-    "src/components/EngineeringFocus.tsx": "3d03dae94c34bbf72f55c6c5bddb026164b0a5c46bb889b7d26aee7ed69c603c",
-    "src/components/ExperienceTimeline.module.css": "3e8d7fe4dc711e6b62615a29b2c73328bb7db7878c0899f96a9ec55d93928d77",
-    "src/components/ExperienceTimeline.tsx": "8c46d950d3c4ba658ad1ece54e2459a91d250e235a9f96c8bf4aea230e45a640",
+    "src/components/EngineeringFocus.module.css": "e3dc744d5d14b40cdaa725d62e6491b7ee2907bf5be3b4459c9998df8150a35b",
+    "src/components/EngineeringFocus.tsx": "46d687a1a747a481722110be9211399874c97e56e763c916713366b61548b92f",
+    "src/components/ExperienceTimeline.module.css": "27f7ba2305e2836ee97e047c16c9f720253fd7a6b7fac1f28a0db56c1fc2957d",
+    "src/components/ExperienceTimeline.tsx": "a1ab10595a0690f5ac0236f11827980c600a8841805f1f46273f2a09dc160a32",
     "src/components/Header.tsx": "086ae5b30229686ef2dd4e4f24fcb061eaaa7dcc5c1cebe13169e45c56d707e0",
     "src/components/HeroPortrait.module.css": "9f2e1a16ec80ec7acfb8f240322f603e3a6d1769591abe36bc8f8005e0e58330",
     "src/components/HeroPortrait.tsx": "5e32abc0caea3551f54c0a366446d5cc6fa13a66e7f0b50d8c7c251be7818900",
-    "src/components/JourneyThread.module.css": "a31aa270e92e8ceae64d60b1ddfaef99c68d6fd2868dc1951a4bda035918d04e",
-    "src/components/JourneyThread.tsx": "6f8ef212a7ccff5a58adc4d70741d13113c88e63b74ebf5c16d6a93db6ad0ee6",
+    "src/components/JourneyThread.module.css": "8cf6ee7a3a5d4eb3039dfa701c82b37a115d09f7e8fea140ed582374fc785b60",
+    "src/components/JourneyThread.tsx": "31bce7434c5d2024991b14b908fb635e1907fecd65d80777f636c9f6cd9f88bc",
     "src/components/LineArrow.tsx": "d11da2dc2fde61e816507c4645e454b327ff02f6281ad27b24a994f0f3d56c61",
-    "src/components/PageMotion.tsx": "593cd2e126cdd25c9d60ec2caa106e38c39fd096684aff4f7818142737335ed6",
+    "src/components/PageMotion.tsx": "6c8e5a5161eab9cea0b77b174a48b3430ce34170e0986305864a1450640c6c7e",
     "src/components/ParticleSignature.module.css": "af646f0972929b9b2fc3ff06da413809cd1c942a3a0f8a6fbcf9d239f801a3b6",
     "src/components/ParticleSignature.tsx": "81f00c42a0689557486ac8fec73e7b772b9243dbc178c1aaa741361c6d1691af",
-    "src/components/PortfolioFooter.module.css": "00b4569fd1e0866a9230e10f729b4c4f1634441191f38201ce1f00ca759b196f",
+    "src/components/PortfolioFooter.module.css": "d9bbabf1d108d78f3d17456311f989ddcd7f0bb3854e64aec768183cc04b6d40",
     "src/components/PortfolioAnalytics.tsx": "e322b6603e85942047052266b7e43cc754926f262c28b348a7469d3fcc422965",
-    "src/components/PortfolioFooter.tsx": "04adee26c43ed7cf5859ddbef8ad488e9abf47efecae555359e57ed814e87102",
+    "src/components/PortfolioFooter.tsx": "3a6f35537232271833e5d1fb3e80fc0aba450f458e5a4d750eb24c3e96e6d919",
     "src/components/SystemStudy.tsx": "7e6b1aac87abeffc815ed13280e93058ed4a2f2e6c5715b5dd89380056e6560c",
     "src/components/VerticalAtelier.module.css": "c1197e0d6c66d4016c9503fb2d9582b17e38765195b956b42549ee089b7466bb",
     "src/components/VerticalAtelier.tsx": "bc6508dd9948b94efe3981dc9531f7c0d55c0f2793fa8a426b78ce52e743eb19",
     "src/components/WorkLight.module.css": "be96135b62b205be34329473678f4dff8d51d038831956e4de417e60c73060a1",
     "src/components/WorkLight.tsx": "f8152ad7af2627d26f0c491b8a1204abea8a9d86d379e6b933231230294f718f",
     "src/content/engineering-notes.ts": "8a86b78ef15404a65f2ffa85cac45c2a230cf45dfd53d16c3f62e717b4fc19ac",
-    "src/content/profile.ts": "ac442a197ca7535f01a4984c34d1ac745304b106adaab48959324c4306e51f83",
+    "src/content/profile.ts": "16bc50b38f73e1b21e03c4ed4a79695383a95ed0bb092526b6bdcbbf04b884e1",
     "src/content/systemStudy.ts": "634e2c6170eb53aeaf8d44fbd7b1a5edf2b29d5e5a56bba84f3b1ba25b18e99b",
     "src/content/technology-marks.ts": "37a0ea34181e6babb7287a2057f0744222de3682e8d8833934e9cc8efdd9c390",
     "src/content/workshopLearning.ts": "7d2ba224fae7c7619b1c40cdda8c559a890fc7438b35429d48077b601a674b7b",
@@ -242,13 +242,21 @@
     "src/components/PortfolioMark.tsx": "99a56c918dcbd80d865a25ec7ab86d0795e27f68e3de973cfb15a5151221ac39",
     "assets/identity/og-portrait.png": "e4c2c6d2901a65fd5b80aba51c14c979853e8319556880db6278d773e303b09e",
     "src/lib/haptics.ts": "f97f3c480223640ef0e66fe7e972418efb04d54ab04acec59f86e694dfa92f39",
-    "src/lib/homepageOpening.ts": "bef9ede34ddd120912dcc73741cbf1f02e77187b1e82f1846b252860e93a63c5",
+    "src/lib/homepageOpening.ts": "35b1ad73220fd84068541fa845799249dde05bea36eb4dee4af7432c039e314e",
     "src/lib/rippleWave.ts": "27c17dda5cd0f0c4b6faa4d59fd702888797742752dd1e55fa3b9ce13d7159f2",
-    "src/lib/wireframeReveal.ts": "e3c5491eb0af95aed0f9f620fed102ccc82b7395e0f9a68e31b79471384876d3",
-    "src/app/notes/how-ai-changed-software-development/RetrySketch.tsx": "7035f9654ac819cac6351d1831b67856417a319b8f7dc56e1876de3e1fa1c58d",
-    "src/app/notes/how-ai-changed-software-development/retry.module.css": "190e076a1f8720bb7d4bacc2f83400c36b30ac98ae07449b346b8643ec7ee958",
-    "src/components/DrawingJourney.module.css": "6a6808d58c0b8f2d44d0798f3a149a3538fbc96e49463f2163e2b78201a97418",
-    "src/components/DrawingJourney.tsx": "5fb40d7bf381a551b2480b968a2607aa5feed0dd1e95aeb2dee4f10d5377bd83"
+    "src/lib/wireframeReveal.ts": "3d6be1fbaaa3a6e4f027d10c3b1cf4ead9354b479af3875ab06624c449ac14a4",
+    "src/app/notes/how-ai-changed-software-development/RetrySketch.tsx": "89a0a273c1d6e8df8d08f3727f0de5db46305e55cf3e86e326392903479da998",
+    "src/app/notes/how-ai-changed-software-development/retry.module.css": "99222250e6f7be53790565070ec312e3e239ccf6d786f48905382238d8cdaeb5",
+    "src/components/DrawingJourney.module.css": "7e8c1feddf1ee306d7bbc3a7ef0fc7295bb1e364c52e78918a2d73492fa7ff2f",
+    "src/components/DrawingJourney.tsx": "5fb40d7bf381a551b2480b968a2607aa5feed0dd1e95aeb2dee4f10d5377bd83",
+    "src/app/notes/NotebookSketch.tsx": "2652dfecf498345a19e52a3ca3dd5da0d4f0c22a4a7e3e163f154260bfa66bf7",
+    "src/app/notes/sketch.module.css": "86d8d4b49584324f91b2d04a52b827518ded7ed807744696e4dac0ed9b189d2e",
+    "src/app/notes/uploads-and-autosave/AutosaveSketch.tsx": "8d8e2be646cf81f9bd157c4b421f209a2760940b4204fe7979a10e1ba3eecb5c",
+    "src/app/notes/uploads-and-autosave/autosave.module.css": "32d119e25527b02e2caa7593b397a0e11e4e9e45f222452f287b5f2064348a47",
+    "src/app/notes/what-happens-after-you-click-cancel/CancelSketch.tsx": "b7b989b6d5f465b97bfd769bbe8fe99a7adab05ee19bcbf3c9fe340e7a2cbfa1",
+    "src/app/notes/what-happens-after-you-click-cancel/cancel.module.css": "4d56221f89a09e5ffce6f9d4bd84f45eaa503f59de87eca8eb0cae80b25a0724",
+    "src/app/notes/where-ai-helps-delivery-and-growth/DeliverySketch.tsx": "82acad5eb35cd3693ee64712cf5dfa753464ea5c94851ae5f2477b822a7a6aa7",
+    "src/app/notes/where-ai-helps-delivery-and-growth/delivery.module.css": "f5d328315d5342534309367f48190cfd77fa11a5ce67fc53030c7c35ff7406c4"
   },
   "revision": 289,
   "amendments": [
@@ -9348,6 +9356,314 @@
         }
       ],
       "evidence": "docs/design/frozen-baseline.md#drawing-selection--revision-300"
+    },
+    {
+      "revision": 301,
+      "at": "2026-12-13T02:01:05.107Z",
+      "scope": "Align mobile Background milestones with the single page scroll line and let the moving dot set their reached state.",
+      "changedFiles": 3,
+      "changes": [
+        {
+          "path": "src/app/page.module.css",
+          "before": "37949e8e85e37303779f69723426f275abaea09a5c0dc8fdbb17955a548b50d9",
+          "after": "de0ad63bbc71f3641fb71ce8afba262bb3aa2c1988852d1b317358c868d34923"
+        },
+        {
+          "path": "src/components/JourneyThread.tsx",
+          "before": "6f8ef212a7ccff5a58adc4d70741d13113c88e63b74ebf5c16d6a93db6ad0ee6",
+          "after": "88060dfd355262ffc74effad2bea324af6452f708d474221200507e7f65edb1e"
+        },
+        {
+          "path": "src/components/PageMotion.tsx",
+          "before": "593cd2e126cdd25c9d60ec2caa106e38c39fd096684aff4f7818142737335ed6",
+          "after": "505a985de9f5337e04d8e288b65f563422ffa7491dd5aadbb77dd560862f40f1"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#mobile-background-line--revision-301"
+    },
+    {
+      "revision": 302,
+      "at": "2026-12-13T02:09:30.718Z",
+      "scope": "Turn the rebounding droplet into the first pen stroke with a softer echo and matching first-paint theme.",
+      "changedFiles": 3,
+      "changes": [
+        {
+          "path": "src/app/layout.tsx",
+          "before": "8993c95a8cd3f4644b084c2158afc3b0366fa86cef6fc47aad5368c1d1aaad8d",
+          "after": "d0a69762df438f49b268361a5fcb62c2a104360c4ea0f77bbc719244e2f9e37e"
+        },
+        {
+          "path": "src/app/page.module.css",
+          "before": "de0ad63bbc71f3641fb71ce8afba262bb3aa2c1988852d1b317358c868d34923",
+          "after": "32cd4a17bb4c5b37d86bc9d26cde4c384051fa4d6ac9a6a752540e03570df0ad"
+        },
+        {
+          "path": "src/lib/homepageOpening.ts",
+          "before": "bef9ede34ddd120912dcc73741cbf1f02e77187b1e82f1846b252860e93a63c5",
+          "after": "af9657ec52a89cd6be9f637e8647b01addafdd83df2bf962eeb830e0b07d7917"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#water-to-ink--revision-302"
+    },
+    {
+      "revision": 303,
+      "at": "2026-12-13T03:17:49.820Z",
+      "scope": "Stop the painted scroll line at the pen on descending stretches after the diagram.",
+      "changedFiles": 1,
+      "changes": [
+        {
+          "path": "src/components/JourneyThread.tsx",
+          "before": "88060dfd355262ffc74effad2bea324af6452f708d474221200507e7f65edb1e",
+          "after": "6b011bfe4d0ac3cbaabac3e052dd9ccbd4890b61432b29f36d5f230c0e82fe8c"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#scroll-line-endpoint--revision-303"
+    },
+    {
+      "revision": 304,
+      "at": "2026-12-13T03:42:18.792Z",
+      "scope": "Connect the homepage journey to a Retry exercise, work and Notebook examples. Shorten repeat openings and offer replay across motion-capable browsers.",
+      "changedFiles": 20,
+      "changes": [
+        {
+          "path": "src/app/globals.css",
+          "before": "5332103b71f87c9aa3ce444f92b4678960761a85baa422cbce77b15d26be09f2",
+          "after": "b2520ee2e3a137ffe565bb3e8e35625ffacafe1440fd571fc878a43769c171b1"
+        },
+        {
+          "path": "src/app/notes/page.tsx",
+          "before": "7488f0214890bf4f84ee163d960167f9973e96b25e7ab7825dc39efb75483e6b",
+          "after": "3198a6000480b0dd3d53af67771c98e49a8537fa1e76fd23edde3a00962f2ef2"
+        },
+        {
+          "path": "src/app/page.module.css",
+          "before": "32cd4a17bb4c5b37d86bc9d26cde4c384051fa4d6ac9a6a752540e03570df0ad",
+          "after": "20cb05117f4b8c03d6c483ec45ea39ad439c17e9f4ada8157f8205c0d15d1955"
+        },
+        {
+          "path": "src/app/page.tsx",
+          "before": "6e61379399ccd423497956a096e4945de1208b5803671fd4a7b387b8609165f1",
+          "after": "a8633e94da3473141ff3453223322191dc2a6c79475dbd4fb420b445ffa27181"
+        },
+        {
+          "path": "src/app/work/internal-tools/case.module.css",
+          "before": "b5acea6872ce744aa5bc1182ce07da9adacf1494ce232359c1bcaf7564386267",
+          "after": "9c55f866c04d3ef7b99a8b40cb2aee6983285e4a1cce73b2ae6b09e26d353fce"
+        },
+        {
+          "path": "src/app/work/internal-tools/page.tsx",
+          "before": "f39954e9e054055b34ecc03ac8211b9a26ac0884cb03b23b8f3ee466f0704aa1",
+          "after": "5f3a67e5eb495f20cd128952795a9607995bf68b3d0677aa32f045c040ba13a1"
+        },
+        {
+          "path": "src/components/AppearanceControls.tsx",
+          "before": "bf292dcc0fdfc5381432b9e49bc35e8d7da03a8c8743dba29d118c431ec5bbf3",
+          "after": "c5bdbe457592b69a984604eb5c2cf062a7ea123d8215423e0cfc7fe4bf39f3de"
+        },
+        {
+          "path": "src/components/EngineeringFocus.module.css",
+          "before": "40f8e18d6a1a26025a9970e06e1f527d219d97809cb90d74abd6e45620a02635",
+          "after": "e3dc744d5d14b40cdaa725d62e6491b7ee2907bf5be3b4459c9998df8150a35b"
+        },
+        {
+          "path": "src/components/EngineeringFocus.tsx",
+          "before": "3d03dae94c34bbf72f55c6c5bddb026164b0a5c46bb889b7d26aee7ed69c603c",
+          "after": "46d687a1a747a481722110be9211399874c97e56e763c916713366b61548b92f"
+        },
+        {
+          "path": "src/components/JourneyThread.module.css",
+          "before": "a31aa270e92e8ceae64d60b1ddfaef99c68d6fd2868dc1951a4bda035918d04e",
+          "after": "8cf6ee7a3a5d4eb3039dfa701c82b37a115d09f7e8fea140ed582374fc785b60"
+        },
+        {
+          "path": "src/components/JourneyThread.tsx",
+          "before": "6b011bfe4d0ac3cbaabac3e052dd9ccbd4890b61432b29f36d5f230c0e82fe8c",
+          "after": "31bce7434c5d2024991b14b908fb635e1907fecd65d80777f636c9f6cd9f88bc"
+        },
+        {
+          "path": "src/components/PageMotion.tsx",
+          "before": "505a985de9f5337e04d8e288b65f563422ffa7491dd5aadbb77dd560862f40f1",
+          "after": "6c8e5a5161eab9cea0b77b174a48b3430ce34170e0986305864a1450640c6c7e"
+        },
+        {
+          "path": "src/components/PortfolioFooter.module.css",
+          "before": "00b4569fd1e0866a9230e10f729b4c4f1634441191f38201ce1f00ca759b196f",
+          "after": "d9bbabf1d108d78f3d17456311f989ddcd7f0bb3854e64aec768183cc04b6d40"
+        },
+        {
+          "path": "src/components/PortfolioFooter.tsx",
+          "before": "04adee26c43ed7cf5859ddbef8ad488e9abf47efecae555359e57ed814e87102",
+          "after": "3a6f35537232271833e5d1fb3e80fc0aba450f458e5a4d750eb24c3e96e6d919"
+        },
+        {
+          "path": "src/content/profile.ts",
+          "before": "ac442a197ca7535f01a4984c34d1ac745304b106adaab48959324c4306e51f83",
+          "after": "16bc50b38f73e1b21e03c4ed4a79695383a95ed0bb092526b6bdcbbf04b884e1"
+        },
+        {
+          "path": "src/lib/homepageOpening.ts",
+          "before": "af9657ec52a89cd6be9f637e8647b01addafdd83df2bf962eeb830e0b07d7917",
+          "after": "35b1ad73220fd84068541fa845799249dde05bea36eb4dee4af7432c039e314e"
+        },
+        {
+          "path": "src/lib/wireframeReveal.ts",
+          "before": "e3c5491eb0af95aed0f9f620fed102ccc82b7395e0f9a68e31b79471384876d3",
+          "after": "3d6be1fbaaa3a6e4f027d10c3b1cf4ead9354b479af3875ab06624c449ac14a4"
+        },
+        {
+          "path": "src/app/notes/how-ai-changed-software-development/RetrySketch.tsx",
+          "before": "7035f9654ac819cac6351d1831b67856417a319b8f7dc56e1876de3e1fa1c58d",
+          "after": "34813f0336a08e03d93b16c5bfbed128f64ceaa59650a52e4b31e84919b87143"
+        },
+        {
+          "path": "src/app/notes/how-ai-changed-software-development/retry.module.css",
+          "before": "190e076a1f8720bb7d4bacc2f83400c36b30ac98ae07449b346b8643ec7ee958",
+          "after": "826de58eaa6a232f1c528a9474e6aafb08366ec8e0058bc5a5f4c08eb2c76a90"
+        },
+        {
+          "path": "src/components/DrawingJourney.module.css",
+          "before": "6a6808d58c0b8f2d44d0798f3a149a3538fbc96e49463f2163e2b78201a97418",
+          "after": "7e8c1feddf1ee306d7bbc3a7ef0fc7295bb1e364c52e78918a2d73492fa7ff2f"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#portfolio-design-review--revision-304"
+    },
+    {
+      "revision": 305,
+      "at": "2026-12-13T03:48:14.739Z",
+      "scope": "Reveal the focused role when a sticky card hides its link, keep covered cards out of hit testing and clear the focus outline.",
+      "changedFiles": 3,
+      "changes": [
+        {
+          "path": "src/app/page.module.css",
+          "before": "20cb05117f4b8c03d6c483ec45ea39ad439c17e9f4ada8157f8205c0d15d1955",
+          "after": "0edd27a551e1f4ed84aa2b97de84d20a018c7eccca3c3e00a8290dccbade1768"
+        },
+        {
+          "path": "src/components/ExperienceTimeline.module.css",
+          "before": "3e8d7fe4dc711e6b62615a29b2c73328bb7db7878c0899f96a9ec55d93928d77",
+          "after": "27f7ba2305e2836ee97e047c16c9f720253fd7a6b7fac1f28a0db56c1fc2957d"
+        },
+        {
+          "path": "src/components/ExperienceTimeline.tsx",
+          "before": "8c46d950d3c4ba658ad1ece54e2459a91d250e235a9f96c8bf4aea230e45a640",
+          "after": "a1ab10595a0690f5ac0236f11827980c600a8841805f1f46273f2a09dc160a32"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#career-card-keyboard-focus--revision-305"
+    },
+    {
+      "revision": 306,
+      "at": "2026-12-13T03:55:12.123Z",
+      "scope": "Extend the taped graph paper Retry format to three more Notebook articles, with a sketch index and shared accessible choices.",
+      "changedFiles": 15,
+      "changes": [
+        {
+          "path": "src/app/notes/NotebookSketch.tsx",
+          "before": null,
+          "after": "f26cfb9d55338097f351cf23f16506b728183142bc5222b0f047001b4ad830f2"
+        },
+        {
+          "path": "src/app/notes/how-ai-changed-software-development/RetrySketch.tsx",
+          "before": "34813f0336a08e03d93b16c5bfbed128f64ceaa59650a52e4b31e84919b87143",
+          "after": "89a0a273c1d6e8df8d08f3727f0de5db46305e55cf3e86e326392903479da998"
+        },
+        {
+          "path": "src/app/notes/how-ai-changed-software-development/retry.module.css",
+          "before": "826de58eaa6a232f1c528a9474e6aafb08366ec8e0058bc5a5f4c08eb2c76a90",
+          "after": "99222250e6f7be53790565070ec312e3e239ccf6d786f48905382238d8cdaeb5"
+        },
+        {
+          "path": "src/app/notes/notes.module.css",
+          "before": "e378ef9c40b0be2aba585f871f9e3179b3f511f17fb90ee286f072e96495523c",
+          "after": "bfff056d00f98f931066f496b954f928077aba78241de8ef99700276f781cc6f"
+        },
+        {
+          "path": "src/app/notes/page.tsx",
+          "before": "3198a6000480b0dd3d53af67771c98e49a8537fa1e76fd23edde3a00962f2ef2",
+          "after": "3441c2d4630a38a4027bbcdd987ff85e5a93f0713b14759b5d374e2625b698b8"
+        },
+        {
+          "path": "src/app/notes/sketch.module.css",
+          "before": null,
+          "after": "1879be267f51035a2bd78c5d370988883097a9da3362ccbc5d27ae2666900bc8"
+        },
+        {
+          "path": "src/app/notes/uploads-and-autosave/AutosaveSketch.tsx",
+          "before": null,
+          "after": "8d8e2be646cf81f9bd157c4b421f209a2760940b4204fe7979a10e1ba3eecb5c"
+        },
+        {
+          "path": "src/app/notes/uploads-and-autosave/autosave.module.css",
+          "before": null,
+          "after": "32d119e25527b02e2caa7593b397a0e11e4e9e45f222452f287b5f2064348a47"
+        },
+        {
+          "path": "src/app/notes/uploads-and-autosave/page.tsx",
+          "before": "609a4e22c1084439d201b5449a1b71422827ef2de592938bcb12eed74843532f",
+          "after": "3bb9d431ee009be5eb80042cee56dd4b5b51699282531cd69c278c797310d3ac"
+        },
+        {
+          "path": "src/app/notes/what-happens-after-you-click-cancel/CancelSketch.tsx",
+          "before": null,
+          "after": "9d80137f7fbd17f62eb4f539ef19ec7fa924d7f250753b78e27d8b42befb3665"
+        },
+        {
+          "path": "src/app/notes/what-happens-after-you-click-cancel/cancel.module.css",
+          "before": null,
+          "after": "4d56221f89a09e5ffce6f9d4bd84f45eaa503f59de87eca8eb0cae80b25a0724"
+        },
+        {
+          "path": "src/app/notes/what-happens-after-you-click-cancel/page.tsx",
+          "before": "319e2531f5f0906891258c7d2d063bd568359c1b38eb976aec2680e698d283aa",
+          "after": "d6b4e718f100b1ff14e71c356af41e74b4de814b9855e3f7020074ff75545567"
+        },
+        {
+          "path": "src/app/notes/where-ai-helps-delivery-and-growth/DeliverySketch.tsx",
+          "before": null,
+          "after": "bc8184b19dc71089525036f2341641077cbb4f77f8dd3cc45044438c478961f4"
+        },
+        {
+          "path": "src/app/notes/where-ai-helps-delivery-and-growth/delivery.module.css",
+          "before": null,
+          "after": "f5d328315d5342534309367f48190cfd77fa11a5ce67fc53030c7c35ff7406c4"
+        },
+        {
+          "path": "src/app/notes/where-ai-helps-delivery-and-growth/page.tsx",
+          "before": "e04751815dac415089dfd74c2c55729179340b1bd5a4cbf07dd3202a2769781d",
+          "after": "8c59a97071947a3f61d0f06738d0f34d7cbd565791dbc6a4df712064a8d075be"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#notebook-sketches--revision-306"
+    },
+    {
+      "revision": 307,
+      "at": "2026-12-13T03:59:02.242Z",
+      "scope": "Return directly to the Notebook sketch list and fit the controls on small phones.",
+      "changedFiles": 4,
+      "changes": [
+        {
+          "path": "src/app/notes/NotebookSketch.tsx",
+          "before": "f26cfb9d55338097f351cf23f16506b728183142bc5222b0f047001b4ad830f2",
+          "after": "2652dfecf498345a19e52a3ca3dd5da0d4f0c22a4a7e3e163f154260bfa66bf7"
+        },
+        {
+          "path": "src/app/notes/sketch.module.css",
+          "before": "1879be267f51035a2bd78c5d370988883097a9da3362ccbc5d27ae2666900bc8",
+          "after": "86d8d4b49584324f91b2d04a52b827518ded7ed807744696e4dac0ed9b189d2e"
+        },
+        {
+          "path": "src/app/notes/what-happens-after-you-click-cancel/CancelSketch.tsx",
+          "before": "9d80137f7fbd17f62eb4f539ef19ec7fa924d7f250753b78e27d8b42befb3665",
+          "after": "b7b989b6d5f465b97bfd769bbe8fe99a7adab05ee19bcbf3c9fe340e7a2cbfa1"
+        },
+        {
+          "path": "src/app/notes/where-ai-helps-delivery-and-growth/DeliverySketch.tsx",
+          "before": "bc8184b19dc71089525036f2341641077cbb4f77f8dd3cc45044438c478961f4",
+          "after": "82acad5eb35cd3693ee64712cf5dfa753464ea5c94851ae5f2477b822a7a6aa7"
+        }
+      ],
+      "evidence": "docs/design/frozen-baseline.md#sketch-return-links--revision-307"
     }
   ],
   "sectionFreezes": {

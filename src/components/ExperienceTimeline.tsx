@@ -165,9 +165,19 @@ export function ExperienceTimeline({ children }: { children: ReactNode }) {
       layoutDirty = true;
       schedule();
     };
+    // Sticky cards share a screen position, so native focus scrolling can
+    // leave a link behind a later card. Use the same slot as its year link.
+    const revealFocusedCard = (event: FocusEvent) => {
+      if (!stacking || !(event.target instanceof HTMLElement) || !event.target.matches(':focus-visible')) return;
+      const row = event.target.closest('li');
+      if (row && (row.dataset.covered === 'true' || row === rows[pushed])) {
+        row.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+    };
     const interact = () => { hasInteracted = true; };
     const restore = () => { hasInteracted = false; layout(); };
     const resize = new ResizeObserver(layout);
+    element.addEventListener('focusin', revealFocusedCard);
     resize.observe(element);
     rows.forEach(row => resize.observe(row));
     window.addEventListener('scroll', schedule, { passive: true });
@@ -181,6 +191,7 @@ export function ExperienceTimeline({ children }: { children: ReactNode }) {
       cancelAnimationFrame(frame);
       markerAnimation?.cancel();
       resize.disconnect();
+      element.removeEventListener('focusin', revealFocusedCard);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', layout);
       window.removeEventListener('pageshow', restore);

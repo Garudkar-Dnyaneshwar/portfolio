@@ -1,3 +1,4 @@
+import { aiDevelopmentNote } from '@/content/engineering-notes';
 import { LineArrow } from '@/components/LineArrow';
 import { portfolioPath } from '@/lib/portfolio-path';
 import type { Metadata } from 'next';
@@ -15,7 +16,7 @@ export default function InternalToolsCase() {
     <>
       <Header caseStudy />
       <main id="main" tabIndex={-1} className={`page-width ${styles.page}`}>
-        <a className={styles.returnLink} href={portfolioPath('/')}>
+        <a className={styles.returnLink} href={portfolioPath('/#approach')}>
           <span aria-hidden="true">←</span> Back to portfolio
         </a>
         <article aria-labelledby="case-title">
@@ -25,7 +26,7 @@ export default function InternalToolsCase() {
               <h1 id="case-title">One place for <span>requirements.</span></h1>
             </div>
             <div className={styles.context}>
-              <p>A fictional example of a request shared by sales and development.</p>
+              <p>I built a tool that gives sales and development a shared view of requests, deadlines and progress.</p>
               <a className={styles.jumpLink} href="#sample-request">
                 See a sample request <span aria-hidden="true"><LineArrow direction="down" /></span>
               </a>
@@ -35,11 +36,11 @@ export default function InternalToolsCase() {
           <div className={styles.story}>
             <section aria-labelledby="case-gap">
               <h2 id="case-gap">Where handoffs broke down</h2>
-              <p>When a request is spread across meeting notes and spreadsheets, each team has to piece together what was agreed and when it’s due.</p>
+              <p>Requests came up in meetings and deadlines lived in spreadsheets. To find out what was due, the teams had to piece the two together.</p>
             </section>
             <section aria-labelledby="case-build">
               <h2 id="case-build">One record per request</h2>
-              <p>I’d keep the request, deadline and status together so both teams can see what’s due, in progress or complete.</p>
+              <p>I put the deadline and progress alongside the request. Here’s a fictional example of what that looks like for each team.</p>
             </section>
           </div>
 
@@ -74,6 +75,11 @@ export default function InternalToolsCase() {
               </dl>
             </div>
           </figure>
+          <section className={styles.next} aria-labelledby="case-retry">
+            <h2 id="case-retry">What if the export times out?</h2>
+            <p>In this example, the browser stops waiting while the server is still working. Try both ways of sending the request again.</p>
+            <a className={styles.jumpLink} href={`${aiDevelopmentNote.href}#retry`}>Try the Retry sketch <span aria-hidden="true"><LineArrow /></span></a>
+          </section>
         </article>
       </main>
       <footer className="site-footer page-width">

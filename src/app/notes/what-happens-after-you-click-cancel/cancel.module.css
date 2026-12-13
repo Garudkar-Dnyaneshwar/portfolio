@@ -1,0 +1,25 @@
+.belt { --answer-delay: 880ms; }
+.gate { transform-origin: 274px 89px; transform: rotate(36deg); }
+.stop, .done { display: none; }
+.belt:has([value="before"]:checked) .gate { transform: rotate(0); }
+.belt:has([value="before"]:checked) .file { transform: translateX(75px); opacity: 0; }
+.belt:has([value="before"]:checked) .stop,
+.belt:has([value="after"]:checked) .done { display: inline; }
+.belt:has([value="after"]:checked) .file { transform: translateX(370px); }
+.belt:has([value="after"]:checked) .gate { transform: rotate(86deg); }
+
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .belt:has(:checked) .gate { transition: transform 310ms ease-out; }
+  .belt:has([value="before"]:checked) .file { animation: discard 900ms both; }
+  .belt:has([value="after"]:checked) .file { animation: pass 740ms 80ms ease-in-out both; }
+  .belt:has(:checked) .spokes { animation: spin 740ms 80ms ease-in-out; }
+  .stop, .done { animation: stamp 220ms 790ms both; transform-box: fill-box; transform-origin: center; }
+}
+@keyframes spin { to { transform: rotate(300deg); } }
+@keyframes stamp { from { opacity: 0; transform: scale(1.55); } }
+
+@keyframes pass { from { transform: translateX(0); } }
+@keyframes discard {
+  from { transform: translateX(0); opacity: 1; }
+  65% { transform: translateX(75px); opacity: 1; }
+}

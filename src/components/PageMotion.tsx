@@ -245,6 +245,8 @@ export function PageMotion() {
       // Read every bound before painting. Only decorative color changes;
       // native scrolling, content and document geometry remain untouched.
       const readings = paths.map(({ element, steps }) => {
+        // JourneyThread owns mobile Background while the scroll pen is active.
+        if (element.hasAttribute('data-follows-pen')) return null;
         const first = steps[0]?.getBoundingClientRect();
         const last = steps[steps.length - 1]?.getBoundingClientRect();
         if (!first || !last) return 0;
@@ -266,6 +268,7 @@ export function PageMotion() {
       leaving.forEach(showImmediately);
       paths.forEach(({ element, steps }, pathIndex) => {
         const progress = readings[pathIndex];
+        if (progress === null) return;
         const continuesPastLast = element.dataset.scrollPath === 'background' && backgroundHorizontal.matches;
         const segments = continuesPastLast ? steps.length : steps.length - 1;
         const position = progress * segments;
@@ -375,13 +378,14 @@ export function PageMotion() {
       resolveHero();
       wireframes.forEach((_, element) => showImmediately(element));
     }
-    const revealHero = () => {
+    const revealHero = (brief = false) => {
       if (!opening || document.hidden || window.scrollY > 12 || reduceEntrances()) return;
       resolveHero();
-      clearHero = drawWireframeHero(opening, heroRows, resolveHero);
+      clearHero = drawWireframeHero(opening, heroRows, resolveHero, brief);
     };
-    document.addEventListener(homepageReplayDocked, revealHero);
-    const stopOpening = playHomepageOpening(docked => {
+    const replayHero = () => revealHero();
+    document.addEventListener(homepageReplayDocked, replayHero);
+    const stopOpening = playHomepageOpening((docked, brief) => {
       const fragment = window.location.hash;
       const restored = navigationType() === 'back_forward' || window.scrollY > 12
         || Boolean(fragment && fragment !== '#main');
@@ -397,7 +401,7 @@ export function PageMotion() {
         if (el.dataset.entry === 'waiting') entrances.observe(el);
       });
       document.documentElement.dataset.pageMotion = 'ready';
-      if (docked && !restored) revealHero();
+      if (docked && !restored) revealHero(brief);
       schedulePaths();
     });
     return () => {
@@ -436,7 +440,7 @@ export function PageMotion() {
       forcedColors.removeEventListener('change', motionChanged);
       finePointer.removeEventListener('change', preferencesChanged);
       document.removeEventListener('visibilitychange', visibilityChanged);
-      document.removeEventListener(homepageReplayDocked, revealHero);
+      document.removeEventListener(homepageReplayDocked, replayHero);
       window.removeEventListener('resize', preferencesChanged);
       window.removeEventListener('resize', updateEntranceBounds);
       window.removeEventListener('scroll', preferencesChanged);

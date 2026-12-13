@@ -1,6 +1,7 @@
 import { portfolioPath } from '@/lib/portfolio-path';
 import type { CSSProperties } from 'react';
 import Image from 'next/image';
+import { gradualMigrationNote, aiDevelopmentNote } from '@/content/engineering-notes';
 import { profile } from '@/content/profile';
 import styles from './EngineeringFocus.module.css';
 
@@ -50,22 +51,35 @@ function TechnologyMark({ file }: { file: string }) {
 export function EngineeringFocus() {
   const layers = [
     { title: profile.engineeringFoundations.label, tools: profile.engineeringFoundations.tools },
-    { title: 'Full-stack development', tools: profile.softwareFoundation },
-    { title: 'Applied AI & integration', tools: [...profile.aiProviders, 'Tool calling', 'Documents & images', 'Embeddings', 'Vector search', 'MCP tooling'] },
-    { title: 'AI-assisted engineering', tools: profile.aiDevelopmentTools },
+    {
+      title: 'Full-stack development', tools: profile.softwareFoundation,
+      work: 'I built a Konva image editor from scratch and moved Angular screens to React.',
+      note: gradualMigrationNote, link: 'How I migrated one screen at a time',
+    },
+    { title: 'Applied AI & integration', tools: [...profile.aiProviders, 'Tool calling', 'Documents & images', 'Embeddings', 'Vector search', 'MCP tooling'],
+      work: 'I built conversational chatbots end to end. I’ve also worked with Firebase-backed retrieval and vector search.',
+    },
+    {
+      title: 'AI-assisted engineering', tools: profile.aiDevelopmentTools,
+      note: aiDevelopmentNote, link: 'How I review an AI-generated draft',
+    },
   ];
 
   return (
     <div className="engineering-focus">
       <dl className={styles.strata} data-scope-steps>
-        {layers.map(({ title, tools }, index) => (
+        {layers.map(({ title, tools, work, note, link }, index) => (
           <div className={styles.layer} key={title} data-scope-active={index === 0 || undefined} data-appear-group>
             <dt data-appear="heading" data-draft>{title}</dt>
-            <dd data-appear="copy" data-draft>
-              {tools.map(tool => {
-                const file = toolMarks[tool];
-                return <span className={styles.tool} key={tool}>{file && <TechnologyMark file={file} />}{tool}</span>;
-              })}
+            <dd data-appear-group>
+              {work && <p className={styles.work} data-appear="copy" data-draft>{work}</p>}
+              <div className={styles.tools} data-appear="copy" data-draft>
+                {tools.map(tool => {
+                  const file = toolMarks[tool];
+                  return <span className={styles.tool} key={tool}>{file && <TechnologyMark file={file} />}{tool}</span>;
+                })}
+              </div>
+              {note && <a className={styles.note} href={note.href} data-appear="fade" data-draft>{link}</a>}
             </dd>
           </div>
         ))}

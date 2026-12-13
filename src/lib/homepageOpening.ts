@@ -5,9 +5,10 @@ import {
   rippleSpringDamping, rippleSpringStiffness, sampleTapRipple, tapRippleDuration, tapRippleSpeed,
 } from './rippleWave';
 
-const openingMotion = '(prefers-reduced-motion: no-preference) and (forced-colors: none)';
+export const openingMotion = '(prefers-reduced-motion: no-preference) and (forced-colors: none)';
 const openingStartBudget = 1400;
 const openingDuration = 1840;
+const seenKey = 'portfolio-opening-seen';
 export const homepageReplayDocked = 'portfolio:opening-replay-docked';
 
 // Use matching vertices so the pointed silhouette can round out at impact.
@@ -45,8 +46,12 @@ export const homepageOpeningInit = `(() => {
   }
   if ((!location.hash || location.hash === '#main') && scrollY <= 12 && !document.hidden
     && navigation?.type !== 'back_forward'
+    && !(navigation?.type === 'navigate' && document.referrer.startsWith(location.origin + '/'))
     && root.dataset.motion !== 'reduced' && matchMedia(${JSON.stringify(openingMotion)}).matches) {
-    const start = String(performance.now());
+    let start = String(performance.now());
+    try {
+      if (sessionStorage.getItem('${seenKey}')) start = 'brief';
+    } catch { /* The opening works without storage. */ }
     root.dataset.homepageOpening = start;
     setTimeout(() => {
       if (root.dataset.homepageOpening === start) delete root.dataset.homepageOpening;
@@ -55,14 +60,14 @@ export const homepageOpeningInit = `(() => {
 })()`;
 
 /** Join the temporary opening dot to the real start of the scroll drawing. */
-export function playHomepageOpening(onReady: (docked: boolean) => void, replay = false) {
+export function playHomepageOpening(onReady: (docked: boolean, brief?: boolean) => void, replay = false) {
   const root = document.documentElement;
   const veil = document.querySelector<HTMLElement>('[data-opening-veil]');
   const backdrop = veil?.querySelector('[data-opening-backdrop]');
   const jet = veil?.querySelector('[data-opening-jet]');
   const dot = veil?.querySelector<HTMLElement>('[data-opening-dot]');
   const pulse = veil?.querySelector<HTMLCanvasElement>('[data-opening-pulse]');
-  const shadow = veil?.querySelector('[data-opening-shadow]');
+  const shadow = veil?.querySelector<HTMLElement>('[data-opening-shadow]');
   const surface = dot?.querySelector('[data-opening-surface]');
   const route = document.querySelector('[data-journey-thread]');
   const motion = window.matchMedia(openingMotion);
@@ -76,7 +81,8 @@ export function playHomepageOpening(onReady: (docked: boolean) => void, replay =
     root.dataset.homepageOpening = 'replaying';
   }
   const openingRequestedAt = replay ? String(performance.now()) : root.dataset.homepageOpening;
-  const startDeadline = Number(openingRequestedAt) + openingStartBudget;
+  const brief = openingRequestedAt === 'brief';
+  const startDeadline = brief ? openingStartBudget : Number(openingRequestedAt) + openingStartBudget;
   const remaining = startDeadline - performance.now();
   if (!veil || !backdrop || !dot || !route || !motion.matches || root.dataset.motion === 'reduced'
     || document.hidden || window.scrollY > 12 || remaining <= 0 || !Number.isFinite(remaining)
@@ -96,6 +102,8 @@ export function playHomepageOpening(onReady: (docked: boolean) => void, replay =
     observer.disconnect();
     window.clearTimeout(deadline);
     cancelAnimationFrame(rippleFrame);
+    dot.style.removeProperty('translate');
+    shadow?.style.removeProperty('translate');
     events.abort();
     animations.forEach(animation => animation.cancel());
     if (!veil.isConnected) delete root.dataset.homepageOpening;
@@ -106,7 +114,10 @@ export function playHomepageOpening(onReady: (docked: boolean) => void, replay =
     cleanup();
     delete root.dataset.homepageOpening;
     rememberSettledPalette();
-    onReady(docked);
+    if (!brief && droplet) {
+      try { sessionStorage.setItem(seenKey, '1'); } catch { /* Storage is optional. */ }
+    }
+    onReady(docked, brief);
     if (replay && docked) document.dispatchEvent(new Event(homepageReplayDocked));
   };
   const startOpening = () => {
@@ -114,6 +125,12 @@ export function playHomepageOpening(onReady: (docked: boolean) => void, replay =
     if (!origin || droplet) return;
     if (performance.now() >= startDeadline) {
       finish();
+      return;
+    }
+    // On reload the real pen is already at its starting point. Wait for the
+    // measured route before handing it to the shorter wireframe animation.
+    if (brief) {
+      settle(true);
       return;
     }
     const destination = origin.getBoundingClientRect();
@@ -134,7 +151,7 @@ export function playHomepageOpening(onReady: (docked: boolean) => void, replay =
     const impact = at(476);
     const impactStretch = 1.51;
     const squash = at(525);
-    const release = at(672);
+    const release = at(706);
     const depart = at(905);
     const arrival = at(1640);
     const dropY = -(veil.clientHeight / 2 + initial.width);
@@ -154,16 +171,23 @@ export function playHomepageOpening(onReady: (docked: boolean) => void, replay =
     const height = veil.clientHeight;
     const diagonal = Math.hypot(width, height);
     const bead = { x: 0, y: -initial.width * 1.36, scaleX: .7, scaleY: .7, height: .029, shape: roundOutline };
-    const docked = { x: dx, y: dy, scaleX: dockedScale, scaleY: dockedScale, height: 0, shape: roundOutline };
+    const ctx = pulse?.getContext('2d');
+    // WebKit can composite a transform one frame ahead of a canvas. Move the
+    // bead and its trail in the same paint. Without canvas, fly directly.
+    const drawTrace = ctx && 'translate' in dot.style;
+    const docked = {
+      x: drawTrace ? 0 : dx, y: drawTrace ? bead.y : dy,
+      scaleX: dockedScale, scaleY: dockedScale, height: 0, shape: roundOutline,
+    };
     const flight = [
       { offset: 0, x: 0, y: dropY, scaleX: .7, scaleY: 1.16, height: .145, shape: dropOutline, easing: 'cubic-bezier(.55, .16, .72, .55)' },
-      { offset: at(308), x: 0, y: dropY * .58, scaleX: .77, scaleY: 1.34, height: .065, shape: dropOutline, easing: 'cubic-bezier(.24, .16, .52, .42)' },
+      { offset: at(308), x: 0, y: dropY * .58, scaleX: .77, scaleY: 1.34, height: .065, shape: dropOutline, easing: 'cubic-bezier(.32, .26, .66, .59)' },
       { offset: impact, x: 0, y: -initial.width * impactStretch / 2, scaleX: .83, scaleY: impactStretch, height: .009, shape: dropOutline, easing: 'ease-out' },
       { offset: squash, x: 0, y: 0, scaleX: 1.20, scaleY: .73, height: 0, shape: roundOutline, easing: 'cubic-bezier(.39, .16, .58, .6)' },
       { offset: at(602), x: 0, y: -initial.width * .57, scaleX: .68, scaleY: .88, height: .016, shape: roundOutline, easing: 'cubic-bezier(.30, .35, .55, 1)' },
       // Let the water column fall away beneath the rebound bead before it departs.
-      { offset: release, ...bead },
-      { offset: depart, ...bead, easing: 'cubic-bezier(.45, 0, .38, 1)' },
+      { offset: release, ...bead, y: -initial.width * 1.57, easing: 'ease-in-out' },
+      { offset: depart, ...bead, easing: 'cubic-bezier(.333, 0, .667, 1)' },
       { offset: arrival, ...docked },
       { offset: 1, ...docked },
     ];
@@ -220,12 +244,11 @@ export function playHomepageOpening(onReady: (docked: boolean) => void, replay =
     if (surface) {
       play(surface, [
         { opacity: 1 },
-        { opacity: 1, offset: arrival, easing: 'ease-in-out' },
-        { opacity: 0, offset: at(1820) },
+        { opacity: 1, offset: release, easing: 'ease-in-out' },
+        { opacity: 0, offset: at(1060) },
         { opacity: 0 },
       ], { fill: 'forwards' });
     }
-    const ctx = pulse?.getContext('2d');
     if (pulse && ctx) {
       // Let the same impulse and spring recovery as a footer tap move the surface.
       const pixelRatio = Math.min(1.5, 1440 / Math.max(width, height));
@@ -275,7 +298,49 @@ export function playHomepageOpening(onReady: (docked: boolean) => void, replay =
       const radius = diagonal / 2;
       // Give the wave enough time to cross the corners and recover before docking.
       const pulseScale = radius / (tapRippleDuration * .67 * tapRippleSpeed);
-      const samples = 72;
+      const penInk = theme.getPropertyValue('--accent').trim();
+      // Lift vertically from the rebound and turn towards the first horizontal rule.
+      const trace = (time: number) => {
+        const t = time * time * (3 - 2 * time);
+        const bend = .86 * t * (1 - t);
+        return { x: dx * (t - bend), y: (dy - bead.y) * (t + bend) };
+      };
+      const paintTrace = (progress: number) => {
+        const head = trace(progress);
+        const translation = `${head.x}px ${head.y}px`;
+        dot.style.translate = translation;
+        if (shadow) shadow.style.translate = translation;
+        if (progress === 1) return;
+
+        // Let the last few pixels of the wet stroke break into type-sized flecks.
+        const tail = Math.min(progress, .28);
+        const end = trace(progress - tail * .55);
+        const fade = Math.min(1, progress * 6, (1 - progress) * 6);
+        ctx.save();
+        ctx.translate(cx, cy + bead.y);
+        const stroke = ctx.createLinearGradient(head.x, head.y, end.x, end.y);
+        stroke.addColorStop(0, penInk);
+        stroke.addColorStop(1, 'transparent');
+        ctx.strokeStyle = stroke;
+        ctx.globalAlpha = .84 * fade;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(head.x, head.y);
+        for (let i = 1; i <= 16; i++) {
+          const point = trace(progress - tail * i / 32);
+          ctx.lineTo(point.x, point.y);
+        }
+        ctx.stroke();
+        ctx.fillStyle = penInk;
+        for (let i = 16; i < 32; i += 3) {
+          const point = trace(progress - tail * i / 32);
+          const size = 1 + (1 - i / 32) * 3;
+          ctx.globalAlpha = .68 * (1 - i / 32) * fade;
+          ctx.fillRect(point.x - size / 2, point.y - size / 2, size, size);
+        }
+        ctx.restore();
+      };
+      const samples = 96;
       const displacement = new Float64Array(samples + 1);
       const velocity = new Float64Array(samples + 1);
       let lastAge = 0;
@@ -284,48 +349,59 @@ export function playHomepageOpening(onReady: (docked: boolean) => void, replay =
         if (age > lastAge) {
           if (!lastAge && age < 80) playHaptic('impact');
           ctx.clearRect(0, 0, width, height);
-          if (age >= tapRippleDuration + 120) return;
-
-          // The footer moves points back into place. Here their radial displacement
-          // bends a continuous surface, with light and shade on opposite slopes.
-          const step = Math.min(2, Math.max(.1, (age - lastAge) / 16.67));
-          const damping = rippleSpringDamping ** step;
-          lastAge = age;
-          for (let i = 0; i <= samples; i++) {
-            const fraction = i / samples;
-            const distance = fraction * radius / pulseScale;
-            const target = sampleTapRipple(distance, age) * Math.min(1, fraction * 10);
-            velocity[i] = (velocity[i] + (target - displacement[i]) * rippleSpringStiffness * step) * damping;
-            displacement[i] += velocity[i] * step;
-          }
-
-          const shade = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
-          const light = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
-          for (let i = 0; i <= samples; i++) {
-            const fraction = i / samples;
-            const slope = (displacement[Math.min(samples, i + 1)] - displacement[Math.max(0, i - 1)]) / 2;
-            const attenuation = 1 / Math.sqrt(1 + 1.8 * fraction);
-            const shadowAlpha = Math.min(.15, Math.max(0, -slope * 3.3 + displacement[i] * .047)) * attenuation;
-            const lightAlpha = Math.min(.12, Math.max(0, slope * 2.6)) * attenuation;
-            shade.addColorStop(fraction, `rgba(0, 0, 0, ${shadowAlpha})`);
-            light.addColorStop(fraction, `rgba(255, 255, 255, ${lightAlpha})`);
-          }
-          ctx.fillStyle = shade;
-          ctx.fillRect(0, 0, width, height);
-          ctx.globalCompositeOperation = 'source-in';
-          ctx.fillStyle = ink;
-          ctx.fillRect(0, 0, width, height);
-          ctx.globalCompositeOperation = 'source-over';
-          ctx.fillStyle = light;
-          ctx.fillRect(0, 0, width, height);
-          if (texture) {
-            ctx.globalCompositeOperation = 'source-atop';
-            ctx.fillStyle = texture;
-            ctx.fillRect(0, 0, width, height);
-            ctx.globalCompositeOperation = 'source-over';
-          }
+          const progress = (age / openingDuration + impact - depart) / (arrival - depart);
+          paintWaves(age);
+          if (drawTrace && progress > 0) paintTrace(Math.min(1, progress));
+          if (progress >= 1) return;
         }
         rippleFrame = requestAnimationFrame(paintRipple);
+      };
+      const paintWaves = (age: number) => {
+        if (age >= tapRippleDuration + 120) return;
+
+        // The footer moves points back into place. Here their radial displacement
+        // bends a continuous surface, with light and shade on opposite slopes.
+        const step = Math.min(2, Math.max(.1, (age - lastAge) / 16.67));
+        const damping = rippleSpringDamping ** step;
+        lastAge = age;
+        for (let i = 0; i <= samples; i++) {
+          const fraction = i / samples;
+          const distance = fraction * radius / pulseScale;
+          // The cavity draws back, then the collapsing jet releases a smaller crest.
+          const pull = age > 116 ? sampleTapRipple(distance, age - 116) : 0;
+          const echo = age > 232 ? sampleTapRipple(distance, age - 232) : 0;
+          const target = (sampleTapRipple(distance, age) - .61 * pull + .39 * echo)
+            * Math.min(1, fraction * 10);
+          velocity[i] = (velocity[i] + (target - displacement[i]) * rippleSpringStiffness * step) * damping;
+          displacement[i] += velocity[i] * step;
+        }
+
+        const fade = Math.min(1, (tapRippleDuration + 120 - age) / 240);
+        const shade = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+        const light = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+        for (let i = 0; i <= samples; i++) {
+          const fraction = i / samples;
+          const slope = (displacement[Math.min(samples, i + 1)] - displacement[Math.max(0, i - 1)]) / 2;
+          const attenuation = 1 / Math.sqrt(1 + 1.8 * fraction);
+          const shadowAlpha = Math.min(.15, Math.max(0, -slope * 3.3 + displacement[i] * .047)) * attenuation * fade;
+          const lightAlpha = Math.min(.12, Math.max(0, slope * 2.6)) * attenuation * fade;
+          shade.addColorStop(fraction, `rgba(0, 0, 0, ${shadowAlpha})`);
+          light.addColorStop(fraction, `rgba(255, 255, 255, ${lightAlpha})`);
+        }
+        ctx.fillStyle = shade;
+        ctx.fillRect(0, 0, width, height);
+        ctx.globalCompositeOperation = 'source-in';
+        ctx.fillStyle = ink;
+        ctx.fillRect(0, 0, width, height);
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = light;
+        ctx.fillRect(0, 0, width, height);
+        if (texture) {
+          ctx.globalCompositeOperation = 'source-atop';
+          ctx.fillStyle = texture;
+          ctx.fillRect(0, 0, width, height);
+          ctx.globalCompositeOperation = 'source-over';
+        }
       };
       rippleFrame = requestAnimationFrame(paintRipple);
     }

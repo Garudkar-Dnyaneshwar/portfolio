@@ -1,7 +1,10 @@
 .thread, .closing { --journey-ink-opacity:.86; }
 .thread { position:absolute; inset:0; width:100%; height:100%; z-index:3; pointer-events:none; overflow:visible; fill:none; stroke-linejoin:round; }
 .base, .guide { stroke:var(--grid-rule); stroke-width:1; }
-.guide { display:none; }
+.guide, .turns { display:none; }
+@media(max-width:720px) {
+  .turns { display:block; stroke:var(--muted); opacity:.45; stroke-width:1.5; }
+}
 .endpoint { stroke:var(--line); stroke-width:1; }
 .progress, .tip { display:none; stroke:var(--accent); stroke-linecap:round; }
 .progress, .wheelStroke { stroke-width:2; }

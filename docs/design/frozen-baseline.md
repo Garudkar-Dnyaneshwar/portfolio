@@ -1584,3 +1584,47 @@ Local standalone homepage at http://127.0.0.1:3175/ with no account or backend. 
 The owner selected the six-sketch drawing. The hero now leads straight to #one-line, followed by Approach. The Export demo, its dedicated code and its keypress stroke are removed. The footer and the mechanical engineering note point to the drawing. The design note describes the selected artwork. Old #workshop bookmarks resolve to its header. The separate Notebook retry example remains available.
 
 Standalone localhost at http://127.0.0.1:3175/ with no account or backend. Desktop Chrome 1440×900 light and touch WebKit 390×664 dark covered hero navigation, six scroll milestones, chart toggle, Experience and footer return with chart state retained. Chromium reduced motion at 320×568, 768×800 and 1280×800 covered old bookmarks, the Notebook return link and keyboard chart activation. Local screenshots in .local/qa/journey-300/ are retained until review or replacement. No hosted or hardware test.
+
+## Mobile Background line — revision 301
+
+On phones Background drew an independent connector at 32.5px alongside the 12px page line. Through 800px the section now uses the page line alone. Its three markers share the gutter. JourneyThread measures their centres on reflow and marks each step when the pen passes in either direction. PageMotion retains the fallback where the pen is inactive and the separate desktop path from 801px.
+
+On the actual standalone homepage at http://127.0.0.1:3175/#about, touch WebKit at 390×664 showed all three markers at x=12px with no second connector. The reached count went from 0 to 3 and back to 0. Checked navigation from Experience through About and Contact, then Follow my career to #role-2018, on WebKit and Chrome 1440×900. Chromium at widths 320, 390, 540, 700, 768, 800 and 801 covered gutter alignment and desktop handoff. Also checked keyboard activation, reduced motion changes and JavaScript disabled at 390px. Local preview only. No physical iPhone or hosted check for this revision.
+
+## Water to ink — revision 302
+
+The 1840 ms opening keeps the existing impact time and journey origin. The spring now includes the cavity pulling back and the weaker wave from the falling jet. The highlighted ASCII bead rebounds, takes the active accent color and follows a curve into the first rule. WebKit could put the dot one frame ahead of its trail. Both now use one paint callback. The trail clears on arrival or interruption. The existing appearance script runs in the document head so a light visit no longer paints a dark opening first.
+
+Local homepage checks at http://127.0.0.1:3175/ used WebKit 390×760 and 812×375 and Chromium 1280×800 and 360×700. Final dot centres were within 0.01 CSS px of the real origin. Checked the wireframe handoff, first theme frames, theme persistence after switching, touch replay, interruption by touch and scroll, reduced motion and direct About entry. No physical phone or hosted verification.
+
+## Scroll line endpoint — revision 303
+
+On mobile WebKit the calculated dash endpoint matched the scroll marker within 0.1 CSS px while rendered pixels extended about 18 px beyond its centre in Background. Cap the colored stroke at the pen on descending runs after the diagram. Leave the guide, six sketches, looping chapter drawings and footer handoff intact. Check rendered pixels in both directions as well as the SVG coordinates.
+
+The local homepage at http://127.0.0.1:3175/ passed 47 pixel samples in WebKit at 390×664, 393×710 and 1440×900 and Chromium at 393×710. The last colored pixel lay within the marker. WebKit 393×710 and Chromium 1440×900 confirmed the opening-to-wireframe transition, six successive sketch states, footer marker and reverse reset. The opening also passed touch and keyboard interruption, reload from scroll, About fragment reload, rotation, reduced motion and no-script checks. Replay was checked in touch Chromium. WebKit had no vibration support so the existing replay control was absent. No physical-device or production test.
+
+## Portfolio design review — revision 304
+
+The hero leads with the current remit and links to the six-part drawing. Stronger mobile turns and step numbers follow the same line. Lighter scanlines keep the page texture. Approach uses the Notebook’s Retry sketch and labels the sample CSV request as fictional. On phones, the exercise precedes both reading links so its result fits at 390×844. Experience links to the internal tool. Senior work spans both roles and the Project Lead planning question is editorial wording for owner review. Skills link to the migration and AI review notes. The footer links to the road note.
+
+The first eligible opening plays in full. A same-tab reload uses the short wireframe and direct internal returns skip the opening. The palette offers replay where motion is supported, including browsers without vibration. Haptics retain their own eligibility checks.
+
+Checked the real local Next.js portfolio at http://127.0.0.1:3175/ in touch WebKit 390×844 and Chromium 1440×900. Verified opening, shuffled reload, replay, chart control, both Retry results, reset, six role links, internal tools, Notebook, résumé return, About and footer road note. Checked keyboard selection, touch interruption, reduced motion at 17 browser and viewport combinations from 320 to 1920px, and script-disabled Retry at 375×667 in both engines. Local review captures in .local/qa/creative-304/index.html remain until visual review or replacement. No physical device, haptic or hosted verification.
+
+## Career card keyboard focus — revision 305
+
+Returning by keyboard from #role-2018 could focus the current role’s internal-tool link while the 2026 card was transparent. Checking year anchors alone missed this. Bring the covered or departing card back into view on visible keyboard focus, disable pointer targeting on covered cards and keep the link outline clear of its description.
+
+Local regression check at http://127.0.0.1:3175/#role-2018 — move focus backward, confirm the 2026 link is visible and under its hit point, press Enter, check /work/internal-tools, then go Back. Passed Chromium 1366×768, 393×710, reduced motion 320×568 and WebKit 393×710. Native Back from this deep link restored 2018 in WebKit and the last scrolled position in Chromium. Scroll samples across six roles showed minimum gaps of 12px on phones and 16px on desktop. Landscape 812×375 used the nonsticky fallback. Checked opening, palette rotation, diagram, Retry, Notebook and rail alignment on the local portfolio. Review evidence in .local/qa/creative-304/recheck/ until superseded. Browser checks only.
+
+## Notebook sketches — revision 306
+
+The Notebook index links directly to four paper sketches. Retry retains its original two outcomes and separate homepage styling. Three more articles illustrate file release versus cancellation, attaching a photo after a title edit, and comparing time spent waiting, drafting and reviewing a support reply. All scenarios are illustrations. The minutes in the exercise are hypothetical. Native radio choices, visible results and reset work without a client script. Reduced motion shows the final drawing immediately.
+
+Local public Next.js routes on http://127.0.0.1:3175/notes passed Chromium keyboard checks at 1280×800 and touch WebKit checks at 390×844, including index links, both outcomes, switching back, reset and return anchors. Shortened the gate to fit its raised position. Checked both engines from 320 through 1440px with reduced motion, including the homepage Retry. Checked all four with scripting disabled at 375px WebKit and 1280px Chromium. Checked print and forced colors on Delivery in Chromium. Keep .local/qa/notebook-306 for visual review until superseded. No hosted or physical-device acceptance.
+
+## Sketch return links — revision 307
+
+Opening the sketches from the index on a 320×568 phone left the bottom of Reset below the viewport in Cancel and Delivery. Shorter answers keep both 44px controls visible. The article-level Notebook contents link still returns to the corresponding entry. Each Notebook sketch now also links directly to /notes#sketches. Keep the homepage exercise separate.
+
+Local public Next.js verification at http://127.0.0.1:3175/notes — followed the 15 notes and checked adjacent links in WebKit 375×667 and Chromium 1440×900. Exercised both choices, Reset, All sketches and homepage Retry via touch WebKit 390×844 and keyboard Chromium 1280×800 and in both engines at 320×568 with reduced motion. Script-disabled loops passed in both engines at 375×667. Chromium print styles showed both outcomes without controls. Keep .local/qa/notebook-306/follow-up/ for comparison until superseded. No hosted or physical-device acceptance.

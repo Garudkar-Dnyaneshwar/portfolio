@@ -55,8 +55,13 @@
   .paper li:nth-child(4) { grid-area:2/1; }
   .paper li:nth-child(5) { grid-area:3/1; }
   .paper li:nth-child(6) { grid-area:3/2; }
+  .paper h3 span { font-size:.875rem; font-weight:600; letter-spacing:.035em; }
   .paper p { font-size:.875rem; line-height:1.4; }
   .drawing svg { stroke-width: 4; }
   .check { top:43%; }
 }
+@media (max-width:720px) and (prefers-reduced-motion:no-preference) {
+  .paper [data-drawn] h3 span { animation:emphasise .6s ease-out; }
+}
+@keyframes emphasise { 35% { transform:scale(1.22); } }
 @media(forced-colors:active) { .check input { opacity:1; } .check span { display:none; } }

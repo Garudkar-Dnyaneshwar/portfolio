@@ -226,3 +226,7 @@
     padding-right: 4px;
   }
 }
+
+.next { margin-top: clamp(30px, 4vw, 56px); max-width: 58ch; }
+.next h2 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); letter-spacing: -.035em; line-height: 1.2; }
+.next p { margin-top: 10px; color: var(--muted); }

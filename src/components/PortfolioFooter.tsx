@@ -1,5 +1,6 @@
 import { portfolioPath } from '@/lib/portfolio-path';
 import type { CSSProperties } from 'react';
+import { footerImageNote } from '@/content/engineering-notes';
 import { profile } from '@/content/profile';
 import styles from './PortfolioFooter.module.css';
 
@@ -27,6 +28,7 @@ export function PortfolioFooter() {
           </ul>
         </nav>
         <div className={styles.social} data-appear-group>
+          <a className={styles.craft} href={footerImageNote.href} data-appear="fade" data-draft>How I made the road</a>
           {/* LinkedIn and mail glyphs. See public/lucide-license.txt. */}
           <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" data-portfolio-event="linkedin_click" data-appear="fade" data-draft>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">

@@ -41,7 +41,7 @@
   mask-clip: no-clip;
   mask-repeat: repeat-x;
 }
-.timeline[data-stacking='true'] > li[data-covered='true'] { opacity: 0; }
+.timeline[data-stacking='true'] > li[data-covered='true'] { opacity: 0; pointer-events: none; }
 .timeline[data-stacking='true'] > li:first-child :global(.role-year)::before {
   margin-top: var(--first-dot-inset, 0px);
 }
